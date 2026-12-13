@@ -1,0 +1,20 @@
+{
+  "contract": "Landingpage (Designkonzept) für Hood Barber 32, Wetzikon. Job: Laufkundschaft zum Vorbeikommen bewegen (Walk-In, kein Termin). Primäre Aktionen: Route planen, Anrufen, Preise ansehen. Hierarchie: Offen/Geschlossen-Status → Versprechen 'ohne Termin' → Preise → Shop-Fotos → Geschichte → Adresse/Zeiten. Richtung: luxuriös, Royal-Navy + Gold aus dem echten Shop-Interieur; einprägsames Detail: realistische 3D-Barber-Pole aus Glas/Gold mit Ringleuchten wie an der Shop-Decke. Inhalte und Fotos von hoodbarber.ch.",
+  "targetViewports": ["1440x900", "390x844"],
+  "accessibility": { "status": "pass", "evidence": "Playwright: erster Tab fokussiert Skip-Link; sichtbarer Gold-Fokusring; Galerie-Lightbox per Enter öffnen und per Escape schliessen; alle Bilder mit alt; Links/Buttons ≥ 24 px nach Padding-Fix; prefers-reduced-motion stoppt 3D-Animation, Pulse und Einblendungen (Inhalte sofort sichtbar, opacity 1). Text #a9b1c9/#f4efe4 auf #060b1f deutlich über 4.5:1." },
+  "responsive": { "status": "pass", "evidence": "1440x900 und 390x844 gerendert: kein horizontaler Overflow (0 px); Hero-3D rechts neben Text auf Desktop, über dem Text auf Mobile; Preisliste 3→2→1 Spalten; Galerie 4→2 Spalten ohne Lücken; Timeline horizontal→vertikal; Navigation auf Mobile reduziert auf Logo + Anruf-Button." },
+  "contentStates": {
+    "loading": { "status": "pass", "observation": "Gold-Spinner im Hero bis zum ersten 3D-Frame, danach Canvas-Fade-in (Klasse is-ready); Text und Buttons sind sofort nutzbar.", "evidence": "stage class 'hero__stage is-ready' nach Laden in beiden Viewports beobachtet." },
+    "empty": { "status": "not-applicable", "reason": "Statische Seite ohne nutzergenerierte oder geladene Datenlisten; alle Inhalte sind fest im HTML." },
+    "error": { "status": "pass", "observation": "Ohne WebGL (Renderer-Fehler) wird statt der 3D-Szene das Shop-Foto mit dunklem Overlay gezeigt; Statusberechnung fällt bei Intl-Fehler auf feste Öffnungszeiten zurück.", "evidence": "Code-Pfade no-webgl und catch in updateStatus; Foto-Fallback per CSS .hero__stage.no-webgl." },
+    "partial": { "status": "pass", "observation": "Wenn Google Fonts nicht laden, greifen Serif-/System-Fallbacks; Galerie-Bilder laden lazy, Kacheln behalten feste Grösse (kein Layout-Springen).", "evidence": "font-display swap und feste grid-auto-rows in styles.css; Screenshots ohne Layoutverschiebung." },
+    "success": { "status": "pass", "observation": "Offen/Geschlossen-Badge zeigt Zürich-Zeit korrekt: Sonntagabend 'Geschlossen · öffnet morgen 09:00', heutiger Tag in Öffnungszeiten golden markiert.", "evidence": "Status-Text in beiden Viewports ausgelesen." },
+    "permission": { "status": "not-applicable", "reason": "Keine Anmeldung, keine Berechtigungen, keine Formulare; alle Aktionen sind öffentliche Links (tel:, Maps, Instagram, TikTok)." }
+  },
+  "renderedEvidence": [
+    { "viewport": "1440x900", "artifact": "desktop-hero.png", "observation": "3D-Pole mit drei Goldringen rechts, Headline links ohne Überlappung, Status-Badge und CTAs sichtbar." },
+    { "viewport": "1440x900", "artifact": "desktop-full.png", "observation": "Ganze Seite: Preiskarte 3-spaltig, Galerie ohne Lücken, Timeline, Öffnungszeiten mit 'Sonntag · heute'." },
+    { "viewport": "390x844", "artifact": "mobile-hero.png", "observation": "Pole oberhalb des Textes, Headline und Buttons vollständig lesbar, kein Overflow." },
+    { "viewport": "390x844", "artifact": "mobile-full.png", "observation": "Ganze Seite einspaltig, Galerie 2-spaltig, Timeline vertikal." }
+  ]
+}
