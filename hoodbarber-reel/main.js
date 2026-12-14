@@ -15,7 +15,7 @@ const squash = (t, t0) => { const u = t - t0; if (u < 0 || u > 1.1) return 0; if
 
 // ---------- Zeitplan (eine Quelle für Bild und Ton) ----------
 const DUR = 20;
-const T = { pole1: 1.25, sign: 3.0, lidUp: 5.6, lidBack: 6.4, rings: [6.9, 7.5, 8.1], call: [8.2, 9.0, 9.8], shot: 9.2, hush: 12.5, pole2: 13.1, lidIn: 14.2, lidDown: 15.0, close: 18.0 };
+const T = { pole1: 1.25, sign: 3.0, lidUp: 5.6, lidBack: 6.4, rings: [6.9, 7.5, 8.1], call: [8.0, 8.7, 9.4], shot: 9.2, hush: 12.5, pole2: 13.1, lidIn: 14.2, lidDown: 15.0, close: 18.0 };
 window.DUR = DUR;
 window.EV = [
   { t: 0.0, type: 'open' },

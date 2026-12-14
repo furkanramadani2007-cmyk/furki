@@ -1,6 +1,6 @@
 # Firmen-Handbuch (furki)
 
-Dieses Repo ist das gemeinsame Büro. Jeder Chat liest hier, was es gibt, und legt seine Ergebnisse als Dateien ab – so wissen spätere Chats Bescheid. Antworte dem Nutzer auf Deutsch, menschlich und einfach.
+Dieses Repo ist das gemeinsame Büro. Erklärung für Menschen: `ANLEITUNG.md`. Jeder Chat liest hier, was es gibt, und legt seine Ergebnisse als Dateien ab – so wissen spätere Chats Bescheid. Antworte dem Nutzer auf Deutsch, menschlich und einfach.
 
 ## Geschäftszweige und wo sie liegen
 
@@ -8,7 +8,8 @@ Dieses Repo ist das gemeinsame Büro. Jeder Chat liest hier, was es gibt, und le
 |---|---|---|
 | 3D-Websites für Firmen (jede Branche) | `studio/` | Skill `/studio` bzw. `node studio/run.mjs new <website>` – Anleitung `studio/README.md` |
 | Kunden (Recherche, Entscheidungen, E-Mail, Bericht) | `studio/out/<kunde>/` | wird von der Engine angelegt |
-| Reels/Shorts (Video aus Code) | `hoodbarber-reel/` als Vorlage | Lemo-Opuscar-Stil (siehe unten) |
+| Reels/Shorts aus dem 3D-Laden | `studio/out/<kunde>/reel.mp4` | `node studio/run.mjs reel <kunde>` (schnell, günstig) |
+| Reels/Shorts als gestalteter Film | `hoodbarber-reel/` als Vorlage | Skill `/reel` (Lemo-Opuscar, aufwendig) |
 | Erstes Einzelprojekt Hood Barber 32 | `hoodbarber/` | Handarbeit, Vorbild für die Engine |
 
 ## Regeln, um Tokens zu sparen
@@ -18,9 +19,11 @@ Dieses Repo ist das gemeinsame Büro. Jeder Chat liest hier, was es gibt, und le
 3. **Neue Branche oder neue Bewegung?** Nur dann Code anfassen: Station in `studio/engine/kits.js` (KITS + ACT), Möbel in `studio/engine/props.js`.
 4. Nichts veröffentlichen und keine E-Mails senden, ohne dass der Nutzer es ausdrücklich will. Fremde Firmen-Websites sind Designkonzepte, keine offiziellen Auftritte.
 
-## Netzwerk in der Cloud
+## Cloud-Sitzungen
 
-Die Cloud-Umgebung lässt nur freigegebene Websites zu. Für eine neue Kunden-Website muss deren Host freigegeben werden (Umgebung „furki“). Auf dem eigenen Computer gibt es diese Grenze nicht.
+- Netzwerk: Die Cloud-Umgebung lässt nur freigegebene Websites zu. Für eine neue Kunden-Website muss deren Host freigegeben werden (Umgebung „furki“). Auf dem eigenen Computer gibt es diese Grenze nicht.
+- **In der Cloud kein `npm install` in `studio/`** – Playwright und Chromium sind dort schon installiert; eine andere Playwright-Version findet den Browser nicht. Einfach `node studio/run.mjs …` starten.
+- Nach Änderungen an der Engine: `cd studio && npm test` (alle 6 Branchen müssen ✓ sein).
 
 ## Werkzeuge
 

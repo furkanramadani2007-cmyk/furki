@@ -46,7 +46,7 @@ Kamerabewegungen: Push, Orbit, seitliche Fahrt, Pull, Kranbewegung (Hebung).
 - 5.6 Dachdeckel hebt sich (Schritt 1), 6.4 gleitet nach hinten weg (Schritt 2).
 - 6.9 / 7.5 / 8.1 Drei Ringleuchten gehen nacheinander an (Töne aus dem Akkord).
 - 7.0–12.5 Innen: Stühle drehen sich leicht, Kugel rollt über den Billardtisch, Dampf über der Kaffeetasse, Passanten kommen und gehen.
-- 8.75 / 10.0 / 11.25 Callouts poppen auf: „Fade Cut · 39“, „Bart · 26“, „Kaffee · gratis“.
+- 8.0 / 8.7 / 9.4 Callouts poppen auf: „Fade Cut · 39“, „Bart · 26“, „Kaffee · gratis“.
 - 12.5 Stille (nur Raumton) – 0.6 s.
 - 13.1 Pole staucht sich erneut → Welle der Nacht läuft von der Pole aus über den Ort.
 - 14.2 Dach gleitet zurück, senkt sich (umgekehrte Reihenfolge).
