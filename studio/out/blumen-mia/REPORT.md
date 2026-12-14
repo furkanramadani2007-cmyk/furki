@@ -6,7 +6,7 @@
 | CEO | Branche **retail** · Zonen: Sortiment, Neuheiten, Beratung, Ruhezone, Highlights, Kasse |
 | Design | Farben #5b3f8c / #f0b8c8 · Schrift "DM Serif Display" |
 | Coder | `site/index.html` |
-| QA | OK |
+| QA | übersprungen |
 | Marketing | kein Video · email.md · social.md |
 
 **Anschauen:** `node studio/run.mjs serve blumen-mia` und den angezeigten Link öffnen.

@@ -167,6 +167,7 @@ function fillPanel(id) {
   $('#panelTitle').textContent = z.title;
   $('#panelText').textContent = z.text || '';
   $('#panelList').innerHTML = (z.list || []).map(([ic, label, price], k) => `<li class="reveal-line" style="--d:${0.15 + k * 0.06}s">${icon(ic || z.icon)}<span>${esc(label)}</span><b>${esc(price || '')}</b></li>`).join('');
+  pView.classList.toggle('no-photo', !z.img);
   if (z.img) {
     pImg.hidden = false; pFb.hidden = true; pImg.alt = z.title;
     pImg.onload = () => { const w = pImg.getBoundingClientRect().width; pan.min = Math.min(0, pView.clientWidth - w); pan.x = pan.target = pan.min * 0.5; pan.auto = true; };
@@ -250,3 +251,34 @@ function onScroll() {
 window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 window.addEventListener('resize', onScroll);
 onScroll();
+
+// ---------- Reel-Modus (?reel): automatischer Rundflug mit grossen Einblendungen, für Shorts/Reels ----------
+if (new URLSearchParams(location.search).has('reel')) {
+  document.body.classList.add('reel');
+  const cap = document.createElement('div'); cap.className = 'reelcap'; document.body.append(cap);
+  const show = (kicker, title, sub) => {
+    cap.classList.remove('is-in');
+    setTimeout(() => {
+      cap.innerHTML = `${kicker ? `<p class="reelcap__k">${esc(kicker)}</p>` : ''}<p class="reelcap__t">${esc(title)}</p>${sub ? `<p class="reelcap__s">${esc(sub)}</p>` : ''}`;
+      cap.classList.add('is-in');
+    }, 250);
+  };
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const ready = () => new Promise((r) => { const k = () => (api && !api.busy ? r() : setTimeout(k, 100)); k(); });
+  (async () => {
+    await ready(); await wait(600);
+    show(B.city, B.name, CFG.hero.titleEm || CFG.hero.title);
+    await wait(3200);
+    const picks = CFG.zones.filter((z) => z.list?.length).slice(0, 4);
+    for (const z of (picks.length ? picks : CFG.zones.slice(0, 4))) {
+      api.flyTo(z.id); api.setShift(0, -0.12);
+      const top = (z.list || [])[0];
+      show(String(ORDER.indexOf(z.id) + 1).padStart(2, '0'), z.title, top ? `${top[1]}${top[2] ? ' · ' + top[2] : ''}` : z.text);
+      await wait(400); await ready(); await wait(2600);
+    }
+    api.flyTo('overview'); api.setShift(0, 0);
+    show('', B.name, [B.address, B.phone].filter(Boolean).join(' · ') || B.city);
+    await wait(400); await ready(); await wait(3200);
+    window.__reelDone = true;
+  })();
+}

@@ -14,7 +14,7 @@ Aus einer Firmen-Website wird in ein bis zwei Minuten:
 | CEO + Design | `departments/ceo.mjs` | erkennt die Branche, wählt Farben, Schrift, Texte, Bereiche → `decisions.json` |
 | Coder | `departments/coder.mjs` | baut die Website aus der Engine (`engine/`) |
 | QA | `departments/qa.mjs` | testet im Browser, Screenshots Desktop + Handy |
-| Marketing | `departments/marketing.mjs` | Demo-Video, E-Mail, Social-Post, Bericht |
+| Marketing | `departments/marketing.mjs` | Demo-Video, Reel/Short (9:16), E-Mail, Social-Post, Bericht |
 
 Branchen: **Barbershop, Restaurant/Café, Hotel, Fitness, Laden, Büro/Agentur** (allgemein).
 
@@ -25,10 +25,19 @@ node studio/run.mjs new https://firma.ch                       # alles automatis
 node studio/run.mjs new "Hotel Sonne" --type hotel --city Luzern  # ohne Website
 node studio/run.mjs serve <kunde>                               # Website im Browser ansehen
 node studio/run.mjs build <kunde> --video                       # nach Änderungen neu bauen
+node studio/run.mjs reel <kunde>                                # Reel/Short 9:16 mit Einblendungen
+node studio/run.mjs new https://firma.ch --reel                 # alles + Reel
 node studio/run.mjs list                                        # alle Kunden
 ```
 
 Änderungen immer in `out/<kunde>/overrides.json` – die gewinnen gegen die automatischen Entscheidungen.
+
+## Prüfen, dass nichts kaputt ist
+
+```sh
+cd studio && npm test          # Recherche-Test + alle 6 Branchen im Browser
+node studio/tools/contact.mjs <kunde>   # Fotos von jeder Station (screens/stations/)
+```
 
 ## Einmalig einrichten (eigener Computer)
 

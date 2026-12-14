@@ -5,7 +5,7 @@
 
 Guten Tag liebes Team von Hotel Alpenblick
 
-ich habe mir Ihre Website angeschaut und daraus eine kleine Demo gebaut: Ihr Haus als begehbares 3D-Modell, in dem man sich per Klick umschaut – Rezeption, Lobby, Zimmer und mehr. Ihre 3 Angebote mit Preisen und Ihre Kontaktdaten sind schon eingebaut.
+ich habe mir Ihre Website angeschaut und daraus eine kleine Demo gebaut: Ihr Haus als begehbares 3D-Modell, in dem man sich per Klick umschaut – Rezeption, Lobby, Zimmer und mehr. Ihre Angebote und Ihre Kontaktdaten sind schon eingebaut.
 
 Hier können Sie sich die Demo ansehen: [Link zur Demo einfügen]
 

@@ -7,7 +7,7 @@
 | Design | Farben #c2361f / #ff6a3d · Schrift "Bebas Neue" |
 | Coder | `site/index.html` |
 | QA | übersprungen |
-| Marketing | demo.mp4 · email.md · social.md |
+| Marketing | kein Video · email.md · social.md |
 
 **Anschauen:** `node studio/run.mjs serve iron-gym` und den angezeigten Link öffnen.
 **Ändern:** Werte in `overrides.json` eintragen (z. B. Branche, Texte, Farben), dann `node studio/run.mjs build iron-gym`.

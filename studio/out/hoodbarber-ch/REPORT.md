@@ -7,7 +7,7 @@
 | Design | Farben #1d3a9e / #e2c275 · Schrift "Cormorant Garamond" |
 | Coder | `site/index.html` |
 | QA | OK |
-| Marketing | demo.mp4 · email.md · social.md |
+| Marketing | demo.mp4 · reel.mp4 · email.md · social.md |
 
 **Anschauen:** `node studio/run.mjs serve hoodbarber-ch` und den angezeigten Link öffnen.
 **Ändern:** Werte in `overrides.json` eintragen (z. B. Branche, Texte, Farben), dann `node studio/run.mjs build hoodbarber-ch`.

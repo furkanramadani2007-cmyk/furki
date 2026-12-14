@@ -6,7 +6,7 @@
     "tagline": "Welcome to\r\nHood Barber 32 \r\nWelcome to\r\nHood Barber 32 \r\nOhne Termine - Only Walk-In!\r\nFirst come, first served. Wir si",
     "city": "Wetzikon",
     "address": "Bahnhofstrasse 250, 8623 Wetzikon",
-    "phone": "0449303230",
+    "phone": "044 930 32 30",
     "email": "",
     "website": "https://hoodbarber.ch",
     "social": {
@@ -85,7 +85,7 @@
   "scene": {
     "wall": "#1d3a9e",
     "wallStyle": "curtain",
-    "floor": "#b5814f",
+    "floor": "#a07454",
     "floorType": "wood",
     "metal": "#e2c275",
     "furniture": "#17181d",
@@ -359,6 +359,16 @@
           "clock",
           "Samstag",
           "08:30 – 18:00"
+        ],
+        [
+          "phone",
+          "044 930 32 30",
+          ""
+        ],
+        [
+          "pin",
+          "Bahnhofstrasse 250, 8623 Wetzikon",
+          ""
         ]
       ]
     }

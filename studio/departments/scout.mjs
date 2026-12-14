@@ -43,15 +43,15 @@ function parseHours(lines) {
   return { hours: out.slice(0, 8), hoursMachine: machine };
 }
 
-const PRICE_ONLY = /^(?:ab\s*)?(?:chf|fr\.?|€|eur|\$)?\s*(\d{1,4}(?:[.,]\d{1,2})?)(?:\s*(?:chf|fr\.?|€|eur|\.-|,-))?$/i;
+const PRICE_ONLY = /^(?:(?:ab|from|von|je|pro)\s*)?(?:(?:chf|fr\.?|€|eur|\$)\s*)?(?:\d{1,4}(?:[.,]\d{1,2}|\.-|,-)?(?:\s*(?:chf|fr\.?|€|eur|\.-|,-))?|gratis|kostenlos|free|inklusive|inkl\.)$/i;
 const PRICE_TAIL = /^(.{3,70}?)\s*[.\s·:–—-]*\s*((?:ab\s*)?(?:chf|fr\.?|€|eur|\$)\s*\d{1,4}(?:[.,]\d{1,2})?|\d{1,4}(?:[.,]\d{1,2})?\s*(?:chf|fr\.?|€|eur|\.-|,-))$/i;
 function parseServices(lines, heads) {
   const items = []; let group = '';
   const headSet = new Set(heads.map((h) => h.toLowerCase()));
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i];
-    if (headSet.has(l.toLowerCase()) && !/\d/.test(l) && l.length < 40) { group = l; continue; }
     const next = lines[i + 1] || '';
+    if (headSet.has(l.toLowerCase()) && !/\d/.test(l) && l.length < 40 && !PRICE_ONLY.test(next)) { group = l; continue; }
     let m;
     if (!/\d{3,}/.test(l) && l.length > 2 && l.length < 70 && !PRICE_ONLY.test(l) && (m = next.match(PRICE_ONLY)) && !DAY_RE.test(l)) {
       DAY_RE.lastIndex = 0;
@@ -110,6 +110,10 @@ export async function scout({ target, dir, name, type, city }) {
   brief.headings = [...new Set(heads)].slice(0, 30);
   brief.phone = (all.match(/href=["']tel:([^"']+)/i) || [])[1] || (lines.join(' ').match(/(\+?\d{2,3}[\s/]?\d{2,3}[\s/]?\d{3}[\s/]?\d{2}[\s/]?\d{2})/) || [])[1] || '';
   brief.phone = decode(brief.phone).trim();
+  // Schweizer/deutsche Nummern lesbar machen: 0449303230 → 044 930 32 30, +41449303230 → +41 44 930 32 30
+  const digits = brief.phone.replace(/[^\d+]/g, '');
+  if (/^0\d{9}$/.test(digits)) brief.phone = digits.replace(/^(\d{3})(\d{3})(\d{2})(\d{2})$/, '$1 $2 $3 $4');
+  else if (/^\+41\d{9}$/.test(digits)) brief.phone = digits.replace(/^\+41(\d{2})(\d{3})(\d{2})(\d{2})$/, '+41 $1 $2 $3 $4');
   brief.email = (all.match(/mailto:([^"'?]+)/i) || [])[1] || (lines.join(' ').match(/[\w.+-]+@[\w-]+\.[\w.]+/) || [])[0] || '';
   const addr = lines.join('\n').match(/([A-ZÄÖÜ][\wäöüÄÖÜß.\- ]{2,40}(?:strasse|straße|str\.|gasse|weg|platz|allee|ring|street|road|avenue)\s*\d+[a-z]?)\s*[,\n]\s*((?:CH-|D-|A-)?\d{4,5})\s+([A-ZÄÖÜ][\wäöüß\- ]{2,30})/);
   if (addr) { brief.address = `${addr[1].trim()}, ${addr[2]} ${addr[3].trim()}`; brief.city ||= addr[3].trim(); }

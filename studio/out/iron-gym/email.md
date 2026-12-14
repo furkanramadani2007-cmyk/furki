@@ -1,11 +1,11 @@
 # E-Mail-Entwurf an Iron Gym
 
 **An:** [E-Mail-Adresse von der Website/Impressum]
-**Betreff:** Ihr Laden in 3D – eine Idee für Iron Gym
+**Betreff:** Ihr Studio in 3D – eine Idee für Iron Gym
 
 Guten Tag liebes Team von Iron Gym
 
-ich habe mir Ihre Website angeschaut und daraus eine kleine Demo gebaut: Ihr Geschäft als begehbares 3D-Modell, in dem man sich per Klick umschaut – Cardio, Ausdauer, Krafttraining und mehr. Ihre 3 Angebote mit Preisen und Ihre Kontaktdaten sind schon eingebaut.
+ich habe mir Ihre Website angeschaut und daraus eine kleine Demo gebaut: Ihr Studio als begehbares 3D-Modell, in dem man sich per Klick umschaut – Cardio, Ausdauer, Krafttraining und mehr. Ihre Angebote und Ihre Kontaktdaten sind schon eingebaut.
 
 Hier können Sie sich die Demo ansehen: [Link zur Demo einfügen]
 

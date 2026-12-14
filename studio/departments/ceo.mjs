@@ -23,7 +23,7 @@ export function detectIndustry(text) {
 
 // ---------- Design-Vorgaben pro Branche ----------
 const PRESETS = {
-  barbershop: { ink: '#040817', navy: '#070d24', 'navy-2': '#0c1638', royal: '#1d3a9e', gold: '#e2c275', 'gold-2': '#c9a24a', 'gold-hi': '#f6e3a8', sun: '#f2c11a', wall: '#1d3a9e', wallStyle: 'curtain', floor: '#b5814f', floorType: 'wood', furniture: '#17181d', accent2: '#f2c11a', display: '"Cormorant Garamond", Georgia, serif', fontsHref: 'Cormorant+Garamond:ital,wght@0,500;0,600;1,500', neon: '#7aa0ff' },
+  barbershop: { ink: '#040817', navy: '#070d24', 'navy-2': '#0c1638', royal: '#1d3a9e', gold: '#e2c275', 'gold-2': '#c9a24a', 'gold-hi': '#f6e3a8', sun: '#f2c11a', wall: '#1d3a9e', wallStyle: 'curtain', floor: '#a07454', floorType: 'wood', furniture: '#17181d', accent2: '#f2c11a', display: '"Cormorant Garamond", Georgia, serif', fontsHref: 'Cormorant+Garamond:ital,wght@0,500;0,600;1,500', neon: '#7aa0ff' },
   restaurant: { ink: '#140b07', navy: '#1e110b', 'navy-2': '#2a1810', royal: '#7a2e1d', gold: '#e8b56a', 'gold-2': '#c98d3f', 'gold-hi': '#f7deb0', sun: '#f2a51a', wall: '#7a2e1d', wallStyle: 'panel', floor: '#8c5a35', floorType: 'wood', furniture: '#2b1a12', accent2: '#e8b56a', display: '"Playfair Display", Georgia, serif', fontsHref: 'Playfair+Display:ital,wght@0,500;0,600;1,500', neon: '#ffb36b' },
   hotel: { ink: '#06110f', navy: '#0b1c19', 'navy-2': '#122a25', royal: '#1f5a4e', gold: '#d9bf8c', 'gold-2': '#b89a5e', 'gold-hi': '#f2e4c4', sun: '#e9c46a', wall: '#1f5a4e', wallStyle: 'panel', floor: '#6b5b4b', floorType: 'carpet', furniture: '#2b2622', accent2: '#d9bf8c', display: '"Cormorant Garamond", Georgia, serif', fontsHref: 'Cormorant+Garamond:ital,wght@0,500;0,600;1,500', neon: '#9fe3d2' },
   gym: { ink: '#07080a', navy: '#0e1014', 'navy-2': '#16191f', royal: '#c2361f', gold: '#ff6a3d', 'gold-2': '#e04a1f', 'gold-hi': '#ffb199', sun: '#ffd23f', wall: '#2a2e36', wallStyle: 'panel', floor: '#2b2d31', floorType: 'rubber', furniture: '#121317', accent2: '#ffd23f', display: '"Bebas Neue", Impact, sans-serif', fontsHref: 'Bebas+Neue', neon: '#ff6a3d' },
@@ -86,7 +86,16 @@ export function decide({ dir, brief, type }) {
       list: matched.map((s) => [iconFor(s.name, st.icon), s.name.replace(/\s*\(.*?\)\s*/g, ' ').trim(), fmtPrice(s.price)]),
     };
   });
-  if (brief.hours?.length) { const z = zones[zones.length - 1]; if (!z.list.length) z.list = brief.hours.slice(0, 3).map((h) => ['clock', h.days, h.time]); }
+  // Leere Bereiche auffüllen: zuerst mit Angeboten, die noch nirgends stehen, dann mit Zeiten/Kontakt
+  const used = new Set(zones.flatMap((z) => z.list.map((l) => l[1])));
+  const rest = (brief.services || []).map((s) => [iconFor(s.name), s.name.replace(/\s*\(.*?\)\s*/g, ' ').trim(), fmtPrice(s.price)]).filter((l) => !used.has(l[1]));
+  const contact = [...(brief.hours || []).slice(0, 2).map((h) => ['clock', h.days, h.time]), ...(brief.phone ? [['phone', brief.phone, '']] : []), ...(brief.address ? [['pin', brief.address, '']] : [])];
+  zones.forEach((z) => {
+    if (z.list.length) return;
+    if (/empfang|rezeption|kasse/.test(z.id) && contact.length) { z.list = contact.slice(0, 4); return; }
+    if (/lounge|billard|lobby|bar|ruhe|service|empfang|rezeption|kasse/.test(z.id)) return;   // Aufenthaltsbereiche: der Text reicht
+    z.list = rest.splice(0, 3);
+  });
 
   const aboutPars = (brief.about || []).slice(0, 4);
   const statement = aboutPars[0] ? aboutPars[0].split(/(?<=[.!?])\s/).slice(0, 2).join(' ').slice(0, 260) : (brief.description || '');

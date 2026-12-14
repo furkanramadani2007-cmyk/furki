@@ -6,9 +6,10 @@
 //   node studio/run.mjs new "Hotel Sonne" --type hotel --city Luzern   ohne Website
 //   node studio/run.mjs build <kunde>                   nach Änderungen in overrides.json neu bauen + testen
 //   node studio/run.mjs video <kunde>                   nur Demo-Video neu aufnehmen
+//   node studio/run.mjs reel <kunde>                    Reel/Short 9:16 mit Einblendungen (Instagram, TikTok, YouTube)
 //   node studio/run.mjs serve <kunde>                   Website lokal anschauen
 //   node studio/run.mjs list                            alle Kunden
-// Optionen: --type barbershop|restaurant|hotel|gym|retail|office  --city <Ort>  --name <Firmenname>  --no-video  --no-qa  --demo-url <link>
+// Optionen: --type barbershop|restaurant|hotel|gym|retail|office  --city <Ort>  --name <Firmenname>  --no-video  --no-qa  --reel  --demo-url <link>
 import fs from 'node:fs';
 import path from 'node:path';
 import { log, slugify, projectDir, readJSON, STUDIO } from './departments/lib.mjs';
@@ -16,7 +17,7 @@ import { scout } from './departments/scout.mjs';
 import { decide } from './departments/ceo.mjs';
 import { build } from './departments/coder.mjs';
 import { qa } from './departments/qa.mjs';
-import { demoVideo, writeCopy, writeReport } from './departments/marketing.mjs';
+import { demoVideo, reel, writeCopy, writeReport } from './departments/marketing.mjs';
 import { serve } from './departments/serve.mjs';
 
 const argv = process.argv.slice(2);
@@ -31,6 +32,7 @@ async function pipeline(dir, brief, { video = true, test = true } = {}) {
   const site = build({ dir, decisions });
   const qaReport = test ? await qa({ dir, site }) : null;
   const vid = video ? await demoVideo({ dir, site }) : null;
+  if (video && flag('reel')) await reel({ dir, site });
   writeCopy({ dir, decisions, demoUrl: opt('demo-url') });
   writeReport({ dir, decisions, brief, qaReport, video: vid });
   log('CEO', `Fertig. Bericht: ${path.relative(process.cwd(), path.join(dir, 'REPORT.md'))}`);
@@ -52,6 +54,10 @@ async function main() {
     if (!brief) throw new Error(`Kein Kunde "${pos[0]}". Siehe: node studio/run.mjs list`);
     if (cmd === 'build') await pipeline(dir, brief, { video: flag('video'), test: !flag('no-qa') });
     else { const decisions = readJSON(path.join(dir, 'decisions.json')); await demoVideo({ dir, site: path.join(dir, 'site') }); writeCopy({ dir, decisions, demoUrl: opt('demo-url') }); }
+  } else if (cmd === 'reel') {
+    const dir = projectDir(pos[0] || '');
+    if (!fs.existsSync(path.join(dir, 'site'))) throw new Error(`Keine Website für "${pos[0]}". Zuerst: node studio/run.mjs build ${pos[0] || '<kunde>'}`);
+    await reel({ dir, site: path.join(dir, 'site') });
   } else if (cmd === 'serve') {
     const site = path.join(projectDir(pos[0] || ''), 'site');
     if (!fs.existsSync(site)) throw new Error(`Keine Website für "${pos[0]}".`);

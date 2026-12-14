@@ -6,7 +6,7 @@
 | CEO | Branche **hotel** · Zonen: Rezeption, Lobby, Zimmer, Hotelbar, Restaurant, Service |
 | Design | Farben #1f5a4e / #d9bf8c · Schrift "Cormorant Garamond" |
 | Coder | `site/index.html` |
-| QA | OK |
+| QA | übersprungen |
 | Marketing | kein Video · email.md · social.md |
 
 **Anschauen:** `node studio/run.mjs serve hotel-alpenblick` und den angezeigten Link öffnen.

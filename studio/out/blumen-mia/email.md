@@ -5,7 +5,7 @@
 
 Guten Tag liebes Team von Blumen Mia
 
-ich habe mir Ihre Website angeschaut und daraus eine kleine Demo gebaut: Ihr Geschäft als begehbares 3D-Modell, in dem man sich per Klick umschaut – Sortiment, Neuheiten, Beratung und mehr. Ihre 3 Angebote mit Preisen und Ihre Kontaktdaten sind schon eingebaut.
+ich habe mir Ihre Website angeschaut und daraus eine kleine Demo gebaut: Ihr Geschäft als begehbares 3D-Modell, in dem man sich per Klick umschaut – Sortiment, Neuheiten, Beratung und mehr. Ihre Angebote und Ihre Kontaktdaten sind schon eingebaut.
 
 Hier können Sie sich die Demo ansehen: [Link zur Demo einfügen]
 

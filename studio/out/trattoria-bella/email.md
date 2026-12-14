@@ -1,11 +1,11 @@
 # E-Mail-Entwurf an Trattoria Bella
 
 **An:** [E-Mail-Adresse von der Website/Impressum]
-**Betreff:** Ihr Laden in 3D – eine Idee für Trattoria Bella
+**Betreff:** Ihr Restaurant in 3D – eine Idee für Trattoria Bella
 
 Guten Tag liebes Team von Trattoria Bella
 
-ich habe mir Ihre Website angeschaut und daraus eine kleine Demo gebaut: Ihr Geschäft als begehbares 3D-Modell, in dem man sich per Klick umschaut – Küche, Bar & Kaffee, Tische und mehr. Ihre 3 Angebote mit Preisen und Ihre Kontaktdaten sind schon eingebaut.
+ich habe mir Ihre Website angeschaut und daraus eine kleine Demo gebaut: Ihr Lokal als begehbares 3D-Modell, in dem man sich per Klick umschaut – Küche, Bar & Kaffee, Tische und mehr. Ihre Angebote und Ihre Kontaktdaten sind schon eingebaut.
 
 Hier können Sie sich die Demo ansehen: [Link zur Demo einfügen]
 

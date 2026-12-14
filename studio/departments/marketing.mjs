@@ -39,6 +39,32 @@ export async function demoVideo({ dir, site, zones = 3 }) {
   return keep;
 }
 
+// Reel/Short im Hochformat 1080×1920: automatischer Rundflug mit grossen Einblendungen
+export async function reel({ dir, site }) {
+  const chromium = await loadPlaywright();
+  if (!chromium) { log('Marketing', 'Playwright fehlt – kein Reel.'); return null; }
+  const vdir = path.join(dir, 'video-tmp'); fs.rmSync(vdir, { recursive: true, force: true });
+  const { srv, url } = await serve(site);
+  const b = await chromium.launch(LAUNCH);
+  const size = { width: 432, height: 768 };
+  const ctx = await b.newContext({ viewport: size, isMobile: true, hasTouch: true, recordVideo: { dir: vdir, size } });
+  const p = await ctx.newPage();
+  try {
+    await p.goto(url + '?reel', { waitUntil: 'networkidle' });
+    await p.waitForFunction(() => window.__reelDone === true, null, { timeout: 300000, polling: 500 });
+  } finally { await ctx.close(); await b.close(); srv.close(); }
+  const webm = fs.readdirSync(vdir).find((f) => f.endsWith('.webm'));
+  const out = path.join(dir, 'reel.mp4');
+  if (webm && which('ffmpeg')) {
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '1.0', '-i', path.join(vdir, webm), '-vf', 'scale=1080:1920:flags=lanczos', '-r', '30', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '21', '-movflags', '+faststart', '-an', out]);
+    fs.rmSync(vdir, { recursive: true, force: true });
+    log('Marketing', `Reel (9:16): ${path.relative(process.cwd(), out)}`);
+    return out;
+  }
+  log('Marketing', 'ffmpeg fehlt – Reel bleibt als WebM im Ordner video-tmp.');
+  return null;
+}
+
 export function writeCopy({ dir, decisions, demoUrl }) {
   const B = decisions.business;
   const zones = decisions.zones.map((z) => z.title);
@@ -95,7 +121,7 @@ export function writeReport({ dir, decisions, brief, qaReport, video }) {
 | Design | Farben ${decisions.palette.royal} / ${decisions.palette.gold} · Schrift ${decisions.fonts.display.split(',')[0]} |
 | Coder | \`site/index.html\` |
 | QA | ${qaReport ? (qaReport.ok ? 'OK' : 'Probleme: siehe qa.json') : 'übersprungen'} |
-| Marketing | ${video ? path.basename(video) : 'kein Video'} · email.md · social.md |
+| Marketing | ${video ? path.basename(video) : 'kein Video'}${fs.existsSync(path.join(dir, 'reel.mp4')) ? ' · reel.mp4' : ''} · email.md · social.md |
 
 **Anschauen:** \`node studio/run.mjs serve ${path.basename(dir)}\` und den angezeigten Link öffnen.
 **Ändern:** Werte in \`overrides.json\` eintragen (z. B. Branche, Texte, Farben), dann \`node studio/run.mjs build ${path.basename(dir)}\`.

@@ -6,7 +6,7 @@
 | CEO | Branche **office** · Zonen: Unser Team, Leistungen, Beratung, Warten & Kaffee, So arbeiten wir, Empfang |
 | Design | Farben #2453c7 / #7fd1c7 · Schrift "Fraunces" |
 | Coder | `site/index.html` |
-| QA | OK |
+| QA | übersprungen |
 | Marketing | kein Video · email.md · social.md |
 
 **Anschauen:** `node studio/run.mjs serve treuhand-keller` und den angezeigten Link öffnen.

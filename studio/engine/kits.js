@@ -378,7 +378,7 @@ const ACT = {
   },
   // Laufband
   treadmill(ctx, g, { seed = 0 } = {}) {
-    const tm = ctx.P.treadmill(); g.add(tm);
+    const tm = ctx.P.treadmill(); tm.rotation.y = Math.PI; g.add(tm);   // Konsole vor dem Läufer
     const r = stand(ctx, g, guest(ctx, seed, { top: [ctx.pal.accent, ctx.pal.accent2][seed % 2] }));
     return {
       anchor: () => W(g, 0, 2.1, 0),
@@ -449,6 +449,32 @@ const ACT = {
         if (!staff) bag.position.set(-0.3, 0.02, 0.05);
         p.head.rotation.x = -0.1 - grab * 0.15;
         walkLegs(p, t * 3 * Math.abs(Math.cos(t * 0.4 + seed)) * m, 0.08);
+      },
+    };
+  },
+  // Präsentationstisch: Produkte, eine Kundin geht drum herum und nimmt etwas in die Hand
+  display(ctx, g, { seed = 3 } = {}) {
+    const tbl = ctx.P.rectTable(1.6, 0.9, 0.8, ctx.P.M.white); g.add(tbl);
+    const items = [];
+    for (let i = 0; i < 6; i++) {
+      const tall = i % 2 === 0;
+      const m = ctx.P.add(g, tall ? new THREE.CylinderGeometry(0.07, 0.07, 0.24, 14) : ctx.P.rbox(0.2, 0.14, 0.16, 0.03), i % 3 ? ctx.P.M.accent : ctx.P.M.accent2, -0.55 + (i % 3) * 0.55, 0.83 + (tall ? 0.12 : 0.07), i < 3 ? -0.2 : 0.2);
+      items.push(m);
+    }
+    const p = stand(ctx, g, guest(ctx, seed), { z: 0.85, rot: Math.PI });
+    const bag = ctx.P.tool('bag'); p.body.add(bag); bag.position.set(-0.3, 0.02, 0.05);
+    return {
+      anchor: () => W(g, 0, 2.0, 0),
+      update(t, dt, m) {
+        const x = Math.sin(t * 0.35 + seed) * 0.6 * m;
+        p.root.position.x = x;
+        const grab = Math.max(0, Math.sin(t * 0.9 + seed)) ** 4 * m;
+        const it = items[3 + Math.max(0, Math.min(2, Math.round((x + 0.55) / 0.55)))];
+        const base = it.position.clone(); base.y = 0.98;
+        reach(p, 1, W(g, base.x, 0.9 + grab * 0.25, base.z + 0.05 + grab * 0.25), P_.down);
+        reachLocal(p, -1, V(-0.24, 0.1, 0.05), V(-1, 0, 0));
+        p.head.rotation.x = 0.35 - grab * 0.25;
+        walkLegs(p, t * 3 * Math.abs(Math.cos(t * 0.35 + seed)) * m, 0.08);
       },
     };
   },
@@ -550,7 +576,7 @@ export const KITS = {
       { slot: 'B', act: 'shopper', id: 'neuheiten', icon: 'spark', title: 'Neuheiten', text: 'Was gerade neu reinkam.', keys: /neu|new|trend|saison/i, opts: { seed: 2 } },
       { slot: 'C', act: 'shopper', id: 'beratung', icon: 'walk', title: 'Beratung', text: 'Wir helfen dir, das Richtige zu finden.', keys: /beratung|service|hilfe/i, opts: { seed: 1, staff: true } },
       { slot: 'D', act: 'lounge', id: 'lounge', icon: 'coffee', title: 'Ruhezone', text: 'Kurz sitzen, Kaffee, weiter stöbern.', keys: /kaffee|lounge/i },
-      { slot: 'E', act: 'dining', id: 'tisch', icon: 'spark', title: 'Highlights', text: 'Unsere Lieblinge auf einen Blick.', keys: /angebot|sale|aktion|rabatt/i, opts: { seed: 3 } },
+      { slot: 'E', act: 'display', id: 'highlights', icon: 'spark', title: 'Highlights', text: 'Unsere Lieblinge auf einen Blick.', keys: /angebot|sale|aktion|rabatt/i, opts: { seed: 3 } },
       { slot: 'F', act: 'cashier', id: 'kasse', icon: 'bag', title: 'Kasse', text: 'Schnell bezahlt, schön verpackt.', keys: /bezahl|kasse|twint|karte|geschenk/i },
     ],
     floor: 'tile', wallStyle: 'panel',
