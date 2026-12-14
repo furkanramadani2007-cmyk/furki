@@ -1,0 +1,161 @@
+{
+  "lang": "de",
+  "kit": "retail",
+  "business": {
+    "name": "Blumen Mia",
+    "tagline": "Laden in Uster",
+    "city": "Uster",
+    "address": "",
+    "phone": "",
+    "email": "",
+    "website": "Blumen Mia",
+    "social": {},
+    "hours": [],
+    "hoursMachine": {},
+    "timezone": "Europe/Zurich",
+    "logo": ""
+  },
+  "palette": {
+    "ink": "#0d0b10",
+    "navy": "#16131b",
+    "navy-2": "#211c29",
+    "royal": "#5b3f8c",
+    "gold": "#f0b8c8",
+    "gold-2": "#d98aa3",
+    "gold-hi": "#fbe0e8",
+    "sun": "#ffd166",
+    "ivory": "#f4efe4",
+    "mute": "#a3acc6",
+    "line": "#f0b8c833",
+    "glass": "#16131b9e"
+  },
+  "fonts": {
+    "display": "\"DM Serif Display\", Georgia, serif",
+    "body": "\"Manrope\", system-ui, sans-serif",
+    "display3d": "\"DM Serif Display\", Georgia, serif",
+    "googleHref": "https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap"
+  },
+  "scene": {
+    "wall": "#5b3f8c",
+    "wallStyle": "panel",
+    "floor": "#d9cbb8",
+    "floorType": "tile",
+    "metal": "#f0b8c8",
+    "furniture": "#2a2333",
+    "accent": "#5b3f8c",
+    "accent2": "#ffd166",
+    "uniform": "#14151a",
+    "neon": "#f0b8c8",
+    "description": "3D-Ansicht von Blumen Mia: animierte Figuren an 6 Stationen."
+  },
+  "hero": {
+    "kicker": "Blumen Mia · Uster",
+    "title": "Schau rein.",
+    "titleEm": "Find dein Ding.",
+    "hint": "Tippe auf eine Nummer und schau dich um."
+  },
+  "sections": {
+    "servicesTitle": "Unser Sortiment.",
+    "servicesLead": "",
+    "galleryTitle": "Im Laden.",
+    "visitTitle": "Besuch uns."
+  },
+  "statement": "",
+  "statementGold": [],
+  "about": null,
+  "services": [
+    {
+      "group": "Sortiment",
+      "icon": "bag",
+      "items": [
+        {
+          "icon": "bag",
+          "name": "Ausgewählte Produkte, gut sortiert.",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "group": "Neuheiten",
+      "icon": "spark",
+      "items": [
+        {
+          "icon": "spark",
+          "name": "Was gerade neu reinkam.",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "group": "Beratung",
+      "icon": "walk",
+      "items": [
+        {
+          "icon": "walk",
+          "name": "Wir helfen dir, das Richtige zu finden.",
+          "price": ""
+        }
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "sortiment",
+      "title": "Sortiment",
+      "icon": "bag",
+      "text": "Ausgewählte Produkte, gut sortiert.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "neuheiten",
+      "title": "Neuheiten",
+      "icon": "spark",
+      "text": "Was gerade neu reinkam.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "beratung",
+      "title": "Beratung",
+      "icon": "walk",
+      "text": "Wir helfen dir, das Richtige zu finden.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "lounge",
+      "title": "Ruhezone",
+      "icon": "coffee",
+      "text": "Kurz sitzen, Kaffee, weiter stöbern.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "tisch",
+      "title": "Highlights",
+      "icon": "spark",
+      "text": "Unsere Lieblinge auf einen Blick.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "kasse",
+      "title": "Kasse",
+      "icon": "bag",
+      "text": "Schnell bezahlt, schön verpackt.",
+      "img": "",
+      "list": []
+    }
+  ],
+  "gallery": [],
+  "marquee": [
+    "Sortiment",
+    "Neuheiten",
+    "Beratung",
+    "Ruhezone",
+    "Highlights",
+    "Kasse"
+  ],
+  "disclaimer": "Designkonzept – kein offizieller Auftritt von Blumen Mia. Inhalte und Bilder von Blumen Mia."
+}

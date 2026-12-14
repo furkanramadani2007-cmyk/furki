@@ -1,0 +1,28 @@
+# Firmen-Handbuch (furki)
+
+Dieses Repo ist das gemeinsame Büro. Jeder Chat liest hier, was es gibt, und legt seine Ergebnisse als Dateien ab – so wissen spätere Chats Bescheid. Antworte dem Nutzer auf Deutsch, menschlich und einfach.
+
+## Geschäftszweige und wo sie liegen
+
+| Zweig | Ordner | Wie |
+|---|---|---|
+| 3D-Websites für Firmen (jede Branche) | `studio/` | Skill `/studio` bzw. `node studio/run.mjs new <website>` – Anleitung `studio/README.md` |
+| Kunden (Recherche, Entscheidungen, E-Mail, Bericht) | `studio/out/<kunde>/` | wird von der Engine angelegt |
+| Reels/Shorts (Video aus Code) | `hoodbarber-reel/` als Vorlage | Lemo-Opuscar-Stil (siehe unten) |
+| Erstes Einzelprojekt Hood Barber 32 | `hoodbarber/` | Handarbeit, Vorbild für die Engine |
+
+## Regeln, um Tokens zu sparen
+
+1. **Die Engine macht die Arbeit, nicht der Chat.** Für eine neue Firma immer zuerst `node studio/run.mjs new …` laufen lassen, dann nur das Ergebnis prüfen.
+2. **Entscheiden statt neu schreiben.** Änderungen nur über `studio/out/<kunde>/overrides.json` (kleines JSON), dann `node studio/run.mjs build <kunde>`. Keine Website-Dateien von Hand ändern – sie werden beim nächsten Build überschrieben.
+3. **Neue Branche oder neue Bewegung?** Nur dann Code anfassen: Station in `studio/engine/kits.js` (KITS + ACT), Möbel in `studio/engine/props.js`.
+4. Nichts veröffentlichen und keine E-Mails senden, ohne dass der Nutzer es ausdrücklich will. Fremde Firmen-Websites sind Designkonzepte, keine offiziellen Auftritte.
+
+## Netzwerk in der Cloud
+
+Die Cloud-Umgebung lässt nur freigegebene Websites zu. Für eine neue Kunden-Website muss deren Host freigegeben werden (Umgebung „furki“). Auf dem eigenen Computer gibt es diese Grenze nicht.
+
+## Werkzeuge
+
+- ECC-Plugin ist für dieses Repo aktiv (`.claude/settings.json`).
+- Lemo-Opuscar (Videos aus Code): Anleitung in `hoodbarber-reel/TREATMENT.md` und `build.sh`. Stil-Anleitungen sind nur nicht-kommerziell lizenziert (CC BY-NC 4.0).

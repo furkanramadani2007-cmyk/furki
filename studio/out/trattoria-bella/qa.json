@@ -1,0 +1,12 @@
+{
+  "errors": [],
+  "checks": {
+    "desktopOverflow": 0,
+    "desktopHotspots": 6,
+    "desktopPanel": true,
+    "mobileOverflow": 0,
+    "mobileHotspots": 6,
+    "mobilePanel": true
+  },
+  "ok": true
+}

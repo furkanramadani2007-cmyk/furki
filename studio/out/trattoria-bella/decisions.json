@@ -1,0 +1,161 @@
+{
+  "lang": "de",
+  "kit": "restaurant",
+  "business": {
+    "name": "Trattoria Bella",
+    "tagline": "Restaurant in Zürich",
+    "city": "Zürich",
+    "address": "",
+    "phone": "",
+    "email": "",
+    "website": "Trattoria Bella",
+    "social": {},
+    "hours": [],
+    "hoursMachine": {},
+    "timezone": "Europe/Zurich",
+    "logo": ""
+  },
+  "palette": {
+    "ink": "#140b07",
+    "navy": "#1e110b",
+    "navy-2": "#2a1810",
+    "royal": "#7a2e1d",
+    "gold": "#e8b56a",
+    "gold-2": "#c98d3f",
+    "gold-hi": "#f7deb0",
+    "sun": "#f2a51a",
+    "ivory": "#f4efe4",
+    "mute": "#a3acc6",
+    "line": "#e8b56a33",
+    "glass": "#1e110b9e"
+  },
+  "fonts": {
+    "display": "\"Playfair Display\", Georgia, serif",
+    "body": "\"Manrope\", system-ui, sans-serif",
+    "display3d": "\"Playfair Display\", Georgia, serif",
+    "googleHref": "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap"
+  },
+  "scene": {
+    "wall": "#7a2e1d",
+    "wallStyle": "panel",
+    "floor": "#8c5a35",
+    "floorType": "wood",
+    "metal": "#e8b56a",
+    "furniture": "#2b1a12",
+    "accent": "#7a2e1d",
+    "accent2": "#e8b56a",
+    "uniform": "#14151a",
+    "neon": "#ffb36b",
+    "description": "3D-Ansicht von Trattoria Bella: animierte Figuren an 6 Stationen."
+  },
+  "hero": {
+    "kicker": "Trattoria Bella · Zürich",
+    "title": "Hunger?",
+    "titleEm": "Tisch ist frei.",
+    "hint": "Tippe auf eine Nummer und schau dich um."
+  },
+  "sections": {
+    "servicesTitle": "Die Karte.",
+    "servicesLead": "",
+    "galleryTitle": "Schau rein.",
+    "visitTitle": "Wir freuen uns auf dich."
+  },
+  "statement": "",
+  "statementGold": [],
+  "about": null,
+  "services": [
+    {
+      "group": "Küche",
+      "icon": "pan",
+      "items": [
+        {
+          "icon": "pan",
+          "name": "Frisch gekocht, vor deinen Augen.",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "group": "Bar & Kaffee",
+      "icon": "coffee",
+      "items": [
+        {
+          "icon": "coffee",
+          "name": "Espresso, Drinks und mehr.",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "group": "Tische",
+      "icon": "plate",
+      "items": [
+        {
+          "icon": "plate",
+          "name": "Platz für zwei oder für alle.",
+          "price": ""
+        }
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "kueche",
+      "title": "Küche",
+      "icon": "pan",
+      "text": "Frisch gekocht, vor deinen Augen.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "bar",
+      "title": "Bar & Kaffee",
+      "icon": "coffee",
+      "text": "Espresso, Drinks und mehr.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "tisch",
+      "title": "Tische",
+      "icon": "plate",
+      "text": "Platz für zwei oder für alle.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "lounge",
+      "title": "Lounge",
+      "icon": "spark",
+      "text": "Gemütlich sitzen und bleiben.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "service",
+      "title": "Service",
+      "icon": "walk",
+      "text": "Schnell am Tisch, mit Lächeln.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "empfang",
+      "title": "Empfang",
+      "icon": "pin",
+      "text": "Willkommen – wir zeigen dir deinen Platz.",
+      "img": "",
+      "list": []
+    }
+  ],
+  "gallery": [],
+  "marquee": [
+    "Küche",
+    "Bar & Kaffee",
+    "Tische",
+    "Lounge",
+    "Service",
+    "Empfang"
+  ],
+  "disclaimer": "Designkonzept – kein offizieller Auftritt von Trattoria Bella. Inhalte und Bilder von Trattoria Bella."
+}

@@ -1,0 +1,6 @@
+node_modules/
+out/*/video-tmp/
+out/*/demo.webm
+out/*/demo.mp4
+out/*/site/
+out/*/screens/

@@ -1,0 +1,161 @@
+{
+  "lang": "de",
+  "kit": "gym",
+  "business": {
+    "name": "Iron Gym",
+    "tagline": "Fitness in Winterthur",
+    "city": "Winterthur",
+    "address": "",
+    "phone": "",
+    "email": "",
+    "website": "Iron Gym",
+    "social": {},
+    "hours": [],
+    "hoursMachine": {},
+    "timezone": "Europe/Zurich",
+    "logo": ""
+  },
+  "palette": {
+    "ink": "#07080a",
+    "navy": "#0e1014",
+    "navy-2": "#16191f",
+    "royal": "#c2361f",
+    "gold": "#ff6a3d",
+    "gold-2": "#e04a1f",
+    "gold-hi": "#ffb199",
+    "sun": "#ffd23f",
+    "ivory": "#f4efe4",
+    "mute": "#a3acc6",
+    "line": "#ff6a3d33",
+    "glass": "#0e10149e"
+  },
+  "fonts": {
+    "display": "\"Bebas Neue\", Impact, sans-serif",
+    "body": "\"Manrope\", system-ui, sans-serif",
+    "display3d": "\"Bebas Neue\", Impact, sans-serif",
+    "googleHref": "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700&display=swap"
+  },
+  "scene": {
+    "wall": "#c2361f",
+    "wallStyle": "panel",
+    "floor": "#2b2d31",
+    "floorType": "rubber",
+    "metal": "#ff6a3d",
+    "furniture": "#121317",
+    "accent": "#c2361f",
+    "accent2": "#ffd23f",
+    "uniform": "#14151a",
+    "neon": "#ff6a3d",
+    "description": "3D-Ansicht von Iron Gym: animierte Figuren an 6 Stationen."
+  },
+  "hero": {
+    "kicker": "Iron Gym · Winterthur",
+    "title": "Stärker werden.",
+    "titleEm": "Jeden Tag.",
+    "hint": "Tippe auf eine Nummer und schau dich um."
+  },
+  "sections": {
+    "servicesTitle": "Abos & Kurse.",
+    "servicesLead": "",
+    "galleryTitle": "Das Studio.",
+    "visitTitle": "Komm zum Probetraining."
+  },
+  "statement": "",
+  "statementGold": [],
+  "about": null,
+  "services": [
+    {
+      "group": "Cardio",
+      "icon": "walk",
+      "items": [
+        {
+          "icon": "walk",
+          "name": "Laufbänder mit Blick ins Studio.",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "group": "Ausdauer",
+      "icon": "clock",
+      "items": [
+        {
+          "icon": "clock",
+          "name": "Intervalle, Pace, Puls.",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "group": "Krafttraining",
+      "icon": "dumbbell",
+      "items": [
+        {
+          "icon": "dumbbell",
+          "name": "Freie Gewichte mit Spotter.",
+          "price": ""
+        }
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "cardio",
+      "title": "Cardio",
+      "icon": "walk",
+      "text": "Laufbänder mit Blick ins Studio.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "cardio2",
+      "title": "Ausdauer",
+      "icon": "clock",
+      "text": "Intervalle, Pace, Puls.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "kraft",
+      "title": "Krafttraining",
+      "icon": "dumbbell",
+      "text": "Freie Gewichte mit Spotter.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "hanteln",
+      "title": "Hanteln",
+      "icon": "dumbbell",
+      "text": "Vor dem Spiegel, Technik zuerst.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "functional",
+      "title": "Functional",
+      "icon": "spark",
+      "text": "Matten, Kurse, Mobility.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "empfang",
+      "title": "Empfang",
+      "icon": "key",
+      "text": "Probetraining? Komm vorbei.",
+      "img": "",
+      "list": []
+    }
+  ],
+  "gallery": [],
+  "marquee": [
+    "Cardio",
+    "Ausdauer",
+    "Krafttraining",
+    "Hanteln",
+    "Functional",
+    "Empfang"
+  ],
+  "disclaimer": "Designkonzept – kein offizieller Auftritt von Iron Gym. Inhalte und Bilder von Iron Gym."
+}

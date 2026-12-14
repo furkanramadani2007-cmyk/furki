@@ -1,0 +1,161 @@
+{
+  "lang": "de",
+  "kit": "office",
+  "business": {
+    "name": "Treuhand Keller",
+    "tagline": "Büro in Bern",
+    "city": "Bern",
+    "address": "",
+    "phone": "",
+    "email": "",
+    "website": "Treuhand Keller",
+    "social": {},
+    "hours": [],
+    "hoursMachine": {},
+    "timezone": "Europe/Zurich",
+    "logo": ""
+  },
+  "palette": {
+    "ink": "#060a12",
+    "navy": "#0b1220",
+    "navy-2": "#121c30",
+    "royal": "#2453c7",
+    "gold": "#7fd1c7",
+    "gold-2": "#4fb3a7",
+    "gold-hi": "#c8f0ea",
+    "sun": "#ffd166",
+    "ivory": "#f4efe4",
+    "mute": "#a3acc6",
+    "line": "#7fd1c733",
+    "glass": "#0b12209e"
+  },
+  "fonts": {
+    "display": "\"Fraunces\", Georgia, serif",
+    "body": "\"Manrope\", system-ui, sans-serif",
+    "display3d": "\"Fraunces\", Georgia, serif",
+    "googleHref": "https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap"
+  },
+  "scene": {
+    "wall": "#2453c7",
+    "wallStyle": "panel",
+    "floor": "#8a6a4a",
+    "floorType": "wood",
+    "metal": "#7fd1c7",
+    "furniture": "#1b2233",
+    "accent": "#2453c7",
+    "accent2": "#ffd166",
+    "uniform": "#14151a",
+    "neon": "#7fd1c7",
+    "description": "3D-Ansicht von Treuhand Keller: animierte Figuren an 6 Stationen."
+  },
+  "hero": {
+    "kicker": "Treuhand Keller · Bern",
+    "title": "Wir sind für dich da.",
+    "titleEm": "Persönlich.",
+    "hint": "Tippe auf eine Nummer und schau dich um."
+  },
+  "sections": {
+    "servicesTitle": "Unsere Leistungen.",
+    "servicesLead": "",
+    "galleryTitle": "Einblicke.",
+    "visitTitle": "Kontakt aufnehmen."
+  },
+  "statement": "",
+  "statementGold": [],
+  "about": null,
+  "services": [
+    {
+      "group": "Unser Team",
+      "icon": "spark",
+      "items": [
+        {
+          "icon": "spark",
+          "name": "Menschen, die sich um dein Anliegen kümmern.",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "group": "Leistungen",
+      "icon": "clock",
+      "items": [
+        {
+          "icon": "clock",
+          "name": "Was wir für dich tun.",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "group": "Beratung",
+      "icon": "walk",
+      "items": [
+        {
+          "icon": "walk",
+          "name": "Erstgespräch – unverbindlich.",
+          "price": ""
+        }
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "team",
+      "title": "Unser Team",
+      "icon": "spark",
+      "text": "Menschen, die sich um dein Anliegen kümmern.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "leistung",
+      "title": "Leistungen",
+      "icon": "clock",
+      "text": "Was wir für dich tun.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "beratung",
+      "title": "Beratung",
+      "icon": "walk",
+      "text": "Erstgespräch – unverbindlich.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "lounge",
+      "title": "Warten & Kaffee",
+      "icon": "coffee",
+      "text": "Kurz Platz nehmen.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "arbeit",
+      "title": "So arbeiten wir",
+      "icon": "spark",
+      "text": "Klar, schnell, persönlich.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "empfang",
+      "title": "Empfang",
+      "icon": "pin",
+      "text": "Hier findest du uns.",
+      "img": "",
+      "list": []
+    }
+  ],
+  "gallery": [],
+  "marquee": [
+    "Unser Team",
+    "Leistungen",
+    "Beratung",
+    "Warten & Kaffee",
+    "So arbeiten wir",
+    "Empfang"
+  ],
+  "disclaimer": "Designkonzept – kein offizieller Auftritt von Treuhand Keller. Inhalte und Bilder von Treuhand Keller."
+}

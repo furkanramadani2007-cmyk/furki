@@ -1,0 +1,161 @@
+{
+  "lang": "de",
+  "kit": "hotel",
+  "business": {
+    "name": "Hotel Alpenblick",
+    "tagline": "Hotel in Luzern",
+    "city": "Luzern",
+    "address": "",
+    "phone": "",
+    "email": "",
+    "website": "Hotel Alpenblick",
+    "social": {},
+    "hours": [],
+    "hoursMachine": {},
+    "timezone": "Europe/Zurich",
+    "logo": ""
+  },
+  "palette": {
+    "ink": "#06110f",
+    "navy": "#0b1c19",
+    "navy-2": "#122a25",
+    "royal": "#1f5a4e",
+    "gold": "#d9bf8c",
+    "gold-2": "#b89a5e",
+    "gold-hi": "#f2e4c4",
+    "sun": "#e9c46a",
+    "ivory": "#f4efe4",
+    "mute": "#a3acc6",
+    "line": "#d9bf8c33",
+    "glass": "#0b1c199e"
+  },
+  "fonts": {
+    "display": "\"Cormorant Garamond\", Georgia, serif",
+    "body": "\"Manrope\", system-ui, sans-serif",
+    "display3d": "\"Cormorant Garamond\", Georgia, serif",
+    "googleHref": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap"
+  },
+  "scene": {
+    "wall": "#1f5a4e",
+    "wallStyle": "panel",
+    "floor": "#6b5b4b",
+    "floorType": "carpet",
+    "metal": "#d9bf8c",
+    "furniture": "#2b2622",
+    "accent": "#1f5a4e",
+    "accent2": "#d9bf8c",
+    "uniform": "#14151a",
+    "neon": "#9fe3d2",
+    "description": "3D-Ansicht von Hotel Alpenblick: animierte Figuren an 6 Stationen."
+  },
+  "hero": {
+    "kicker": "Hotel Alpenblick · Luzern",
+    "title": "Willkommen.",
+    "titleEm": "Schlaf gut.",
+    "hint": "Tippe auf eine Nummer und schau dich um."
+  },
+  "sections": {
+    "servicesTitle": "Zimmer & Preise.",
+    "servicesLead": "",
+    "galleryTitle": "Ein Blick ins Haus.",
+    "visitTitle": "So findest du uns."
+  },
+  "statement": "",
+  "statementGold": [],
+  "about": null,
+  "services": [
+    {
+      "group": "Rezeption",
+      "icon": "key",
+      "items": [
+        {
+          "icon": "key",
+          "name": "Check-in rund um die Uhr, Schlüssel in Sekunden.",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "group": "Lobby",
+      "icon": "coffee",
+      "items": [
+        {
+          "icon": "coffee",
+          "name": "Ankommen, Kaffee, durchatmen.",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "group": "Zimmer",
+      "icon": "bed",
+      "items": [
+        {
+          "icon": "bed",
+          "name": "Ruhige Zimmer mit allem, was du brauchst.",
+          "price": ""
+        }
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "rezeption",
+      "title": "Rezeption",
+      "icon": "key",
+      "text": "Check-in rund um die Uhr, Schlüssel in Sekunden.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "lobby",
+      "title": "Lobby",
+      "icon": "coffee",
+      "text": "Ankommen, Kaffee, durchatmen.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "zimmer",
+      "title": "Zimmer",
+      "icon": "bed",
+      "text": "Ruhige Zimmer mit allem, was du brauchst.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "bar",
+      "title": "Hotelbar",
+      "icon": "spark",
+      "text": "Drinks am Abend.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "restaurant",
+      "title": "Restaurant",
+      "icon": "plate",
+      "text": "Frühstück bis Dinner im Haus.",
+      "img": "",
+      "list": []
+    },
+    {
+      "id": "service",
+      "title": "Service",
+      "icon": "bag",
+      "text": "Wir tragen dein Gepäck aufs Zimmer.",
+      "img": "",
+      "list": []
+    }
+  ],
+  "gallery": [],
+  "marquee": [
+    "Rezeption",
+    "Lobby",
+    "Zimmer",
+    "Hotelbar",
+    "Restaurant",
+    "Service"
+  ],
+  "disclaimer": "Designkonzept – kein offizieller Auftritt von Hotel Alpenblick. Inhalte und Bilder von Hotel Alpenblick."
+}
