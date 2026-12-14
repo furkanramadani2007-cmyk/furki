@@ -65,7 +65,7 @@ async function main() {
     log('Studio', `Website läuft: ${url}  (Strg+C zum Beenden)`);
   } else if (cmd === 'list') {
     const out = path.join(STUDIO, 'out');
-    for (const d of fs.existsSync(out) ? fs.readdirSync(out) : []) {
+    for (const d of (fs.existsSync(out) ? fs.readdirSync(out) : []).filter((x) => !x.startsWith('_'))) {
       const dec = readJSON(path.join(out, d, 'decisions.json'), {});
       console.log(`${d.padEnd(32)} ${dec.kit || '-'}  ${dec.business?.name || ''}`);
     }
