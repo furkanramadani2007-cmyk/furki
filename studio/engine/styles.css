@@ -268,7 +268,7 @@ em { font-style: italic; color: var(--gold); }
 .card th { text-align: left; font-weight: 500; color: #cdd3e6; }
 .card td { text-align: right; font-variant-numeric: tabular-nums; }
 .card tr.is-today th, .card tr.is-today td { color: var(--gold-hi); font-weight: 700; }
-.card tr.is-today th::after { content: " · heute"; font-weight: 500; font-size: 12px; color: var(--gold); }
+.card tr.is-today th::after { content: var(--today, " · heute"); font-weight: 500; font-size: 12px; color: var(--gold); }
 @media (max-width: 860px) { .visit__grid { grid-template-columns: 1fr; } }
 
 /* Footer */

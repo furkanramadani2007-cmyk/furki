@@ -60,13 +60,30 @@ $('#aboutText').innerHTML = (CFG.about?.paragraphs || []).map((p) => `<p class="
 const B = CFG.business;
 $('#address').innerHTML = [B.name, ...(B.address || '').split(/,\s*/)].filter(Boolean).map(esc).join('<br>');
 $('#actions').innerHTML = [
-  `<a class="pill pill--gold" href="${esc(route)}" target="_blank" rel="noopener"><i data-icon="pin"></i>Route planen</a>`,
+  `<a class="pill pill--gold" href="${esc(route)}" target="_blank" rel="noopener"><i data-icon="pin"></i>${CFG.lang === 'en' ? 'Get directions' : 'Route planen'}</a>`,
   B.phone ? `<a class="pill" href="tel:${esc(B.phone.replace(/[^+\d]/g, ''))}"><i data-icon="phone"></i>${esc(B.phone)}</a>` : '',
   B.email ? `<a class="pill" href="mailto:${esc(B.email)}"><i data-icon="arrow"></i>${esc(B.email)}</a>` : '',
 ].join('');
 const soc = B.social || {};
 $('#social').innerHTML = [soc.instagram && `<a href="${esc(soc.instagram)}" target="_blank" rel="noopener"><i data-icon="insta"></i>Instagram</a>`, soc.tiktok && `<a href="${esc(soc.tiktok)}" target="_blank" rel="noopener"><i data-icon="tiktok"></i>TikTok</a>`, soc.facebook && `<a href="${esc(soc.facebook)}" target="_blank" rel="noopener"><i data-icon="arrow"></i>Facebook</a>`].filter(Boolean).join('');
 $('#hours tbody').innerHTML = (B.hours || []).map((h) => `<tr data-days="${esc((h.dayIdx || []).join(','))}"><th scope="row">${esc(h.days)}</th><td>${esc(h.time)}</td></tr>`).join('');
+
+// ---------- Sprache der Bedienung (de/en) ----------
+const L = CFG.lang === 'en'
+  ? { skip: 'Skip to content', services: 'Offer', gallery: 'Gallery', about: 'About', contact: 'Contact', route: 'Directions', pick: 'Choose an area', areas: 'Areas', drag: 'Drag to look around', close: 'Close', prev: 'Previous area', next: 'Next area', insights: 'Inside', address: 'Address', hours: 'Opening hours', view: 'view', overview: 'Overview', open: 'Open now · until', closed: 'Closed · opens', today: 'today', tomorrow: 'tomorrow', days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] }
+  : { skip: 'Zum Inhalt springen', services: 'Angebot', gallery: 'Galerie', about: 'Über uns', contact: 'Kontakt', route: 'Route', pick: 'Bereich wählen', areas: 'Bereiche', drag: 'Ziehen zum Umschauen', close: 'Schliessen', prev: 'Vorheriger Bereich', next: 'Nächster Bereich', insights: 'Einblicke', address: 'Adresse', hours: 'Öffnungszeiten', view: 'ansehen', overview: 'Überblick', open: 'Jetzt geöffnet · bis', closed: 'Geschlossen · öffnet', today: 'heute', tomorrow: 'morgen', days: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'] };
+const setLastText = (el, txt) => { if (!el) return; const n = [...el.childNodes].reverse().find((c) => c.nodeType === 3 && c.textContent.trim()); if (n) n.textContent = txt; else el.append(txt); };
+$('.skip').textContent = L.skip;
+const navT = { '#leistungen': L.services, '#galerie': L.gallery, '#about': L.about, '#besuch': L.contact };
+$$('.bar__nav a').forEach((a) => { a.textContent = navT[a.getAttribute('href')] || a.textContent; });
+$('#ctaTop span').textContent = L.route;
+$('#tabs').setAttribute('aria-label', L.pick); $('#chips').setAttribute('aria-label', L.areas);
+$('.panel__drag').textContent = L.drag; $('#panelClose').setAttribute('aria-label', L.close);
+$('#panelPrev').setAttribute('aria-label', L.prev); $('#panelNext').setAttribute('aria-label', L.next);
+setLastText($('#leistungen .kicker'), L.services); setLastText($('#galerie .kicker'), L.insights);
+setLastText($('#about .kicker'), L.about); setLastText($('#besuch .kicker'), L.contact);
+const cards = $$('#besuch .card h3'); setLastText(cards[0], L.address); setLastText(cards[1], L.hours);
+document.documentElement.style.setProperty('--today', `" · ${L.today}"`);
 
 mountIcons();
 
@@ -122,7 +139,7 @@ async function boot() {
   api.hotspots.forEach((h) => {
     const b = document.createElement('button');
     b.className = 'hs'; b.textContent = h.n;
-    b.setAttribute('aria-label', `${h.n} ${ZONES[h.id]?.title || ''} ansehen`);
+    b.setAttribute('aria-label', `${h.n} ${ZONES[h.id]?.title || ''} ${L.view}`);
     b.addEventListener('click', () => openZone(h.id));
     layer.append(b); els[h.id] = b;
   });
@@ -145,7 +162,7 @@ CFG.zones.forEach((z, i) => {
   chips.append(li);
 });
 const tabs = $('#tabs'), ink = $('.tabs__ink', tabs);
-[['overview', 'Überblick'], ...CFG.zones.filter((z, i) => [0, 3, 5].includes(i)).map((z) => [z.id, z.title])].forEach(([id, label]) => {
+[['overview', L.overview], ...CFG.zones.filter((z, i) => [0, 3, 5].includes(i)).map((z) => [z.id, z.title])].forEach(([id, label]) => {
   const b = document.createElement('button'); b.setAttribute('role', 'tab'); b.dataset.view = id; b.textContent = label;
   b.addEventListener('click', () => (id === 'overview' ? closeZone() : openZone(id)));
   tabs.append(b);
@@ -219,8 +236,8 @@ if (HM && Object.keys(HM).length) {
       const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: B.timezone || 'Europe/Zurich', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
       const day = DAY[p.weekday], min = +p.hour * 60 + +p.minute, h = HM[day];
       $$('#hours tr').forEach((tr) => tr.classList.toggle('is-today', tr.dataset.days.split(',').includes(String(day))));
-      if (h && min >= h[0] && min < h[1]) { el.dataset.state = 'open'; text.textContent = `Jetzt geöffnet · bis ${fmt(h[1])}`; return; }
-      for (let i = 0; i < 8; i++) { const d = (day + i) % 7, o = HM[d]; if (o && (i > 0 || min < o[0])) { el.dataset.state = 'closed'; text.textContent = `Geschlossen · öffnet ${i === 0 ? 'heute' : i === 1 ? 'morgen' : ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][d]} ${fmt(o[0])}`; return; } }
+      if (h && min >= h[0] && min < h[1]) { el.dataset.state = 'open'; text.textContent = `${L.open} ${fmt(h[1])}`; return; }
+      for (let i = 0; i < 8; i++) { const d = (day + i) % 7, o = HM[d]; if (o && (i > 0 || min < o[0])) { el.dataset.state = 'closed'; text.textContent = `${L.closed} ${i === 0 ? L.today : i === 1 ? L.tomorrow : L.days[d]} ${fmt(o[0])}`; return; } }
     } catch { el.hidden = true; }
   };
   update(); setInterval(update, 60_000);

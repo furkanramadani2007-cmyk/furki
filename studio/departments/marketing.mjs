@@ -106,7 +106,33 @@ Tippen, reinzoomen, umschauen.
 
 (Nur posten, wenn ${B.name} zugestimmt hat.)
 `;
-  fs.writeFileSync(path.join(dir, 'email.md'), email);
+  const placeEn = { hotel: 'hotel', restaurant: 'restaurant', gym: 'studio', retail: 'shop', barbershop: 'barbershop', office: 'office' }[decisions.kit] || 'business';
+  const emailEn = `# Email draft to ${B.name}
+
+**To:** ${B.email || '[email address from the website/imprint]'}
+**Subject:** Your ${placeEn} in 3D – an idea for ${B.name}
+
+Hello ${B.name} team,
+
+I had a look at your website and built a small demo from it: your ${placeEn} as a walkable 3D model where visitors look around with a tap – ${zones.slice(0, 3).join(', ')} and more. Your ${nServices ? `${nServices} offers with prices` : 'offers'}${B.hours?.length ? ', opening hours' : ''} and contact details are already included.
+
+You can see the demo here: ${demoUrl || '[insert demo link]'}
+
+Why this could be interesting for you:
+- Visitors understand in seconds what you offer – on their phone too.
+- The page stands out and gets shared (Instagram, WhatsApp).
+- Easy to maintain: prices and hours can be changed at any time.
+
+If you like it, I'd be happy to show you in 15 minutes how it would look live. Would a short call this week or next suit you?
+
+Kind regards
+[Your name]
+[Phone] · [Website]
+
+---
+*Note: the demo is a non-binding draft and not public. Content and images are taken from your website.*
+`;
+  fs.writeFileSync(path.join(dir, 'email.md'), decisions.lang === 'en' ? emailEn : email);
   fs.writeFileSync(path.join(dir, 'social.md'), social);
   log('Marketing', 'E-Mail-Entwurf und Social-Post geschrieben (nichts verschickt).');
 }

@@ -4,6 +4,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { log, readJSON, writeJSON, deepMerge } from './lib.mjs';
 import { KITS } from '../engine/kits.js';
+import { COPY_EN, STATIONS_EN, MISC_EN } from './i18n.mjs';
 
 // ---------- Branche erkennen ----------
 const SIGNALS = {
@@ -62,7 +63,8 @@ export function decide({ dir, brief, type }) {
     ink: pre.ink, navy: pre.navy, 'navy-2': pre['navy-2'], royal, gold: pre.gold, 'gold-2': pre['gold-2'], 'gold-hi': pre['gold-hi'], sun: pre.sun,
     ivory: '#f4efe4', mute: '#a3acc6', line: `${pre.gold}33`, glass: `${pre.navy}9e`,
   };
-  const C = COPY[kit];
+  const EN = brief.lang === 'en';
+  const C = EN ? COPY_EN[kit] : COPY[kit];
   const walkin = /ohne termin|walk.?in|first come/i.test(text) && C.walkin;
   const city = brief.city || '';
 
@@ -81,7 +83,7 @@ export function decide({ dir, brief, type }) {
   const zones = KITS[kit].stations.map((st, i) => {
     const matched = (brief.services || []).filter((s) => st.keys.test(s.name) || st.keys.test(s.group || '')).slice(0, 5);
     return {
-      id: st.id, title: st.title, icon: st.icon, text: st.text,
+      id: st.id, title: EN ? STATIONS_EN[`${kit}:${st.id}`][0] : st.title, icon: st.icon, text: EN ? STATIONS_EN[`${kit}:${st.id}`][1] : st.text,
       img: imgs.length ? `assets/${path.basename(imgs[i % imgs.length])}` : '',
       list: matched.map((s) => [iconFor(s.name, st.icon), s.name.replace(/\s*\(.*?\)\s*/g, ' ').trim(), fmtPrice(s.price)]),
     };
@@ -103,22 +105,22 @@ export function decide({ dir, brief, type }) {
     lang: brief.lang || 'de',
     kit,
     business: {
-      name: brief.name, tagline: brief.description?.slice(0, 120) || `${KITS[kit].label.split(' /')[0]} in ${city}`.trim(), city,
+      name: brief.name, tagline: brief.description?.slice(0, 120) || `${EN ? STATIONS_EN[`${kit}:${KITS[kit].stations[0].id}`][0] : KITS[kit].label.split(' /')[0]}${city ? ` in ${city}` : ''}`, city,
       address: brief.address || '', phone: brief.phone || '', email: brief.email || '', website: brief.source || '',
       social: brief.social || {}, hours: brief.hours || [], hoursMachine: brief.hoursMachine || {}, timezone: 'Europe/Zurich',
       logo: brief.logo ? `assets/${path.basename(brief.logo)}` : '',
     },
     palette,
     fonts: { display: pre.display, body: '"Manrope", system-ui, sans-serif', display3d: pre.display, googleHref: `https://fonts.googleapis.com/css2?family=${pre.fontsHref}&family=Manrope:wght@400;500;600;700&display=swap` },
-    scene: { wall: royal, wallStyle: pre.wallStyle, floor: pre.floor, floorType: pre.floorType, metal: pre.gold, furniture: pre.furniture, accent: royal, accent2: pre.accent2, uniform: '#14151a', neon: pre.neon, description: `3D-Ansicht von ${brief.name}: animierte Figuren an ${zones.length} Stationen.` },
-    hero: { kicker: [brief.name, city].filter(Boolean).join(' · '), title: walkin ? walkin[0] : C.title, titleEm: walkin ? walkin[1] : C.em, hint: 'Tippe auf eine Nummer und schau dich um.' },
-    sections: { servicesTitle: C.servicesTitle, servicesLead: services.some((g) => g.items.some((i) => i.price)) ? 'Preise laut Website. Änderungen vorbehalten.' : '', galleryTitle: C.galleryTitle, visitTitle: C.visitTitle },
+    scene: { wall: royal, wallStyle: pre.wallStyle, floor: pre.floor, floorType: pre.floorType, metal: pre.gold, furniture: pre.furniture, accent: royal, accent2: pre.accent2, uniform: '#14151a', neon: pre.neon, description: EN ? MISC_EN.description(brief.name, zones.length) : `3D-Ansicht von ${brief.name}: animierte Figuren an ${zones.length} Stationen.` },
+    hero: { kicker: [brief.name, city].filter(Boolean).join(' · '), title: walkin ? walkin[0] : C.title, titleEm: walkin ? walkin[1] : C.em, hint: EN ? MISC_EN.hint : 'Tippe auf eine Nummer und schau dich um.' },
+    sections: { servicesTitle: C.servicesTitle, servicesLead: services.some((g) => g.items.some((i) => i.price)) ? (EN ? MISC_EN.servicesLead : 'Preise laut Website. Änderungen vorbehalten.') : '', galleryTitle: C.galleryTitle, visitTitle: C.visitTitle },
     statement, statementGold: [],
-    about: aboutPars.length ? { title: 'Unsere Geschichte.', paragraphs: aboutPars.slice(0, 3), quote: '' } : null,
+    about: aboutPars.length ? { title: EN ? MISC_EN.aboutTitle : 'Unsere Geschichte.', paragraphs: aboutPars.slice(0, 3), quote: '' } : null,
     services, zones,
-    gallery: imgs.slice(0, 7).map((p, i) => ({ src: `assets/${path.basename(p)}`, alt: `${brief.name} – Bild ${i + 1}`, caption: zones[i % zones.length].title })),
-    marquee: [...new Set([...zones.map((z) => z.title), ...(walkin ? ['Ohne Termin'] : [])])],
-    disclaimer: `Designkonzept – kein offizieller Auftritt von ${brief.name}. Inhalte und Bilder von ${brief.source || 'Angaben des Kunden'}.`,
+    gallery: imgs.slice(0, 7).map((p, i) => ({ src: `assets/${path.basename(p)}`, alt: `${brief.name} – ${EN ? 'Image' : 'Bild'} ${i + 1}`, caption: zones[i % zones.length].title })),
+    marquee: [...new Set([...zones.map((z) => z.title), ...(walkin ? [EN ? MISC_EN.noTerm : 'Ohne Termin'] : [])])],
+    disclaimer: EN ? MISC_EN.disclaimer(brief.name, brief.source) : `Designkonzept – kein offizieller Auftritt von ${brief.name}. Inhalte und Bilder von ${brief.source || 'Angaben des Kunden'}.`,
   };
   const overrides = readJSON(path.join(dir, 'overrides.json'), {});
   const final = deepMerge(decisions, overrides);

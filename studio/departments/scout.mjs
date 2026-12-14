@@ -103,6 +103,13 @@ export async function scout({ target, dir, name, type, city }) {
   brief.lang = (html.match(/<html[^>]*lang=["']([a-z]{2})/i) || [])[1] || 'de';
   brief.title = meta(html, /<title>([\s\S]*?)<\/title>/i);
   brief.description = meta(html, /<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)/i) || meta(html, /<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']*)/i);
+  // Beschreibung aufräumen: Zeilenumbrüche, doppelte Teile, abgeschnittene Wörter
+  {
+    const parts = [...new Set(brief.description.split(/\n+|\s{2,}/).map((x) => x.trim()).filter(Boolean))];
+    let d = parts.join(' ').replace(/\s+/g, ' ').trim();
+    if (d.length > 160 || !/[.!?]$/.test(d)) { const cut = d.slice(0, 160); const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? ')); d = end > 40 ? cut.slice(0, end + 1) : cut.replace(/\s+\S*$/, '') + (d.length > 160 ? ' …' : ''); }
+    brief.description = d;
+  }
   brief.name ||= meta(html, /<meta[^>]+property=["']og:site_name["'][^>]+content=["']([^"']*)/i) || brief.title.split(/\s[-|–·]\s/).filter(Boolean).sort((a, b) => a.length - b.length)[0] || brief.title;
   brief.name = brief.name.replace(/^(home|startseite|willkommen)\s*[-|–·]\s*/i, '').trim();
   const lines = pages.flatMap((p) => textLines(p.html));
