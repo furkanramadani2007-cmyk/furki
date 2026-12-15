@@ -8,7 +8,7 @@ Hier steht, was Claude in diesem Repo **schon weiss**, damit es nicht jedes Mal 
 |---|---|
 | Website oder Seite gestalten, „sieht nach KI aus“ vermeiden | `design-regeln.md` und der Skill `frontend-design` |
 | Eine gute Vorlage nachbauen (Reel, Website, Animation) | `stilkarten/` – eine Karte pro Vorbild, Vorlage in `stilkarten/_vorlage.md` |
-| Geld verdienen, Angebote, Preise, Kunden finden | `geld-ideen.md` |
+| Geld verdienen, Angebote, Preise, Kunden finden | `geld-ideen.md` (Text) und `geld-uebersicht.html` (Diagramm, Rechner, Pakete, 30-Tage-Plan) |
 | Rechtliches: Nutzungsbedingungen, Schweiz, Bilder, Werbe-Mails | `recht-checkliste.md` |
 | Gratis-Werkzeuge statt Abos (Hosting, Video, 3D, KI) | `gratis-werkzeuge.md` |
 | Welche Skills es gibt, was installiert ist, deine GitHub-Sterne | `skills-empfehlungen.md` |

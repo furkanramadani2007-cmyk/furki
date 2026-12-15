@@ -1,5 +1,7 @@
 # Geld verdienen: Ideen und ein ehrlicher Plan
 
+**Bildliche Übersicht mit Rechner:** `wissen/geld-uebersicht.html`.
+
 **Vorweg:** Niemand kann dir Einnahmen garantieren. Preise unten sind Richtwerte aus Agentur-Angeboten (Quelle am Ende) und **Annahmen**, keine Zusagen. Teste jede Idee zuerst mit 3 echten Kunden, bevor du Zeit in Perfektion steckst.
 
 ## Wo dein Vorteil liegt
