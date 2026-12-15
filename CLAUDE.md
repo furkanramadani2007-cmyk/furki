@@ -12,6 +12,10 @@ Dieses Repo ist das gemeinsame Büro. Erklärung für Menschen: `ANLEITUNG.md`. 
 | Reels/Shorts als gestalteter Film | `hoodbarber-reel/` als Vorlage | Skill `/reel` (Lemo-Opuscar, aufwendig) |
 | Erstes Einzelprojekt Hood Barber 32 | `hoodbarber/` | Handarbeit, Vorbild für die Engine |
 
+## Gehirn (`wissen/`)
+
+Vor Design-, Verkaufs-, Rechts- oder Video-Aufgaben zuerst `wissen/README.md` lesen und nur die passende Datei laden (Design: `design-regeln.md` + Skill `frontend-design`; Geld: `geld-ideen.md`; Recht: `recht-checkliste.md`; Gratis-Tools: `gratis-werkzeuge.md`; Skills: `skills-empfehlungen.md`). Neue Erkenntnisse, die mehr als einmal nützlich sind, als kurzen Eintrag dort ergänzen, damit kein Chat bei null anfängt. Vorbilder des Nutzers (Reels/Websites) als Stilkarte in `wissen/stilkarten/` festhalten.
+
 ## Regeln, um Tokens zu sparen
 
 1. **Die Engine macht die Arbeit, nicht der Chat.** Für eine neue Firma immer zuerst `node studio/run.mjs new …` laufen lassen, dann nur das Ergebnis prüfen.
