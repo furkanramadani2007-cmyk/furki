@@ -19,6 +19,8 @@
 
 ## Video
 
+Für fotorealistische Menschen und Räume (Video-KI, lokale Modelle, 3D-Menschen) siehe `video-wege.md`.
+
 - ✅ **ffmpeg** – Schneiden, Umwandeln (Teil von `studio/`).
 - ✅ **Playwright** – nimmt Browser-Bewegung als Video auf (so entstehen unsere Reels).
 - ✅ **Remotion** (Videos mit Code): gratis für Einzelpersonen und Firmen bis 3 Personen, auch kommerziell; darüber kostet es. Die Lizenz soll sich mit Version 5.0 etwas ändern – vor langfristigen Plänen nachlesen.
