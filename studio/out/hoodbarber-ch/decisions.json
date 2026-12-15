@@ -1,0 +1,423 @@
+{
+  "lang": "de",
+  "kit": "barbershop",
+  "business": {
+    "name": "Hood Barber 32",
+    "tagline": "Welcome to Hood Barber 32 Ohne Termine - Only Walk-In! First come, first served. Wir sind immer mit genügend Personal fü",
+    "city": "Wetzikon",
+    "address": "Bahnhofstrasse 250, 8623 Wetzikon",
+    "phone": "044 930 32 30",
+    "email": "",
+    "website": "https://hoodbarber.ch",
+    "social": {
+      "instagram": "https://www.instagram.com/hood.barber32/",
+      "tiktok": "https://www.tiktok.com/@hood.barber32"
+    },
+    "hours": [
+      {
+        "days": "Montag – Freitag",
+        "time": "09:00 – 19:00",
+        "dayIdx": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "days": "Samstag",
+        "time": "08:30 – 18:00",
+        "dayIdx": [
+          6
+        ]
+      }
+    ],
+    "hoursMachine": {
+      "1": [
+        540,
+        1140
+      ],
+      "2": [
+        540,
+        1140
+      ],
+      "3": [
+        540,
+        1140
+      ],
+      "4": [
+        540,
+        1140
+      ],
+      "5": [
+        540,
+        1140
+      ],
+      "6": [
+        510,
+        1080
+      ]
+    },
+    "timezone": "Europe/Zurich",
+    "logo": "assets/logo.png"
+  },
+  "palette": {
+    "ink": "#040817",
+    "navy": "#070d24",
+    "navy-2": "#0c1638",
+    "royal": "#1d3a9e",
+    "gold": "#e2c275",
+    "gold-2": "#c9a24a",
+    "gold-hi": "#f6e3a8",
+    "sun": "#f2c11a",
+    "ivory": "#f4efe4",
+    "mute": "#a3acc6",
+    "line": "#e2c27533",
+    "glass": "#070d249e"
+  },
+  "fonts": {
+    "display": "\"Cormorant Garamond\", Georgia, serif",
+    "body": "\"Manrope\", system-ui, sans-serif",
+    "display3d": "\"Cormorant Garamond\", Georgia, serif",
+    "googleHref": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap"
+  },
+  "scene": {
+    "wall": "#1d3a9e",
+    "wallStyle": "curtain",
+    "floor": "#a07454",
+    "floorType": "wood",
+    "metal": "#e2c275",
+    "furniture": "#17181d",
+    "accent": "#1d3a9e",
+    "accent2": "#f2c11a",
+    "uniform": "#14151a",
+    "neon": "#7aa0ff",
+    "description": "3D-Ansicht von Hood Barber 32: animierte Figuren an 6 Stationen."
+  },
+  "hero": {
+    "kicker": "Hood Barber 32 · Wetzikon",
+    "title": "Komm rein.",
+    "titleEm": "Ohne Termin.",
+    "hint": "Tippe auf eine Nummer und schau dich um."
+  },
+  "sections": {
+    "servicesTitle": "Die Karte.",
+    "servicesLead": "Preise laut Website. Änderungen vorbehalten.",
+    "galleryTitle": "Mehr Lounge als Laden.",
+    "visitTitle": "Einfach vorbeikommen."
+  },
+  "statement": "An der Bahnhofstrasse 250 in Wetzikon erwartet dich ein moderner Barber Shop, in dem wir professionelle Dienstleistungen und ein aussergewöhnliches Erlebnis bieten. Unser Ziel ist es, dir mit viel Leidenschaft und handwerklicher Präzision den perfekten Look zu",
+  "statementGold": [],
+  "about": {
+    "title": "Unsere Geschichte.",
+    "paragraphs": [
+      "An der Bahnhofstrasse 250 in Wetzikon erwartet dich ein moderner Barber Shop, in dem wir professionelle Dienstleistungen und ein aussergewöhnliches Erlebnis bieten. Unser Ziel ist es, dir mit viel Leidenschaft und handwerklicher Präzision den perfekten Look zu verleihen.",
+      "Lass dich in einer entspannten Atmosphäre verwöhnen, während unser erfahrenes Team dir hochwertige Haarschnitte, stylische Bartpflege und exzellente Beratung bietet.",
+      "Tauche ein in unseren Alltag und sieh dir das Video unten an – es gibt dir einen Einblick in unsere Arbeit und die einzigartige Atmosphäre unseres Shops."
+    ],
+    "quote": ""
+  },
+  "services": [
+    {
+      "group": "Haare",
+      "icon": "scissors",
+      "items": [
+        {
+          "icon": "scissors",
+          "name": "Klassischer Haarschnitt",
+          "note": "",
+          "price": "35"
+        },
+        {
+          "icon": "clipper",
+          "name": "Fade Cut",
+          "note": "mit Null Verlauf",
+          "price": "39"
+        },
+        {
+          "icon": "scissors",
+          "name": "Scherenschnitt",
+          "note": "",
+          "price": "37"
+        },
+        {
+          "icon": "scissors",
+          "name": "Langhaarschnitt",
+          "note": "",
+          "price": "45"
+        },
+        {
+          "icon": "scissors",
+          "name": "Haarwäsche",
+          "note": "",
+          "price": "5"
+        }
+      ]
+    },
+    {
+      "group": "Bart",
+      "icon": "razor",
+      "items": [
+        {
+          "icon": "razor",
+          "name": "Traditionelle Gesichtsrasur",
+          "note": "",
+          "price": "23"
+        },
+        {
+          "icon": "beard",
+          "name": "Bart Kürzen / Formen / Konturen",
+          "note": "",
+          "price": "26"
+        },
+        {
+          "icon": "clipper",
+          "name": "Bart Stutzen",
+          "note": "eine Länge",
+          "price": "18"
+        }
+      ]
+    },
+    {
+      "group": "Augenbrauen",
+      "icon": "brow",
+      "items": [
+        {
+          "icon": "brow",
+          "name": "Augenbrauen Zupfen mit Fadentechnik",
+          "note": "",
+          "price": "15"
+        },
+        {
+          "icon": "razor",
+          "name": "Augenbrauen Zupfen mit Messertechnik",
+          "note": "",
+          "price": "7"
+        }
+      ]
+    },
+    {
+      "group": "Weiteres",
+      "icon": "clipper",
+      "items": [
+        {
+          "icon": "clipper",
+          "name": "Fade Cut + Bart",
+          "note": "",
+          "price": "60"
+        },
+        {
+          "icon": "scissors",
+          "name": "Kinderhaarschnitt",
+          "note": "ab 3 bis 12 Jahre",
+          "price": "28"
+        },
+        {
+          "icon": "scissors",
+          "name": "Haarentfernung mit Heisswachs",
+          "note": "Nase / Ohren / Wangen",
+          "price": "ab 5"
+        },
+        {
+          "icon": "scissors",
+          "name": "Haare Färben",
+          "note": "",
+          "price": "30"
+        },
+        {
+          "icon": "beard",
+          "name": "Bart Färben",
+          "note": "Schwarz / Braun",
+          "price": "20"
+        }
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "schnitt",
+      "title": "Haarschnitt",
+      "icon": "clipper",
+      "text": "Fade, Klassik oder Schere – sauber und präzise.",
+      "img": "assets/photo1.jpg",
+      "list": [
+        [
+          "scissors",
+          "Klassischer Haarschnitt",
+          "35"
+        ],
+        [
+          "clipper",
+          "Fade Cut",
+          "39"
+        ],
+        [
+          "scissors",
+          "Scherenschnitt",
+          "37"
+        ],
+        [
+          "scissors",
+          "Langhaarschnitt",
+          "45"
+        ],
+        [
+          "scissors",
+          "Haarwäsche",
+          "5"
+        ]
+      ]
+    },
+    {
+      "id": "bart",
+      "title": "Bart & Rasur",
+      "icon": "razor",
+      "text": "Konturen, Messer, heisse Tücher.",
+      "img": "assets/photo2.jpg",
+      "list": [
+        [
+          "razor",
+          "Traditionelle Gesichtsrasur",
+          "23"
+        ],
+        [
+          "beard",
+          "Bart Kürzen / Formen / Konturen",
+          "26"
+        ],
+        [
+          "clipper",
+          "Bart Stutzen",
+          "18"
+        ],
+        [
+          "clipper",
+          "Fade Cut + Bart",
+          "60"
+        ],
+        [
+          "beard",
+          "Bart Färben",
+          "20"
+        ]
+      ]
+    },
+    {
+      "id": "waschen",
+      "title": "Waschen & Farbe",
+      "icon": "wash",
+      "text": "Kopfwäsche, Farbe und Pflege.",
+      "img": "assets/photo3.jpg",
+      "list": [
+        [
+          "scissors",
+          "Haarentfernung mit Heisswachs",
+          "ab 5"
+        ],
+        [
+          "scissors",
+          "Haare Färben",
+          "30"
+        ],
+        [
+          "beard",
+          "Bart Färben",
+          "20"
+        ]
+      ]
+    },
+    {
+      "id": "lounge",
+      "title": "Lounge",
+      "icon": "coffee",
+      "text": "Warten mit Kaffee – entspannt.",
+      "img": "assets/photo4.jpg",
+      "list": []
+    },
+    {
+      "id": "billard",
+      "title": "Spiel & Spass",
+      "icon": "cue",
+      "text": "Eine Runde, bis du dran bist.",
+      "img": "assets/photo5.jpg",
+      "list": []
+    },
+    {
+      "id": "empfang",
+      "title": "Empfang",
+      "icon": "walk",
+      "text": "Reinkommen, Hallo sagen, Platz nehmen.",
+      "img": "assets/photo6.jpg",
+      "list": [
+        [
+          "clock",
+          "Montag – Freitag",
+          "09:00 – 19:00"
+        ],
+        [
+          "clock",
+          "Samstag",
+          "08:30 – 18:00"
+        ],
+        [
+          "phone",
+          "044 930 32 30",
+          ""
+        ],
+        [
+          "pin",
+          "Bahnhofstrasse 250, 8623 Wetzikon",
+          ""
+        ]
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "src": "assets/photo1.jpg",
+      "alt": "Hood Barber 32 – Bild 1",
+      "caption": "Haarschnitt"
+    },
+    {
+      "src": "assets/photo2.jpg",
+      "alt": "Hood Barber 32 – Bild 2",
+      "caption": "Bart & Rasur"
+    },
+    {
+      "src": "assets/photo3.jpg",
+      "alt": "Hood Barber 32 – Bild 3",
+      "caption": "Waschen & Farbe"
+    },
+    {
+      "src": "assets/photo4.jpg",
+      "alt": "Hood Barber 32 – Bild 4",
+      "caption": "Lounge"
+    },
+    {
+      "src": "assets/photo5.jpg",
+      "alt": "Hood Barber 32 – Bild 5",
+      "caption": "Spiel & Spass"
+    },
+    {
+      "src": "assets/photo6.jpg",
+      "alt": "Hood Barber 32 – Bild 6",
+      "caption": "Empfang"
+    },
+    {
+      "src": "assets/photo7.jpg",
+      "alt": "Hood Barber 32 – Bild 7",
+      "caption": "Haarschnitt"
+    }
+  ],
+  "marquee": [
+    "Haarschnitt",
+    "Bart & Rasur",
+    "Waschen & Farbe",
+    "Lounge",
+    "Spiel & Spass",
+    "Empfang",
+    "Ohne Termin"
+  ],
+  "disclaimer": "Designkonzept – kein offizieller Auftritt von Hood Barber 32. Inhalte und Bilder von https://hoodbarber.ch."
+}

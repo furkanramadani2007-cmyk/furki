@@ -1,0 +1,25 @@
+{
+  "contract": "Designkonzept-Landingpage für Hood Barber 32 (Wetzikon), Version 2. Job: Laufkundschaft zum Vorbeikommen bewegen und den Shop erlebbar machen. Vorbild (vom Nutzer per Bildschirmaufnahme geliefert): interaktive Hotel-Seite mit aufgeschnittenem 3D-Gebäude, nummerierten Punkten, Kamerafahrt in den Raum und Glas-Karte mit Rundum-Blick. Umsetzung: begehbares 3D-Diorama des Shops mit animierten Cartoon-Figuren (Haarschnitt mit Clipper, Rasur mit Messer, Haarwäsche, Lounge, Billard, Empfang), 6 Hotspots, Tabs Überblick/Stühle/Lounge/Eingang, Karte mit ziehbarem Foto und Grad-Anzeige. Einheitliche Sprache: Navy/Gold/Gelb aus dem echten Interieur, eigenes Linien-Icon-Set (24er Raster, 1.5 Strich), runde Nummern-Badges wie die Hotspots auch in Kapiteln und Galerie. Primäre Aktionen: Route planen, Anrufen, Preise ansehen.",
+  "targetViewports": ["1440x900", "390x844"],
+  "accessibility": { "status": "pass", "evidence": "Playwright mit reduced motion: erster Tab = Skip-Link; Bereiche per Tastatur (Chip + Enter) öffnen, Weiter-Button per Enter, Schliessen per Escape; Hotspots sind echte Buttons mit aria-label; Canvas mit role=img und Beschreibung; alle Bilder mit alt; keine Ziele unter 24 px; reduced motion zeigt alle Inhalte sofort, stoppt Laufband, Puls und Figurenbewegung weitgehend, Kamerafahrten springen direkt." },
+  "responsive": { "status": "pass", "evidence": "1440x900 und 390x844 gerendert, 0 px horizontaler Overflow. Desktop: Karte rechts, 3D-Bild per View-Offset nach links verschoben, Chips rechts unten. Mobile: Karte als Bottom-Sheet, 3D-Bild nach oben verschoben, Chips als wischbare Leiste, Galerie als Swipe-Karussell statt horizontalem Scroll, Preiskarten einspaltig." },
+  "contentStates": {
+    "loading": { "status": "pass", "evidence": "Loader mit Logo und Fortschrittsbalken bis zum ersten 3D-Frame (max. 6 s Fallback), danach Einflug der Kamera und aufploppende Möbel; Hotspots erscheinen erst nach dem Einflug." },
+    "empty": { "status": "not-applicable", "reason": "Statische Seite ohne geladene Datenlisten; alle Inhalte stehen fest im Code." },
+    "error": { "status": "pass", "evidence": "WebGL-Ausfall simuliert (getContext gibt null): Stage bekommt no-webgl, Shop-Foto mit Overlay erscheint, Loader schliesst; Screenshot mobile-no-webgl.png." },
+    "partial": { "status": "pass", "evidence": "Ohne Webfonts greifen Georgia/System-Fallbacks (Schriftwarten max. 1.5 s); Galerie-Bilder laden lazy in Rahmen fester Grösse." },
+    "success": { "status": "pass", "evidence": "Klick auf 01 fliegt zur Station, Karte zeigt Titel, Text und Preise; Weiter wechselt zu 02 Bart & Rasur; Status-Badge zeigt Zürich-Zeit korrekt (Sonntagabend: Geschlossen · öffnet morgen 09:00)." },
+    "permission": { "status": "not-applicable", "reason": "Keine Anmeldung, keine Formulare, keine Berechtigungen; nur öffentliche Links (tel:, Maps, Instagram, TikTok)." }
+  },
+  "renderedEvidence": [
+    { "viewport": "1440x900", "artifact": "desktop-over.png", "observation": "Ganzer Shop als Diorama mit 6 Hotspots, Tabs, Headline links unten, Bereichs-Liste rechts unten." },
+    { "viewport": "1440x900", "artifact": "desktop-zone1.png", "observation": "Kamera bei Station 01: Barber schneidet mit Clipper, Karte rechts mit Foto, Grad-Anzeige und Preisen." },
+    { "viewport": "1440x900", "artifact": "desktop-zone2.png", "observation": "Station 02: Rasur mit Messer und Schaum, Karte Bart & Rasur." },
+    { "viewport": "1440x900", "artifact": "desktop-preise.png", "observation": "Preiskarten mit einheitlichen Linien-Icons, Zahlen in Lining-Ziffern, Stammkunden-Deal." },
+    { "viewport": "1440x900", "artifact": "desktop-galerie.png", "observation": "Horizontal scrollende Galerie mit Nummern-Badges." },
+    { "viewport": "390x844", "artifact": "mobile-over.png", "observation": "Diorama oben, Headline und wischbare Chips unten, keine Überlappung mit Buttons." },
+    { "viewport": "390x844", "artifact": "mobile-zone1.png", "observation": "Station 01 im oberen Drittel sichtbar, Karte als Bottom-Sheet." },
+    { "viewport": "390x844", "artifact": "mobile-besuch.png", "observation": "Adresse und Öffnungszeiten einspaltig, Buttons gross genug." },
+    { "viewport": "390x844", "artifact": "mobile-no-webgl.png", "observation": "Fallback ohne WebGL: Foto statt 3D, Inhalte bedienbar." }
+  ]
+}

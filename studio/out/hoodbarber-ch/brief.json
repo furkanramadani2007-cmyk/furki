@@ -1,0 +1,210 @@
+{
+  "source": "https://hoodbarber.ch",
+  "fetchedAt": "2026-12-14T01:06:45.766Z",
+  "name": "Hood Barber 32",
+  "type": "",
+  "city": "Wetzikon",
+  "lang": "de",
+  "pages": [
+    "https://hoodbarber.ch",
+    "https://hoodbarber.ch/preisliste/",
+    "https://hoodbarber.ch/shop-2/",
+    "https://hoodbarber.ch/ueber-uns/"
+  ],
+  "title": "Home - Hood Barber 32",
+  "description": "Welcome to Hood Barber 32 Ohne Termine - Only Walk-In! First come, first served. Wir sind immer mit genügend Personal für dich da.",
+  "headings": [
+    "Welcome to Hood Barber 32",
+    "Sahin’s Barberclub in Wetzikon!",
+    "Unsere breite Palette an Dienstleistungen",
+    "Kontakt und Adresse",
+    "Öffnungszeiten",
+    "Unternehmen",
+    "Folge uns auf Social Media",
+    "Haare",
+    "Bart",
+    "Augenbrauen",
+    "Weiteres",
+    "Ohne Termine!",
+    "Hood Barber 32 – Sahin’s Barberclub",
+    "Bar & Lounge",
+    "Parkplatz",
+    "Bezahlung",
+    "Snackautomat",
+    "Was ist \"Hood Barber 32\"?",
+    "Die Geschichte des Barber/Shops"
+  ],
+  "phone": "044 930 32 30",
+  "email": "",
+  "address": "Bahnhofstrasse 250, 8623 Wetzikon",
+  "hours": [
+    {
+      "days": "Montag – Freitag",
+      "time": "09:00 – 19:00",
+      "dayIdx": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "days": "Samstag",
+      "time": "08:30 – 18:00",
+      "dayIdx": [
+        6
+      ]
+    }
+  ],
+  "hoursMachine": {
+    "1": [
+      540,
+      1140
+    ],
+    "2": [
+      540,
+      1140
+    ],
+    "3": [
+      540,
+      1140
+    ],
+    "4": [
+      540,
+      1140
+    ],
+    "5": [
+      540,
+      1140
+    ],
+    "6": [
+      510,
+      1080
+    ]
+  },
+  "services": [
+    {
+      "group": "Haare",
+      "name": "Klassischer Haarschnitt",
+      "price": "35",
+      "note": ""
+    },
+    {
+      "group": "Haare",
+      "name": "Fade Cut (mit Null Verlauf)",
+      "price": "39",
+      "note": ""
+    },
+    {
+      "group": "Haare",
+      "name": "Scherenschnitt",
+      "price": "37",
+      "note": ""
+    },
+    {
+      "group": "Haare",
+      "name": "Langhaarschnitt",
+      "price": "45",
+      "note": ""
+    },
+    {
+      "group": "Haare",
+      "name": "Haarwäsche",
+      "price": "5",
+      "note": ""
+    },
+    {
+      "group": "Bart",
+      "name": "Traditionelle Gesichtsrasur",
+      "price": "23",
+      "note": ""
+    },
+    {
+      "group": "Bart",
+      "name": "Bart Kürzen / Formen / Konturen",
+      "price": "26",
+      "note": ""
+    },
+    {
+      "group": "Bart",
+      "name": "Bart Stutzen (eine Länge)",
+      "price": "18",
+      "note": ""
+    },
+    {
+      "group": "Augenbrauen",
+      "name": "Augenbrauen Zupfen mit Fadentechnik",
+      "price": "15",
+      "note": ""
+    },
+    {
+      "group": "Augenbrauen",
+      "name": "Augenbrauen Zupfen mit Messertechnik",
+      "price": "7",
+      "note": ""
+    },
+    {
+      "group": "Weiteres",
+      "name": "Fade Cut + Bart",
+      "price": "60",
+      "note": ""
+    },
+    {
+      "group": "Weiteres",
+      "name": "Kinderhaarschnitt (ab 3 bis 12 Jahre)",
+      "price": "28",
+      "note": ""
+    },
+    {
+      "group": "Weiteres",
+      "name": "Haarentfernung mit Heisswachs (Nase / Ohren / Wangen)",
+      "price": "ab 5",
+      "note": ""
+    },
+    {
+      "group": "Weiteres",
+      "name": "Haare Färben",
+      "price": "30",
+      "note": ""
+    },
+    {
+      "group": "Weiteres",
+      "name": "Bart Färben (Schwarz / Braun)",
+      "price": "20",
+      "note": ""
+    }
+  ],
+  "about": [
+    "An der Bahnhofstrasse 250 in Wetzikon erwartet dich ein moderner Barber Shop, in dem wir professionelle Dienstleistungen und ein aussergewöhnliches Erlebnis bieten. Unser Ziel ist es, dir mit viel Leidenschaft und handwerklicher Präzision den perfekten Look zu verleihen.",
+    "Lass dich in einer entspannten Atmosphäre verwöhnen, während unser erfahrenes Team dir hochwertige Haarschnitte, stylische Bartpflege und exzellente Beratung bietet.",
+    "Tauche ein in unseren Alltag und sieh dir das Video unten an – es gibt dir einen Einblick in unsere Arbeit und die einzigartige Atmosphäre unseres Shops.",
+    "Als Barbershop in bester Tradition sind wir darauf spezialisiert, dir ein stilvolles, selbstbewusstes und maskulines Erscheinungsbild zu verleihen.",
+    "Wir bieten eine breite Palette an Dienstleistungen, darunter modernes Haarstyling, professionelle Bartpflege, Gesichtspflege und sogar individuelle Haar- und Bartfärbungen.",
+    "Wir freuen uns darauf, dich in unserem Salon willkommen zu heißen und dir einen erstklassigen Service zu bieten!"
+  ],
+  "social": {
+    "instagram": "https://www.instagram.com/hood.barber32/",
+    "tiktok": "https://www.tiktok.com/@hood.barber32"
+  },
+  "themeColor": "",
+  "colors": [
+    "#54770f",
+    "#c0830b",
+    "#1172c1",
+    "#072c5e",
+    "#9d1111"
+  ],
+  "images": [
+    "assets/photo1.jpg",
+    "assets/photo2.jpg",
+    "assets/photo3.jpg",
+    "assets/photo4.jpg",
+    "assets/photo5.jpg",
+    "assets/photo6.jpg",
+    "assets/photo7.jpg",
+    "assets/photo8.jpg"
+  ],
+  "logo": "assets/logo.png",
+  "textSample": "Home - Hood Barber 32 Zum Inhalt springen Toggle Navigation Preisliste Hood Barber 32 Geschichte Galerie Home admin 2026-07-24T21:03:38+00:00 Welcome to Hood Barber 32 Welcome to Hood Barber 32 Ohne Termine – Only Walk-In! First come, first served. Wir sind immer mit genügend Personal für dich da. Ohne Termine – Only Walk-In! First come, first served. Wir sind immer mit genügend Personal für dich da. Telefonisch erreichbar unter: 044 930 32 30 Bei Fragen kannst du gerne während den Öffnungszeiten anrufen. Sahin’s Barberclub in Wetzikon! An der Bahnhofstrasse 250 in Wetzikon erwartet dich ein moderner Barber Shop, in dem wir professionelle Dienstleistungen und ein aussergewöhnliches Erlebnis bieten. Unser Ziel ist es, dir mit viel Leidenschaft und handwerklicher Präzision den perfekten Look zu verleihen. Lass dich in einer entspannten Atmosphäre verwöhnen, während unser erfahrenes Team dir hochwertige Haarschnitte, stylische Bartpflege und exzellente Beratung bietet. Tauche ein in unseren Alltag und sieh dir das Video unten an – es gibt dir einen Einblick in unsere Arbeit und die einzigartige Atmosphäre unseres Shops. Komm vorbei und überzeuge dich selbst! Wir freuen uns darauf, dich bei uns willkommen zu heißen. Sorry, your browser doesn't support embedded videos. Zur gesamten Galerie Unsere breite Palette an Dienstleistungen Haarschnitt und Haarstyling Bart kürzen, Konturen sowie Nassrasur Kopfwäsche Gesichtspfelge Färben von Haaren sowie Bart Preisliste Hood Barber 32 Hood Barber 32 Bahnhofstrasse 250 8623 Wetzikon Kontakt und Adresse Hood Barber 32 Bahnhofstrasse 250 8620 Wetzikon Telefon: 044 930 32 30 Öffnungszeiten Montag – Freitag: 09:00 – 19:00 Uhr Samstag: 08:30 – 18:00 Uhr Unternehmen Impressum Datenschutzerklärung Folge uns auf Social Media © Copyright – 2024 • Hood Barber 32 • All Rights Reserved Page load link Preisliste Hood Barber 32 Geschichte Galerie Nach oben Preisliste - Hood Barber 32 Zum Inhalt springen Toggle Navigation Preisliste Hood Barber 32 Geschichte Galerie Preisliste admin 2026-07-19T19:16:11+00:00 Haare Klassischer Haarschnitt 35 Fade Cut (mit Null Verlauf) 39 Scherenschnitt 37 Langhaarschnitt 45 Haarwäsche 5 Bart Traditionelle Gesichtsrasur 23 Bart Kürzen / Formen / Konturen 26 Bart Stutzen (eine Länge) 18 Augenbrauen Augenbrauen Zupfen mit Fadentechnik 15 Augenbrauen Zupfen mit Messertechnik 7 Weiteres Bei Wöchentlichem Besuch: Fade Cut + Bart 60 Statt 65 Kinderhaarschnitt (ab 3 bis 12 Jahre) 28 Haarentfernung mit Heisswachs (Nase / Ohren / Wangen) ab 5 Haare Färben 30 Bart Färben (Schwarz / Braun) 20 Alle Preise verstehen sich in schweizer Franken inkl. MwSt. Gratis Kaffee und Wasser für unsere Kunden. Ohne Termine! Traditionelles Walk-In Konzept. Danke für deinen Besuch. Hood Barber 32 Hood Barber 32 Bahnhofstrasse 250 8623 Wetzikon Kontakt und Adresse Hood Barber 32 Bahnhofstrasse 250 8620 Wetzikon Telefon: 044 930 32 30 Öffnungszeiten Montag – Freitag: 09:00 – 19:00 Uhr Samstag: 08:30 – 18:00 Uhr Unternehmen Impressum Datenschutzerklärung Folge uns auf Social Media © Copyright – 2024 • Hood Barber 32 • All Rights Reserved Page load link Preisliste Hood Barber 32 Geschichte Galerie Nach oben Hood Barber 32 - Hood Barber 32 Zum Inhalt springen Toggle Navigation Preisliste Hood Barber 32 Geschichte Galerie Hood Barber 32 admin 2026-07-24T20:47:08+00:00 Hood Barber 32 – Sahin’s Barberclub Herzlich willkommen bei Hood Barber 32 im Herzen von Wetzikon im Zürcher Oberland! Unser Shop ist das Ergebnis von Leidenschaft, Hingabe und harter Arbeit. Als Barbershop in bester Tradition sind wir darauf spezialisiert, dir ein stilvolles, selbstbewusstes und maskulines Erscheinungsbild zu verleihen. Wir bieten eine breite Palette an Dienstleistungen, darunter modernes Haarstyling, professionelle Bartpflege, Gesichtspflege und sogar individuelle Haar- und Bartfärbungen. Wir freuen uns darauf, dich in unserem Salon willkommen zu heißen und dir einen erstklassigen Service zu bieten! Kontakt und Adresse Hood Barber 32 Bahnhofstrasse 250 8620 Wetzikon Telefon: 044 930 32 30 Öffnungszeiten Montag – Freitag: 09:00 – 19:00 Uhr Samstag: 08:30 – 18:00 Uhr Bar & Lounge Bei uns findest du nicht nur einen exzellenten Service, sondern auch eine einladende Atmosphäre, die zum Verweilen einlädt. Tauche ein und erlebe eine entspannte Stimmung, die wir mit unserem gemütlichen Bar- und Loungebereich und einer angesagten Atmosphäre geschaffen haben. Hier geht es nicht nur um einen Haarschnitt oder einen Bart – es geht um ein ganzheitliches Erlebnis. Unser Salon bietet dir nicht nur die Möglichkeit, dich zu verschönern, sondern auch, dich zu entspannen und zu genießen. Von unserem Billardtisch über bequeme Sofas zum Entspannen bis hin zu unserer gut ausgestatteten Bar und sogar einer Spielekonsole – bei uns fühlt sich jeder Gast wie zu Hause. Besuche uns und geniesse nicht nur eine herausragende Dienstleistung, sondern auch eine unvergessliche Zeit in unserem einladenden Ambiente. Parkplatz Direkt neben unserem Laden entlang der Kreuzackerstrasse stehen vier Parkplätze zur Verfügung. So kannst du auch mit dem Auto bequem und stressfrei bei uns vorbeikommen. Bezahlung Aktuell akzeptieren wir nur Barzahlungen. Keine Sorge, der nächste ZKB Automat (roter Marker) ist nur eine Minute zu Fuß entfernt. So kannst du schnell und unkompliziert Bargeld abheben, bevor du zu uns kommst. Snackautomat Bei uns gibt es auch einen Snackautomaten für eine kleine Pause mit leckeren Snacks und Erfrischungen. Hood Barber 32 Hood Barber 32 Bahnhofstrasse 250 8623 Wetzikon Kontakt und Adresse Hood Barber 32 Bahnhofstrasse 250 8620 Wetzikon Telefon: 044 930 32 30 Öffnungszeiten Montag – Freitag: 09:00 – 19:00 Uhr Samstag: 08:30 – 18:00 Uhr Unternehmen Impressum Datenschutzerklärung Folge uns auf Social Media © Copyright – 2024 • Hood Barber 32 • All Rights Reserved Page load link Preisliste Hood Barber 32 Geschichte Galerie Nach oben Geschichte - Hood Barber 32 Zum Inhalt springen Toggle Navigation Preisliste Hoo"
+}

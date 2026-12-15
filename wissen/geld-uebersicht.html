@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geld-Plan</title>
+<meta name="claude:search" content="Übersicht mit Diagramm, Tabelle und Rechner dazu, wie man als Einzelperson mit 3D-Webseiten, Reels, Vorlagen und Pflege-Abos Geld verdienen kann. Zeigt Aufwand gegen Einkommen, Preis-Richtwerte aus der Schweiz, drei Paketvorschläge, einen Verdienst-Rechner mit Stundenlohn und einen 30-Tage-Plan. Weiss auf Papier mit tiefem Blaugrün, wie ein Bericht.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eef2f2);--mute:light-dark(#555c63,#9fb0b3);--rule:light-dark(#d5d9dc,#27363a);--acc:light-dark(#0b5d63,#59c3c9);--soft:light-dark(#eef5f5,#142226);--warn:light-dark(#9a4a00,#ffb066)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.4vw,56px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
+h3{font-size:17px;margin:0}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-bottom:3px solid var(--ink)}
+.top p{max-width:64ch;margin-top:14px;color:var(--mute);font-size:17px}
+.top p.warn{margin-top:14px;font-size:14px;color:var(--warn);font-weight:600}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border:1px solid var(--rule);border-radius:8px;font-weight:500;font-size:15px}
+nav.scroll a:focus-visible,nav.scroll a:hover{border-color:var(--acc);color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:880px){.two{grid-template-columns:minmax(0,1fr)}}
+.chartbox{border:1px solid var(--rule);padding:12px}
+svg{display:block;width:100%;height:auto}
+.fig{border-top:1px solid var(--rule);padding:14px 0}
+.fig:first-child{border-top:3px solid var(--ink)}
+.fig b{display:block;font:400 34px/1.1 "Libre Caslon Text",serif;color:var(--acc)}
+.fig span{color:var(--mute);font-size:14px}
+.sec{border-bottom:1px solid var(--rule)}
+.lead{color:var(--mute);max-width:62ch;margin-bottom:18px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+@media(max-width:880px){.calc{grid-template-columns:minmax(0,1fr)}}
+label{display:block;margin-top:14px;font-weight:600;font-size:15px}
+label output{float:right;color:var(--acc);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.res{background:var(--soft);padding:20px;border-top:3px solid var(--acc)}
+.res .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.res .row b{white-space:nowrap}
+.res .row.big{font:400 clamp(22px,6vw,30px)/1.2 "Libre Caslon Text",serif;border-bottom:0;color:var(--acc)}
+.bar{display:flex;height:22px;margin-top:14px;border:1px solid var(--rule)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--c)}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}
+td:first-child{font-weight:600}
+.tag{display:inline-block;padding:2px 8px;border:1px solid var(--rule);border-radius:99px;font-size:12px;white-space:nowrap}
+.tag.g{border-color:var(--acc);color:var(--acc)}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.pk>div{border:1px solid var(--rule);padding:18px 18px 20px}
+.pk>div.hi{border:2px solid var(--acc)}
+.pk .pr{font:400 38px/1.1 "Libre Caslon Text",serif;color:var(--acc);margin:6px 0}
+.pk ul{padding-left:18px;margin:10px 0 0}
+.pk li{margin:4px 0}
+.step{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,160px);gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+.step b{color:var(--acc)}
+.hb{height:12px;background:var(--soft);border:1px solid var(--rule)}
+.hb i{display:block;height:100%;background:var(--acc)}
+@media(max-width:700px){.step{grid-template-columns:minmax(0,1fr)}}
+footer{color:var(--mute);font-size:13px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:500}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+  <h1>Webseiten für lokale Firmen sind der schnellste Weg zu Geld</h1>
+  <p>Sieben Ideen im Vergleich: wie viel Arbeit, wie viel Verdienst, wie schnell das erste Geld kommt. Dazu ein Rechner für dein eigenes Szenario.</p>
+  <p class="warn">Alle Zahlen sind Annahmen oder Richtwerte aus Anbieter-Quellen, keine Garantie und keine Rechts- oder Steuerberatung.</p>
+</div></header>
+
+<nav class="scroll" aria-label="Abschnitte"><a href="#bild">Überblick</a><a href="#rechner">Rechner</a><a href="#ideen">Ideen</a><a href="#pakete">Pakete</a><a href="#plan">30 Tage</a><a href="#kosten">Kosten</a></nav>
+
+<section class="band sec" id="bild"><div class="wrap two">
+  <div>
+    <h2>Aufwand gegen Verdienst</h2>
+    <p class="lead">Links oben ist gut: wenig Arbeit, viel Potenzial. Das ist meine Einschätzung, keine Messung.</p>
+    <div class="chartbox"><svg id="scatter" role="img" aria-label="Diagramm: sieben Geldideen nach Aufwand und Verdienstpotenzial"></svg></div>
+  </div>
+  <div>
+    <div class="fig"><b>CHF 900–6'400</b><span>einfache Firmen-Website bei Schweizer Agenturen, Durchschnitt um CHF 3'100 (Agentur-Analyse)</span></div>
+    <div class="fig"><b>CHF 25–250</b><span>Wartung pro Monat, je nach Umfang (dieselbe Analyse)</span></div>
+    <div class="fig"><b>800–2'500 US-$</b><span>Reels-Paket mit 4–8 Videos pro Monat, Angaben von Anbietern, Märkte unterscheiden sich</span></div>
+    <div class="fig"><b>ab CHF 100'000</b><span>Jahresumsatz: Mehrwertsteuerpflicht und Handelsregister-Eintrag, vorher klären</span></div>
+    <div class="fig"><b>20–50 %</b><span>behalten Marktplätze für Vorlagen laut Anbieter-Blogs, ein eigener Shop spart das</span></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="rechner"><div class="wrap">
+  <h2>Was bleibt am Ende?</h2>
+  <p class="lead">Wähle ein Szenario oder zieh die Regler. Der Rechner zeigt auch, wie viele Stunden du dafür arbeitest, damit du den Stundenlohn siehst.</p>
+  <div class="presets" role="group" aria-label="Szenario"><button data-p="0" aria-pressed="false">Vorsichtig</button><button data-p="1" aria-pressed="true">Mittel</button><button data-p="2" aria-pressed="false">Gut gelaufen</button></div>
+  <div class="calc">
+    <div id="inputs"></div>
+    <div class="res" aria-live="polite">
+      <div class="row"><span>Umsatz pro Monat</span><b id="rev"></b></div>
+      <div class="row"><span>minus Kosten</span><b id="cost"></b></div>
+      <div class="row"><span>minus Steuern und AHV (Annahme)</span><b id="taxv"></b></div>
+      <div class="row big"><span>Bleibt pro Monat</span><b id="net"></b></div>
+      <div class="row"><span>Arbeitszeit pro Monat</span><b id="hrs"></b></div>
+      <div class="row"><span>Bleibt pro Stunde</span><b id="rate"></b></div>
+      <div class="bar" id="bar"></div><div class="legend" id="leg"></div>
+      <p class="note">Annahmen: eine Website 5 Stunden, ein Abo-Kunde 0,5 Stunden, ein Reels-Paket 8 Stunden. Steuern und AHV hängen von deiner Lage ab; 25 % ist nur ein Platzhalter.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec" id="ideen"><div class="wrap">
+  <h2>Die Ideen im Vergleich</h2>
+  <p class="lead">Aufwand pro Auftrag ist geschätzt, mit der Studio-Engine als Grundlage.</p>
+  <div class="scroll" style="overflow-x:auto"><table class="stack" id="tbl"><thead><tr><th>Idee</th><th>Aufwand</th><th>Startkosten</th><th>Preis-Richtwert</th><th>Erstes Geld</th><th>Risiko</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band sec" id="pakete"><div class="wrap">
+  <h2>Drei Pakete als Vorschlag</h2>
+  <p class="lead">Preise sind bewusst unter den Agenturen angesetzt, weil du am Anfang keine Referenzen hast. Mit Referenzen später anheben.</p>
+  <div class="pk" id="pk"></div>
+  <p class="note">Monatsabo für alle: CHF 29 (Hosting, Zeiten und Preise ändern) oder CHF 49 (zusätzlich ein Reel pro Monat). Domain zahlt der Kunde.</p>
+</div></section>
+
+<section class="band sec" id="plan"><div class="wrap">
+  <h2>Die ersten 30 Tage</h2>
+  <p class="lead">Das ist eine echte Reihenfolge, deshalb mit Wochen. Die Balken zeigen die geschätzte Arbeitszeit.</p>
+  <div id="steps"></div>
+</div></section>
+
+<section class="band sec" id="kosten"><div class="wrap">
+  <h2>Was es dich kostet</h2>
+  <p class="lead">Dank der Engine fast nichts. Preise sind Annahmen, bitte vor dem Kauf prüfen.</p>
+  <div class="scroll" style="overflow-x:auto"><table class="stack"><thead><tr><th>Posten</th><th>Kosten</th><th>Hinweis</th></tr></thead><tbody id="costs"></tbody></table></div>
+</div></section>
+
+<footer class="band"><div class="wrap">Rechtliches und Pflichten: <code>wissen/recht-checkliste.md</code>. Quellen: Agentur-Preisanalysen (beyondweb.ch), Anbieter-Preisseiten für Reels-Pakete, Vergleichsblogs zu Marktplatzgebühren, KMU-Portal des Bundes (kmu.admin.ch) zur Selbständigkeit.</div></footer>
+
+<script>
+{
+const fmt=n=>Math.round(n).toLocaleString('de-CH');
+const chf=n=>'CHF '+fmt(n);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n);
+const rs=n=>{const d=document.createElement('div');d.style.color='var('+n+')';document.body.append(d);const c=getComputedStyle(d).color;d.remove();return c};
+
+const P=[
+ ['Pflege-Abos',1,3,'a','r','Abos'],['3D-Webseiten für Firmen',3,4,'a','l','Webseiten'],['Reels-Pakete',4,4,'g','r','Reels'],['Google-Auftritt',2,2,'g','r','Google'],['Vorlagen verkaufen',4.3,2.1,'g','l','Vorlagen'],['Eigener Kanal',4.8,3.1,'g','l','Kanal'],['Freelance-Plattform',3,1.7,'g','r','Freelance']];
+const sv=document.getElementById('scatter');
+function draw(){
+ const W=sv.clientWidth||600,H=Math.max(300,Math.min(420,W*.75));sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const m={l:44,r:16,t:16,b:44},x=v=>m.l+(v-.5)/5*(W-m.l-m.r),y=v=>H-m.b-(v-.5)/5*(H-m.t-m.b);
+ const ink=rs('--ink'),mute=rs('--mute'),rule=rs('--rule'),acc=rs('--acc'),soft=rs('--soft');
+ let s=`<rect x="${x(.5)}" y="${y(5.5)}" width="${x(3)-x(.5)}" height="${y(3)-y(5.5)}" fill="${soft}"/>`;
+ s+=`<text x="${x(.5)+8}" y="${y(5.5)+20}" font-size="13" font-weight="600" fill="${acc}">Zuerst machen</text>`;
+ for(let i=1;i<=5;i++){s+=`<line x1="${x(i)}" x2="${x(i)}" y1="${y(.5)}" y2="${y(5.5)}" stroke="${rule}"/><line x1="${x(.5)}" x2="${x(5.5)}" y1="${y(i)}" y2="${y(i)}" stroke="${rule}"/>`}
+ s+=`<text x="${x(.5)}" y="${H-12}" font-size="12" fill="${mute}">wenig Arbeit</text><text x="${x(5.5)}" y="${H-12}" font-size="12" fill="${mute}" text-anchor="end">viel Arbeit</text>`;
+ s+=`<text transform="translate(14 ${y(.5)}) rotate(-90)" font-size="12" fill="${mute}">wenig Verdienst</text><text transform="translate(14 ${y(5.5)}) rotate(-90)" font-size="12" fill="${mute}" text-anchor="end">viel Verdienst</text>`;
+ const narrow=W<520;
+ P.forEach(([n,e,p,k,side,sh])=>{const cx=x(e),cy=y(p),c=k==='a'?acc:ink,fs=narrow?12:14,fw=k==='a'?700:500;
+  s+=`<circle cx="${cx}" cy="${cy}" r="${k==='a'?10:7}" fill="${k==='a'?c:'none'}" stroke="${c}" stroke-width="2.5"/>`;
+  if(narrow)s+=`<text x="${cx}" y="${cy-16}" text-anchor="middle" font-size="${fs}" font-weight="${fw}" fill="${ink}">${sh}</text>`;
+  else s+=`<text x="${side==='r'?cx+16:cx-16}" y="${cy+5}" text-anchor="${side==='r'?'start':'end'}" font-size="${fs}" font-weight="${fw}" fill="${ink}">${n}</text>`});
+ sv.innerHTML=s}
+const ro=new ResizeObserver(draw);ro.observe(sv);
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);
+const mo=new MutationObserver(draw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+const IN=[['webs','Neue Websites pro Monat',0,8,1,''],['price','Preis pro Website',300,3000,50,'CHF'],['abos','Pflege-Abos insgesamt',0,40,1,''],['aboP','Preis pro Abo und Monat',19,99,1,'CHF'],['reels','Reels-Pakete pro Monat',0,6,1,''],['reelP','Preis pro Reels-Paket',290,1500,10,'CHF'],['fix','Feste Kosten pro Monat (Tools, Domain)',0,200,5,'CHF'],['tax','Steuern und AHV in Prozent',10,40,1,'%']];
+const PRE=[{webs:1,price:700,abos:3,aboP:29,reels:0,reelP:490,fix:40,tax:25},{webs:2,price:900,abos:8,aboP:39,reels:1,reelP:590,fix:40,tax:25},{webs:4,price:1200,abos:20,aboP:49,reels:3,reelP:790,fix:60,tax:25}];
+const box=document.getElementById('inputs');
+box.innerHTML=IN.map(([id,l,a,b,st])=>`<label for="${id}">${l}<output id="o_${id}"></output></label><input type="range" id="${id}" min="${a}" max="${b}" step="${st}">`).join('');
+const V={};
+function calc(){
+ IN.forEach(([id,,,,,u])=>{V[id]=+document.getElementById(id).value;document.getElementById('o_'+id).textContent=(u==='CHF'?'CHF ':'')+fmt(V[id])+(u==='%'?' %':'')});
+ const r1=V.webs*V.price,r2=V.abos*V.aboP,r3=V.reels*V.reelP,rev=r1+r2+r3,prof=rev-V.fix,tax=Math.max(0,prof)*V.tax/100,net=prof-tax,h=V.webs*5+V.abos*.5+V.reels*8;
+ const set=(i,t)=>document.getElementById(i).textContent=t;
+ set('rev',chf(rev));set('cost','– '+chf(V.fix));set("taxv","– "+chf(tax));set('net',chf(net));set('hrs',h?fmt(h)+' Std.':'–');set('rate',h?chf(net/h)+' / Std.':'–');
+ const parts=[['Websites',r1,'var(--acc)'],['Abos',r2,'var(--ink)'],['Reels',r3,'var(--mute)']];
+ document.getElementById('bar').innerHTML=parts.map(([n,v,c])=>`<i style="width:${rev?v/rev*100:0}%;background:${c}" title="${n}"></i>`).join('');
+ document.getElementById('leg').innerHTML=parts.map(([n,v,c])=>`<span style="--c:${c}">${n} ${chf(v)}</span>`).join('')}
+function preset(i){Object.entries(PRE[i]).forEach(([k,v])=>document.getElementById(k).value=v);document.querySelectorAll('.presets button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));calc()}
+document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>preset(+b.dataset.p)));
+box.addEventListener('input',()=>{document.querySelectorAll('.presets button').forEach(b=>b.setAttribute('aria-pressed','false'));calc()});
+preset(1);
+
+const IDEEN=[
+ ['3D-Webseiten für Firmen','4–8 Std. pro Seite','kaum (Domain beim Kunden)','CHF 490–1\'490 einmalig','2–4 Wochen','mittel: Kunden finden dauert','a'],
+ ['Pflege-Abos','0,5 Std. pro Kunde und Monat','keine','CHF 29–59 pro Monat','mit der ersten Seite','tief','a'],
+ ['Reels-Pakete','6–10 Std. pro Monat und Kunde','keine','CHF 290–790 pro Monat (Anbieter im Ausland: 800–2\'500 US-$)','4–6 Wochen','mittel: Rechte an Bildern, Freigaben',''],
+ ['Google-Auftritt und Pflege','1–2 Std. pro Kunde','keine','CHF 150–400 einmalig, 19–39 pro Monat','2–3 Wochen','tief',''],
+ ['Vorlagen verkaufen','20–40 Std. vorab pro Vorlage','Plattformgebühr oder eigener Shop','CHF 29–149 pro Verkauf, Marktplatz behält 20–50 %','2–3 Monate','hoch: ohne Reichweite kaum Verkäufe',''],
+ ['Eigener Kanal (Shorts/Reels)','5–10 Std. pro Woche','keine','Einnahmen erst nach Reichweite und Programm-Aufnahme','3–12 Monate','hoch',''],
+ ['Freelance-Plattformen','2–10 Std. pro Auftrag','Plattformgebühren','Preisdruck durch viel Konkurrenz','1–3 Wochen','mittel: wenig Marge','']];
+document.querySelector('#tbl tbody').innerHTML=IDEEN.map(r=>`<tr><td>${r[0]}${r[6]?' <span class="tag g">zuerst</span>':''}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('');
+
+const PK=[['Basis',490,['3D-Laden im Branchen-Look','Preise, Zeiten, Kontakt, Karte','Handy und Computer','Eine Korrekturrunde'],'ca. 4 Std.',''],
+ ['Plus',890,['Alles aus Basis','Eigene Farben und Schrift aus den Fotos des Kunden','Galerie und Über-uns','Ein Reel fürs Handy','Zwei Korrekturrunden'],'ca. 7 Std.','hi'],
+ ['Premium',1490,['Alles aus Plus','Eigene Texte und Überschriften','Drei Reels','Google-Eintrag eingerichtet','Schulung für Änderungen'],'ca. 12 Std.','']];
+document.getElementById('pk').innerHTML=PK.map(([n,p,l,h,c])=>`<div class="${c}"><h3>${n}</h3><div class="pr">${chf(p)}</div><span class="tag">${h} Arbeit</span><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const ST=[['Woche 1','3 Firmen aus deiner Gegend in die Engine geben und den Look pro Firma anpassen','6 Std.',6],['Woche 2','Persönlich vorbeigehen oder anrufen, Demo zeigen, Rückmeldungen aufschreiben','4 Std.',4],['Woche 3','Ersten Auftrag fein machen, kurzen Vertrag schreiben, Selbständigkeit anmelden (AHV)','10 Std.',10],['Woche 4','Mit Erlaubnis das Ergebnis als Reel zeigen, Pflege-Abo anbieten, nächsten Kunden suchen','5 Std.',5]];
+document.getElementById('steps').innerHTML=ST.map(([w,t,h,n])=>`<div class="step"><b>${w}</b><span>${t}</span><div class="hb" title="${h}"><i style="width:${n/10*100}%"></i></div></div>`).join('');
+
+const CO=[['Claude Pro','schon vorhanden','Bedingungen für geschäftliche Nutzung prüfen (wissen/recht-checkliste.md)'],['Studio-Engine','CHF 0','läuft ohne KI auf deinem Computer'],['Hosting statisch','CHF 0','Gratis-Pläne verschiedener Anbieter, Bedingungen prüfen'],['Domain','ca. CHF 15–30 pro Jahr','Annahme; zahlt der Kunde'],['Schriften, 3D, Video-Werkzeuge','CHF 0','Lizenzen in wissen/gratis-werkzeuge.md'],['Steuern und AHV','je nach Einkommen','Anmeldung bei der Ausgleichskasse, Beratung holen']];
+document.getElementById('costs').innerHTML=CO.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

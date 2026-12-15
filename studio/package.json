@@ -1,0 +1,17 @@
+{
+  "name": "studio-engine",
+  "private": true,
+  "type": "module",
+  "description": "Website-Fabrik: aus einer Firmen-Website wird ein begehbarer 3D-Auftritt mit Demo-Video und E-Mail-Entwurf.",
+  "scripts": {
+    "new": "node run.mjs new",
+    "build": "node run.mjs build",
+    "serve": "node run.mjs serve",
+    "reel": "node run.mjs reel",
+    "test": "node tools/scouttest.mjs && node tools/selftest.mjs",
+    "check": "node tools/contact.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  }
+}

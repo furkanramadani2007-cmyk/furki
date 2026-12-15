@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Laden …</title>
+  <meta name="description" content="">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <a class="skip" href="#leistungen">Zum Inhalt springen</a>
+  <div class="loader" id="loader" aria-hidden="true"><p class="loader__name" data-bind="business.name"></p><div class="loader__bar"><span id="loaderBar"></span></div></div>
+
+  <header class="bar" id="bar">
+    <a class="bar__brand" href="#top"><img id="logo" alt="" hidden><span class="bar__name" data-bind="business.name"></span><span class="bar__meta" data-bind="business.city"></span></a>
+    <nav class="bar__nav" aria-label="Hauptnavigation">
+      <a href="#leistungen">Angebot</a><a href="#galerie" data-if="gallery">Galerie</a><a href="#about" data-if="about">Über uns</a><a href="#besuch">Kontakt</a>
+    </nav>
+    <a class="pill pill--gold" id="ctaTop" target="_blank" rel="noopener"><i data-icon="pin"></i><span>Route</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="stage" id="stage"><canvas id="scene" role="img"></canvas><div class="hotspots" id="hotspots"></div></div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Bereich wählen"><span class="tabs__ink" aria-hidden="true"></span></div>
+      <div class="hero__intro">
+        <p class="status" id="status" data-state="unknown" hidden><span class="status__dot"></span><span class="status__text"></span></p>
+        <p class="kicker" data-bind="hero.kicker"></p>
+        <h1 id="hero-title" class="split"></h1>
+        <p class="hero__hint"><i data-icon="walk"></i><span data-bind="hero.hint"></span></p>
+      </div>
+      <ol class="chips" id="chips" aria-label="Bereiche"></ol>
+      <aside class="panel" id="panel" aria-live="polite" aria-hidden="true">
+        <div class="panel__view" id="panelView">
+          <img id="panelImg" alt="" draggable="false">
+          <div class="panel__fallback" id="panelFallback"></div>
+          <div class="dial" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><path id="dialArc" d="M20 3"/></svg><span id="dialDeg">0°</span></div>
+          <p class="panel__drag">Ziehen zum Umschauen</p>
+          <button class="panel__close" id="panelClose" aria-label="Schliessen"><i data-icon="close"></i></button>
+        </div>
+        <div class="panel__body">
+          <p class="panel__num" id="panelNum">01</p>
+          <h2 class="panel__title" id="panelTitle"></h2>
+          <p class="panel__text" id="panelText"></p>
+          <ul class="panel__list" id="panelList"></ul>
+          <div class="panel__nav"><button class="pill" id="panelPrev" aria-label="Vorheriger Bereich"><i data-icon="arrow" class="flip"></i></button><button class="pill" id="panelNext" aria-label="Nächster Bereich"><i data-icon="arrow"></i></button></div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+    <section class="statement" data-if="statement"><p class="statement__text" id="statement"></p></section>
+
+    <section class="section" id="leistungen" aria-labelledby="svc-title">
+      <header class="section__head"><p class="kicker"><span class="num">01</span>Angebot</p><h2 id="svc-title" class="split" data-bind="sections.servicesTitle"></h2><p class="section__lead reveal" data-bind="sections.servicesLead"></p></header>
+      <div class="menu" id="menu"></div>
+    </section>
+
+    <section class="hscroll" id="galerie" data-if="gallery" aria-labelledby="gal-title">
+      <div class="hscroll__sticky">
+        <header class="hscroll__head"><p class="kicker"><span class="num">02</span>Einblicke</p><h2 id="gal-title" class="split" data-bind="sections.galleryTitle"></h2></header>
+        <div class="hscroll__track" id="track"></div>
+      </div>
+    </section>
+
+    <section class="section" id="about" data-if="about" aria-labelledby="about-title">
+      <header class="section__head"><p class="kicker"><span class="num">03</span>Über uns</p><h2 id="about-title" class="split" data-bind="about.title"></h2></header>
+      <div class="about" id="aboutText"></div>
+      <blockquote class="quote" data-if="about.quote"><p class="split" data-bind="about.quote"></p></blockquote>
+    </section>
+
+    <section class="section visit" id="besuch" aria-labelledby="visit-title">
+      <header class="section__head"><p class="kicker"><span class="num">04</span>Kontakt</p><h2 id="visit-title" class="split" data-bind="sections.visitTitle"></h2></header>
+      <div class="visit__grid">
+        <div class="card reveal">
+          <h3><i data-icon="pin"></i>Adresse</h3>
+          <address id="address"></address>
+          <div class="card__actions" id="actions"></div>
+          <p class="social" id="social"></p>
+        </div>
+        <div class="card reveal" data-if="business.hours"><h3><i data-icon="clock"></i>Öffnungszeiten</h3><table id="hours"><tbody></tbody></table></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><p class="footer__name" data-bind="business.name"></p><p data-bind="business.tagline"></p><p class="footer__note" data-bind="disclaimer"></p></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

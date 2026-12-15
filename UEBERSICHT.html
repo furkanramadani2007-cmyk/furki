@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dein Robo-Büro</title>
+<meta name="claude:search" content="Einfache Übersicht über eine Website-Fabrik mit Roboter-Abteilungen und über die Skills des ECC-Plugins für Claude Code. Ein animiertes Fliessband zeigt, wie aus einer Firmen-Website eine 3D-Seite, ein Video und eine E-Mail werden. Darunter Karten zu Branchen, Befehlen, Skill-Gruppen und Spartipps, erklärt wie für Kinder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#111d47;--ink:#eef1ff;--mute:#aab3d6;--line:#26346e;--c1:#3b4fd8;--c2:#4f8fe0;--c3:#4fc1c6;--c4:#b9d86a;--c5:#f7e463;--c6:#e8452c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,58px);font-weight:800}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800;margin-bottom:10px}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:18px;max-width:62ch;margin-top:14px}
+.alt{background:var(--bg2)}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border:1px solid var(--line);border-radius:999px;font-weight:500;font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--c5)}
+:focus-visible{outline:3px solid var(--c5);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.factory{position:relative;background:#081029;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.factory svg{display:block;width:100%;height:auto}
+.room{cursor:pointer}
+.room rect.box{transition:stroke-width .2s}
+.room.on rect.box{stroke-width:5}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:700 16px "Red Hat Text",sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:0;cursor:pointer}
+.play{background:var(--c5);color:#0b1433}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.info{background:var(--bg2);border-radius:18px;padding:20px 22px;border-left:8px solid var(--c5);min-height:132px}
+.info h3{margin-bottom:6px}
+.info .what{color:var(--mute)}
+.info .like{margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:22px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px 18px 20px}
+.alt .card{background:var(--bg2)}
+.card .dot{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px}
+.card p{color:var(--mute);margin-top:8px}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.card .tags code{font:500 13px "Red Hat Text",sans-serif;background:#0b1433;border:1px solid var(--line);color:var(--ink);padding:4px 8px;border-radius:8px;overflow-wrap:anywhere}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:22px}
+.out div{border-radius:16px;padding:16px;color:#0b1433;font-weight:700}
+.out span{display:block;font-weight:500;font-size:15px;margin-top:4px}
+.cmd{margin-top:18px;display:grid;gap:10px}
+.cmd div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:center;background:var(--bg2);border-radius:14px;padding:14px 16px}
+.alt .cmd div{background:var(--bg)}
+.cmd code{font:700 15px ui-monospace,Menlo,monospace;color:var(--c5);overflow-wrap:anywhere}
+.cmd span{color:var(--mute)}
+@media(max-width:640px){.cmd div{grid-template-columns:minmax(0,1fr)}}
+.tips{counter-reset:t;display:grid;gap:10px;margin-top:20px;padding:0}
+.tips li{list-style:none;background:var(--bg);border-radius:14px;padding:14px 16px 14px 58px;position:relative}
+.tips li::before{counter-increment:t;content:counter(t);position:absolute;left:16px;top:13px;width:30px;height:30px;border-radius:50%;background:var(--c3);color:#0b1433;font:800 16px "Red Hat Display";display:grid;place-items:center}
+.tips b{color:var(--ink)}
+.big{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.big div{flex:1 1 160px;background:var(--bg2);border-radius:18px;padding:16px 18px}
+.big b{display:block;font:800 40px/1 "Red Hat Display";color:var(--c5)}
+.big span{color:var(--mute)}
+footer{color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>Dein Robo-Büro</h1>
+      <p class="lead">Stell dir eine kleine Firma vor, in der Roboter arbeiten. Du gibst ihnen die Website von einem Laden. Sie machen daraus eine 3D-Website, ein Video und eine E-Mail an den Laden – ganz allein, in ein bis zwei Minuten. Tippe auf einen Raum oder drück auf „Abspielen“.</p>
+    </div>
+    <div class="factory" id="factory"></div>
+    <div class="ctrl">
+      <button class="play" id="play">Abspielen</button>
+      <button class="ghost" id="prev" aria-label="Vorheriger Raum">Zurück</button>
+      <button class="ghost" id="next" aria-label="Nächster Raum">Weiter</button>
+    </div>
+    <div class="info" id="info" aria-live="polite"></div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Abschnitte">
+  <a href="#engine">Was ist eine Engine?</a><a href="#branchen">Branchen</a><a href="#raus">Was rauskommt</a><a href="#befehle">Befehle</a><a href="#ecc">ECC-Skills</a><a href="#sparen">Usage sparen</a><a href="#ordner">Wo was liegt</a>
+</nav>
+
+<section class="band" id="engine">
+  <div class="wrap">
+    <h2>Eine Engine ist eine Maschine aus Code</h2>
+    <p class="lead">Wie eine Waffelmaschine: Teig rein, Waffel raus – jedes Mal gleich gut. Bei uns kommt eine Website rein und ein 3D-Laden raus. Weil die Maschine die Arbeit macht und nicht die KI, kostet ein Auftrag fast nichts. Claude ist nur noch der Chef, der sagt: „Gut so“ oder „Mach die Wand rot“.</p>
+    <div class="big">
+      <div><b>6</b><span>Roboter-Abteilungen</span></div>
+      <div><b>6</b><span>Branchen-Vorlagen</span></div>
+      <div><b>36</b><span>Stationen mit Figuren</span></div>
+      <div><b>1–2&nbsp;min</b><span>pro Firma</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="branchen">
+  <div class="wrap">
+    <h2>Für welche Läden?</h2>
+    <p class="lead">Jede Branche hat ihre eigenen kleinen Figuren, die etwas tun. Passt keine, nimmt die Engine „Büro“ – das passt fast immer.</p>
+    <div class="grid" id="kits"></div>
+  </div>
+</section>
+
+<section class="band" id="raus">
+  <div class="wrap">
+    <h2>Was am Ende rauskommt</h2>
+    <p class="lead">Alles landet im Ordner <code>studio/out/&lt;firma&gt;/</code>. Veröffentlicht oder verschickt wird nichts – das entscheidest immer du.</p>
+    <div class="out" id="outs"></div>
+  </div>
+</section>
+
+<section class="band alt" id="befehle">
+  <div class="wrap">
+    <h2>So sagst du es Claude</h2>
+    <p class="lead">Schreib einfach einen dieser Sätze in einen Claude-Code-Chat mit dem Repo „furki“.</p>
+    <div class="cmd" id="cmds"></div>
+  </div>
+</section>
+
+<section class="band" id="ecc">
+  <div class="wrap">
+    <h2>ECC: ein Werkzeugkasten mit über 200 Werkzeugen</h2>
+    <p class="lead">Ein Skill ist wie ein Rezept: eine Anleitung, die Claude befolgt, damit etwas jedes Mal richtig klappt. ECC bringt sehr viele davon mit – dazu Helfer-Roboter (Agents) und Wächter (Hooks). Hier die wichtigsten Gruppen, mit Beispielen zum Ausprobieren.</p>
+    <div class="grid" id="skills"></div>
+  </div>
+</section>
+
+<section class="band alt" id="sparen">
+  <div class="wrap">
+    <h2>Usage schlau benutzen</h2>
+    <p class="lead">Jede Nachricht kostet etwas. Je länger der Chat, desto mehr muss Claude jedes Mal mitlesen. So sparst du:</p>
+    <ol class="tips" id="tips"></ol>
+  </div>
+</section>
+
+<section class="band" id="ordner">
+  <div class="wrap">
+    <h2>Wo was liegt</h2>
+    <div class="cmd" id="dirs"></div>
+  </div>
+</section>
+
+<footer class="band alt"><div class="wrap">Übersicht über das Repo „furki“: Studio-Engine, Reels und ECC-Plugin.</div></footer>
+
+<script>
+{
+const D=[
+ {n:'Scout',c:'#3b4fd8',what:'Liest die Website der Firma und schreibt alles auf: Name, Adresse, Telefon, Öffnungszeiten, Preise, Fotos und Logo.',like:'Wie ein Detektiv mit Notizblock.'},
+ {n:'CEO',c:'#4f8fe0',what:'Entscheidet: Welche Branche ist das? Welche Farben, welche Schrift, welche Überschrift? Welche Bereiche kommen in den 3D-Laden?',like:'Wie der Chef, der sagt, was gemacht wird.'},
+ {n:'Design',c:'#4fc1c6',what:'Wählt die Farbpalette und passende Schriften für die Branche – Barbershop edel, Fitness kräftig, Hotel ruhig.',like:'Wie ein Innenarchitekt.'},
+ {n:'Coder',c:'#b9d86a',what:'Baut die Website: den Laden als 3D-Spielzeugmodell mit Figuren, die Haare schneiden, kochen oder trainieren. Dazu Preise, Zeiten und Kontakt.',like:'Wie ein LEGO-Baumeister.'},
+ {n:'QA',c:'#f7e463',what:'Öffnet die Website im Browser – am Computer und am Handy – klickt alles durch und macht Fotos. Findet es Fehler, meldet es sie.',like:'Wie ein Testfahrer vor dem Verkauf.'},
+ {n:'Marketing',c:'#e8452c',what:'Dreht ein Demo-Video und ein Reel fürs Handy, schreibt eine E-Mail an die Firma und einen Instagram-Post.',like:'Wie der Verkäufer, der alles schön präsentiert.'}
+];
+const W=1200,H=345,rw=170,gap=(W-60-rw*6)/5,y0=90;
+let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Fliessband mit sechs Abteilungen: Scout, CEO, Design, Coder, QA, Marketing">`;
+s+=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132257"/><stop offset="1" stop-color="#081029"/></linearGradient></defs>`;
+s+=`<rect width="${W}" height="${H}" fill="url(#sky)"/>`;
+s+=`<rect x="0" y="${H-34}" width="${W}" height="34" fill="#0c1740"/>`;
+s+=`<rect x="20" y="${y0+200}" width="${W-40}" height="22" rx="11" fill="#1d2a63"/>`;
+for(let i=0;i<40;i++)s+=`<circle cx="${34+i*29}" cy="${y0+211}" r="6" fill="#2b3a7d"/>`;
+D.forEach((d,i)=>{
+ const x=30+i*(rw+gap);
+ s+=`<g class="room" data-i="${i}" tabindex="0" role="button" aria-label="${d.n}">`;
+ s+=`<rect class="box" x="${x}" y="${y0}" width="${rw}" height="190" rx="18" fill="#0f1b4a" stroke="${d.c}" stroke-width="2"/>`;
+ s+=`<rect x="${x}" y="${y0}" width="${rw}" height="38" rx="18" fill="${d.c}"/><rect x="${x}" y="${y0+20}" width="${rw}" height="18" fill="${d.c}"/>`;
+ s+=`<text x="${x+rw/2}" y="${y0+26}" text-anchor="middle" font-family="Red Hat Display" font-weight="800" font-size="20" fill="#0b1433">${d.n}</text>`;
+ const cx=x+rw/2,by=y0+150;
+ s+=`<ellipse cx="${cx}" cy="${by+38}" rx="42" ry="7" fill="#06102c"/>`;
+ s+=`<rect x="${cx-26}" y="${by-18}" width="52" height="52" rx="12" fill="#cfd6f2"/><rect x="${cx-26}" y="${by-18}" width="14" height="52" rx="6" fill="#aeb8e0"/>`;
+ s+=`<rect x="${cx-24}" y="${by-66}" width="48" height="42" rx="12" fill="#e7ebff"/>`;
+ s+=`<rect x="${cx-16}" y="${by-54}" width="32" height="16" rx="8" fill="#0b1433"/><circle cx="${cx-7}" cy="${by-46}" r="4" fill="${d.c}"/><circle cx="${cx+7}" cy="${by-46}" r="4" fill="${d.c}"/>`;
+ s+=`<line x1="${cx}" y1="${by-66}" x2="${cx}" y2="${by-80}" stroke="#e7ebff" stroke-width="3"/><circle cx="${cx}" cy="${by-83}" r="5" fill="${d.c}"/>`;
+ s+=`<rect x="${cx+24}" y="${by-8}" width="26" height="9" rx="4" fill="#cfd6f2"/>`;
+ s+=`</g>`;
+ if(i<5)s+=`<path d="M${x+rw+6} ${y0+95} l${gap-12} 0" stroke="#3a4a8f" stroke-width="3" stroke-dasharray="6 6"/><path d="M${x+rw+gap-12} ${y0+89} l8 6 -8 6" fill="none" stroke="#3a4a8f" stroke-width="3"/>`;
+});
+s+=`<g id="pkg"><rect x="-26" y="-22" width="52" height="40" rx="7" fill="#f7e463"/><rect x="-26" y="-22" width="52" height="12" rx="6" fill="#e8c93a"/><text x="0" y="12" text-anchor="middle" font-family="Red Hat Display" font-weight="800" font-size="12" fill="#0b1433">Web</text></g>`;
+s+=`<text x="30" y="40" font-family="Red Hat Display" font-weight="700" font-size="20" fill="#aab3d6">Website rein</text><text x="${W-30}" y="40" text-anchor="end" font-family="Red Hat Display" font-weight="700" font-size="20" fill="#aab3d6">3D-Website, Video, E-Mail raus</text>`;
+s+=`</svg>`;
+const fac=document.getElementById('factory');fac.innerHTML=s;
+const pkg=document.getElementById('pkg'),info=document.getElementById('info'),rooms=[...fac.querySelectorAll('.room')];
+const labels=['Ins Paket kommen Name, Preise und Fotos','Das Paket bekommt einen Plan','Das Paket bekommt Farben','Das Paket wird zur 3D-Website','Das Paket wird getestet','Das Paket wird verpackt und präsentiert'];
+let cur=0,timer=null;
+const show=i=>{cur=(i+D.length)%D.length;const d=D[cur];rooms.forEach((r,k)=>r.classList.toggle('on',k===cur));
+ const x=30+cur*(rw+gap)+rw/2;pkg.setAttribute('transform',`translate(${x},${y0+186})`);
+ info.style.borderLeftColor=d.c;info.textContent='';const h=document.createElement('h3');h.textContent=d.n;const p=document.createElement('p');p.className='what';p.textContent=d.what;const l=document.createElement('p');l.className='like';l.textContent=d.like+' '+labels[cur]+'.';info.append(h,p,l);};
+const stop=()=>{clearInterval(timer);timer=null;play.textContent='Abspielen'};
+const play=document.getElementById('play');
+rooms.forEach(r=>{r.addEventListener('click',()=>{stop();show(+r.dataset.i)});r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stop();show(+r.dataset.i)}})});
+play.addEventListener('click',()=>{if(timer){stop();return}play.textContent='Stopp';show(0);timer=setInterval(()=>{if(cur===D.length-1){stop();return}show(cur+1)},1800)});
+document.getElementById('prev').addEventListener('click',()=>{stop();show(cur-1)});
+document.getElementById('next').addEventListener('click',()=>{stop();show(cur+1)});
+pkg.style.transition=matchMedia('(prefers-reduced-motion:reduce)').matches?'none':'transform .9s cubic-bezier(.6,0,.3,1)';
+show(0);
+
+const KITS=[['Barbershop','#e8452c','Ein Barber schneidet mit der Maschine, einer rasiert mit dem Messer, jemand wäscht Haare, Gäste warten mit Kaffee, einer spielt Billard.'],
+['Restaurant / Café','#f7e463','Der Koch schwenkt die Pfanne, die Barista macht Kaffee, Gäste essen, der Kellner bringt ein Tablett.'],
+['Hotel','#4fc1c6','Rezeption winkt, Gäste in der Lobby, ein Gast im Zimmer am Laptop, der Page schiebt den Gepäckwagen.'],
+['Fitness','#b9d86a','Leute auf dem Laufband, beim Bankdrücken mit Helfer, Hanteln vor dem Spiegel und Kniebeugen auf der Matte.'],
+['Laden / Boutique','#4f8fe0','Kundinnen stöbern am Regal und am Präsentationstisch, an der Kasse wird gescannt.'],
+['Büro / Agentur','#3b4fd8','Leute am Schreibtisch tippen, drei sitzen in einer Besprechung, Wartebereich mit Sofa.']];
+document.getElementById('kits').innerHTML=KITS.map(k=>`<div class="card"><h3><span class="dot" style="background:${k[1]}"></span>${k[0]}</h3><p>${k[2]}</p></div>`).join('');
+
+const OUTS=[['3D-Website','#f7e463','Laden zum Anklicken'],['demo.mp4','#b9d86a','Video fürs Handy'],['reel.mp4','#4fc1c6','Hochformat für Reels'],['email.md','#4f8fe0','Mail an die Firma'],['social.md','#f29a8a','Instagram-Post'],['REPORT.md','#cfd6f2','Bericht mit Fotos']];
+document.getElementById('outs').innerHTML=OUTS.map(o=>`<div style="background:${o[1]}">${o[0]}<span>${o[2]}</span></div>`).join('');
+
+const CMDS=[['/studio https://firma.ch','Alles für eine Firma mit Website.'],['/studio Hotel Sonne in Luzern','Geht auch ohne Website.'],['/reel','Ein Video für Instagram, TikTok, YouTube Shorts.'],['„Mach die Wände beim Hotel Sonne grün“','Kleine Änderung – kostet fast nichts.'],['cd studio && npm test','Prüft, ob die Engine noch heil ist (alle 6 Branchen).']];
+document.getElementById('cmds').innerHTML=CMDS.map(c=>`<div><code>${c[0]}</code><span>${c[1]}</span></div>`).join('');
+
+const SK=[
+['Prüfen und Aufräumen','#3b4fd8','Wie ein Lehrer, der Hausaufgaben korrigiert: findet Fehler und unordentlichen Code.',['ecc:code-review','ecc:security-review','ecc:refactor-clean','ecc:verification-loop']],
+['Websites schöner machen','#4fc1c6','Wie ein Innenarchitekt: Farben, Schrift, Bewegung, damit es nicht langweilig aussieht.',['ecc:frontend-design-direction','ecc:make-interfaces-feel-better','ecc:motion-patterns','design:ux-copy']],
+['Für alle bedienbar, bei Google sichtbar','#b9d86a','Damit auch Leute mit Brille oder ohne Maus die Seite nutzen – und Google sie findet.',['ecc:accessibility','ecc:seo','ecc:browser-qa']],
+['Testen','#f7e463','Wie eine Probefahrt: erst prüfen, dann verkaufen.',['ecc:tdd-workflow','ecc:e2e-testing','ecc:verification-loop']],
+['Kunden finden und Marketing','#e8452c','Wie ein Verkäufer: findet passende Firmen, schreibt Posts und Mails im richtigen Ton.',['ecc:lead-intelligence','ecc:market-research','ecc:content-engine','ecc:brand-voice','ecc:crosspost']],
+['Videos und Shorts','#f29a8a','Wie ein kleines Filmstudio: Videos aus Code, Schnitt und Verteilen auf TikTok, Reels, YouTube.',['ecc:remotion-video-creation','ecc:video-editing','ecc:short-video-distribution','ecc:ui-demo']],
+['Planen','#4f8fe0','Wie ein Stundenplan: grosse Aufgaben in kleine Schritte teilen.',['ecc:plan','ecc:blueprint','ecc:council','ecc:team-builder']],
+['Wächter (Hooks)','#cfd6f2','Wie ein Türsteher: fragt nach, bevor etwas Riskantes passiert. Das waren die „Angaben für den Hook“.',['GateGuard','ecc:safety-guard','ecc:security-scan']],
+['Helfer-Roboter (Agents)','#9fb0ff','Spezialisten, die Claude rufen kann – z. B. einer nur für Python, einer nur für Sicherheit.',['ecc:planner','ecc:code-reviewer','ecc:security-reviewer','ecc:seo-specialist']],
+['Merken und Lernen','#b9d86a','Wie ein Tagebuch: speichert, was gut lief, damit es beim nächsten Mal schneller geht.',['ecc:save-session','ecc:resume-session','ecc:learn','ecc:skill-create']]];
+document.getElementById('skills').innerHTML=SK.map(k=>`<div class="card"><h3><span class="dot" style="background:${k[1]}"></span>${k[0]}</h3><p>${k[2]}</p><div class="tags">${k[3].map(t=>`<code>${t}</code>`).join('')}</div></div>`).join('');
+
+const TIPS=[['Die Engine arbeiten lassen.','/studio kostet wenig, weil Skripte die Arbeit machen. Teuer ist, alles neu schreiben zu lassen.'],['Ein Chat pro Aufgabe.','Neue Firma = neuer Chat. Lange Chats werden mit jeder Nachricht teurer.'],['Mehrere Wünsche in eine Nachricht.','Drei Änderungen auf einmal statt drei Nachrichten.'],['Kurz und genau sagen, was du willst.','„Überschrift grösser beim Hotel Sonne“ statt „schau dir alles nochmal an“.'],['Günstigeres Modell für einfache Sachen.','Mit /model umschalten; das starke Modell nur für Neues und Schwieriges.'],['Videos erst am Schluss.','Erst die Website fertig machen, dann einmal das Video.'],['Grosse Filme sparsam.','Ein gestalteter Lemo-Film kostet ein Vielfaches eines Engine-Reels.']];
+document.getElementById('tips').innerHTML=TIPS.map(t=>`<li><b>${t[0]}</b> ${t[1]}</li>`).join('');
+
+const DIRS=[['studio/','Die Engine (Website-Fabrik).'],['studio/out/','Alle Kunden mit Website, Video, Mail.'],['hoodbarber/','Die erste, handgebaute Hood-Barber-Seite.'],['hoodbarber-reel/','Vorlage für gestaltete Reels.'],['CLAUDE.md','Handbuch, das jeder Claude-Chat liest.'],['ANLEITUNG.md','Diese Erklärung als Text.']];
+document.getElementById('dirs').innerHTML=DIRS.map(c=>`<div><code>${c[0]}</code><span>${c[1]}</span></div>`).join('');
+}
+</script>
+</body>
+</html>

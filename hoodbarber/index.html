@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hood Barber 32 · Sahin's Barberclub Wetzikon</title>
+  <meta name="description" content="Hood Barber 32 in Wetzikon: Haarschnitt, Fade, Bart und Nassrasur. Ohne Termin, einfach vorbeikommen. Bahnhofstrasse 250, 8620 Wetzikon.">
+  <meta name="theme-color" content="#060b1f">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarberShop",
+    "name": "Hood Barber 32",
+    "alternateName": "Sahin's Barberclub",
+    "telephone": "+41449303230",
+    "priceRange": "CHF 5–65",
+    "address": {"@type": "PostalAddress", "streetAddress": "Bahnhofstrasse 250", "postalCode": "8620", "addressLocality": "Wetzikon", "addressRegion": "ZH", "addressCountry": "CH"},
+    "openingHoursSpecification": [
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "19:00"},
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:30", "closes": "18:00"}
+    ],
+    "sameAs": ["https://www.instagram.com/hood.barber32/", "https://www.tiktok.com/@hood.barber.32"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#preise">Zum Inhalt springen</a>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <img src="assets/logo.png" alt="" width="220" height="100">
+    <div class="loader__bar"><span id="loaderBar"></span></div>
+  </div>
+
+  <header class="bar" id="bar">
+    <a class="bar__brand" href="#top" aria-label="Hood Barber 32, nach oben">
+      <img src="assets/logo.png" alt="" width="112" height="51">
+      <span class="bar__meta">Wetzikon<br>Bahnhofstrasse 250</span>
+    </a>
+    <nav class="bar__nav" aria-label="Hauptnavigation">
+      <a href="#preise">Preise</a>
+      <a href="#shop">Shop</a>
+      <a href="#geschichte">Geschichte</a>
+      <a href="#besuch">Besuch</a>
+    </nav>
+    <a class="pill pill--gold" href="https://www.google.com/maps/dir/?api=1&destination=Hood+Barber+32+Bahnhofstrasse+250+8620+Wetzikon" target="_blank" rel="noopener"><i data-icon="pin"></i>Route</a>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO: begehbarer Shop ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="stage" id="stage">
+        <canvas id="scene" aria-label="3D-Ansicht des Barbershops mit Figuren beim Haareschneiden, Rasieren, Waschen, in der Lounge und am Billardtisch" role="img"></canvas>
+        <div class="hotspots" id="hotspots"></div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Bereich wählen" id="tabs">
+        <span class="tabs__ink" aria-hidden="true"></span>
+        <button role="tab" aria-selected="true" data-view="overview">Überblick</button>
+        <button role="tab" aria-selected="false" data-view="schnitt">Stühle</button>
+        <button role="tab" aria-selected="false" data-view="lounge">Lounge</button>
+        <button role="tab" aria-selected="false" data-view="empfang">Eingang</button>
+      </div>
+
+      <div class="hero__intro">
+        <p class="status" id="status" data-state="unknown"><span class="status__dot"></span><span class="status__text">Öffnungszeiten werden geprüft …</span></p>
+        <h1 id="hero-title" class="split">Komm rein.<br><em>Ohne Termin.</em></h1>
+        <p class="hero__hint"><i data-icon="walk"></i>Tippe auf eine Nummer und schau dich im Shop um.</p>
+      </div>
+
+      <ol class="chips" id="chips" aria-label="Bereiche im Shop"></ol>
+
+      <aside class="panel" id="panel" aria-live="polite" aria-hidden="true">
+        <div class="panel__view" id="panelView">
+          <img id="panelImg" src="" alt="" draggable="false">
+          <div class="dial" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><path id="dialArc" d="M20 3a17 17 0 0 1 0 0"/></svg><span id="dialDeg">0°</span></div>
+          <p class="panel__drag">Ziehen zum Umschauen</p>
+          <button class="panel__close" id="panelClose" aria-label="Schliessen"><i data-icon="close"></i></button>
+        </div>
+        <div class="panel__body">
+          <p class="panel__num" id="panelNum">01</p>
+          <h2 class="panel__title" id="panelTitle">Haarschnitt</h2>
+          <p class="panel__text" id="panelText"></p>
+          <ul class="panel__list" id="panelList"></ul>
+          <div class="panel__nav">
+            <button class="pill" id="panelPrev" aria-label="Vorheriger Bereich"><i data-icon="arrow" class="flip"></i></button>
+            <button class="pill" id="panelNext" aria-label="Nächster Bereich"><i data-icon="arrow"></i></button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ============ Laufband ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Walk-In</span><i data-icon="scissors"></i><span>Fade Cut</span><i data-icon="razor"></i><span>Nassrasur</span><i data-icon="beard"></i><span>Bart in Form</span><i data-icon="coffee"></i><span>Kaffee aufs Haus</span><i data-icon="cue"></i><span>Billard beim Warten</span><i data-icon="clipper"></i>
+        <span>Walk-In</span><i data-icon="scissors"></i><span>Fade Cut</span><i data-icon="razor"></i><span>Nassrasur</span><i data-icon="beard"></i><span>Bart in Form</span><i data-icon="coffee"></i><span>Kaffee aufs Haus</span><i data-icon="cue"></i><span>Billard beim Warten</span><i data-icon="clipper"></i>
+      </div>
+    </div>
+
+    <!-- ============ Statement ============ -->
+    <section class="statement">
+      <p class="statement__text" id="statement">Kein Termin, keine Hektik. Du kommst rein, nimmst dir einen Kaffee, spielst vielleicht eine Runde Billard – und dann bist du dran. So arbeitet Sahin seit 2019. Erst in Tiefgaragen, heute an der Bahnhofstrasse.</p>
+    </section>
+
+    <!-- ============ Preise ============ -->
+    <section class="section" id="preise" aria-labelledby="preise-title">
+      <header class="section__head">
+        <p class="kicker"><span class="num">01</span>Preise</p>
+        <h2 id="preise-title" class="split">Die Karte.</h2>
+        <p class="section__lead reveal">Alle Preise in CHF inkl. MwSt. Kein Termin nötig.</p>
+      </header>
+
+      <div class="menu">
+        <article class="menu__col reveal">
+          <h3><i data-icon="scissors"></i>Haare</h3>
+          <ul>
+            <li><i data-icon="scissors"></i><span>Klassischer Haarschnitt</span><b>35</b></li>
+            <li><i data-icon="clipper"></i><span>Fade Cut <small>mit Null-Verlauf</small></span><b>39</b></li>
+            <li><i data-icon="comb"></i><span>Scherenschnitt</span><b>37</b></li>
+            <li><i data-icon="comb"></i><span>Langhaarschnitt</span><b>45</b></li>
+            <li><i data-icon="wash"></i><span>Haarwäsche</span><b>5</b></li>
+            <li><i data-icon="dye"></i><span>Haare färben</span><b>30</b></li>
+          </ul>
+        </article>
+        <article class="menu__col reveal">
+          <h3><i data-icon="beard"></i>Bart &amp; Gesicht</h3>
+          <ul>
+            <li><i data-icon="razor"></i><span>Traditionelle Gesichtsrasur</span><b>23</b></li>
+            <li><i data-icon="beard"></i><span>Bart kürzen, formen &amp; Konturen</span><b>26</b></li>
+            <li><i data-icon="clipper"></i><span>Bart stutzen <small>eine Länge</small></span><b>18</b></li>
+            <li><i data-icon="dye"></i><span>Bart färben <small>Schwarz / Braun</small></span><b>20</b></li>
+            <li><i data-icon="brow"></i><span>Augenbrauen <small>Fadentechnik</small></span><b>15</b></li>
+            <li><i data-icon="razor"></i><span>Augenbrauen <small>Messertechnik</small></span><b>7</b></li>
+          </ul>
+        </article>
+        <article class="menu__col reveal">
+          <h3><i data-icon="spark"></i>Extras</h3>
+          <ul>
+            <li><i data-icon="kid"></i><span>Kinderhaarschnitt <small>3 bis 12 Jahre</small></span><b>28</b></li>
+            <li><i data-icon="wax"></i><span>Heisswachs <small>Nase, Ohren, Wangen</small></span><b><small>ab</small> 5</b></li>
+            <li><i data-icon="coffee"></i><span>Kaffee &amp; Wasser</span><b class="free">gratis</b></li>
+          </ul>
+          <div class="deal">
+            <p class="kicker">Stammkunden</p>
+            <p class="deal__title">Fade Cut + Bart</p>
+            <p class="deal__price"><s>65</s><strong>60</strong></p>
+            <p class="deal__note">bei wöchentlichem Besuch</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Shop-Galerie (horizontal) ============ -->
+    <section class="hscroll" id="shop" aria-labelledby="shop-title">
+      <div class="hscroll__sticky">
+        <header class="hscroll__head">
+          <p class="kicker"><span class="num">02</span>Der Shop</p>
+          <h2 id="shop-title" class="split">Mehr Lounge<br>als Laden.</h2>
+        </header>
+        <div class="hscroll__track" id="track">
+          <figure class="frame"><div class="frame__img"><img src="assets/shop5.jpg" alt="Drei Barberstühle unter goldenen Ringleuchten" loading="lazy"></div><figcaption><span class="num">01</span>Die Stühle</figcaption></figure>
+          <figure class="frame frame--tall"><div class="frame__img"><img src="assets/shop4.jpg" alt="Waschplatz mit Barber Pole und blauen Wänden" loading="lazy"></div><figcaption><span class="num">03</span>Waschplatz</figcaption></figure>
+          <figure class="frame"><div class="frame__img"><img src="assets/shop1.jpg" alt="Lounge mit schwarzem Chesterfield-Sofa und gelben Kissen" loading="lazy"></div><figcaption><span class="num">04</span>Lounge</figcaption></figure>
+          <figure class="frame"><div class="frame__img"><img src="assets/shop2.jpg" alt="Billardtisch im Wartebereich" loading="lazy"></div><figcaption><span class="num">05</span>Billard</figcaption></figure>
+          <figure class="frame"><div class="frame__img"><img src="assets/shop6.jpg" alt="Empfangstheke mit Produkten" loading="lazy"></div><figcaption><span class="num">06</span>Empfang</figcaption></figure>
+          <figure class="frame frame--wide"><div class="frame__img"><img src="assets/shop7.jpg" alt="Eingang mit Schriftzug Maskulin Lifestyle und zwei Barber Poles" loading="lazy"></div><figcaption><span class="num">→</span>Bahnhofstrasse 250</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Geschichte ============ -->
+    <section class="section story" id="geschichte" aria-labelledby="story-title">
+      <header class="section__head">
+        <p class="kicker"><span class="num">03</span>Die Geschichte</p>
+        <h2 id="story-title" class="split">Wo eine Steckdose war,<br><em>war Sahin.</em></h2>
+      </header>
+      <div class="story__grid">
+        <div class="story__year" aria-hidden="true"><span id="storyYear">2019</span></div>
+        <ol class="story__steps" id="steps">
+          <li data-year="2019"><h3>Schiedsrichterkabine</h3><p>Mit 14 schneidet Sahin seinen Freunden in Wetzikon die Haare – zuerst in der Schiedsrichterkabine im Meierwiesen, bis der Hausmeister ihn rauswirft.</p></li>
+          <li data-year="2020"><h3>Tiefgaragen &amp; Strassen</h3><p>Corona. Weiter geht's nach der Arbeit in Tiefgaragen, Hochhäusern und auf der Strasse. Ende Jahr übernimmt er mit 16 kurz Navid's Classic Cut.</p></li>
+          <li data-year="2021"><h3>Umweg über Hinwil</h3><p>Kein Raum mehr in Wetzikon. Er zieht nach Hinwil, zwei Minuten vom Bahnhof – und hat dort Erfolg.</p></li>
+          <li data-year="2024"><h3>Der eigene Shop</h3><p>Nach vielen Absagen und zwei Monaten Umbau öffnet am 29. April Hood Barber 32 an der Bahnhofstrasse 250. Zurück in Wetzikon.</p></li>
+        </ol>
+      </div>
+      <blockquote class="quote">
+        <p class="split">„Aufgeben war nie eine Option.“</p>
+        <footer class="reveal">Sahin, Gründer</footer>
+      </blockquote>
+    </section>
+
+    <!-- ============ Besuch ============ -->
+    <section class="section visit" id="besuch" aria-labelledby="visit-title">
+      <header class="section__head">
+        <p class="kicker"><span class="num">04</span>Besuch</p>
+        <h2 id="visit-title" class="split">Einfach<br>vorbeikommen.</h2>
+      </header>
+      <div class="visit__grid">
+        <div class="card reveal">
+          <h3><i data-icon="pin"></i>Adresse</h3>
+          <address>Hood Barber 32<br>Bahnhofstrasse 250<br>8620 Wetzikon ZH</address>
+          <div class="card__actions">
+            <a class="pill pill--gold" href="https://www.google.com/maps/dir/?api=1&destination=Hood+Barber+32+Bahnhofstrasse+250+8620+Wetzikon" target="_blank" rel="noopener"><i data-icon="pin"></i>Route planen</a>
+            <a class="pill" href="tel:+41449303230"><i data-icon="phone"></i>044 930 32 30</a>
+          </div>
+          <p class="social">
+            <a href="https://www.instagram.com/hood.barber32/" target="_blank" rel="noopener"><i data-icon="insta"></i>Instagram</a>
+            <a href="https://www.tiktok.com/@hood.barber.32" target="_blank" rel="noopener"><i data-icon="tiktok"></i>TikTok</a>
+          </p>
+        </div>
+        <div class="card reveal">
+          <h3><i data-icon="clock"></i>Öffnungszeiten</h3>
+          <table id="hours">
+            <caption class="sr-only">Öffnungszeiten von Montag bis Sonntag</caption>
+            <tbody>
+              <tr data-day="1"><th scope="row">Montag</th><td>09:00 – 19:00</td></tr>
+              <tr data-day="2"><th scope="row">Dienstag</th><td>09:00 – 19:00</td></tr>
+              <tr data-day="3"><th scope="row">Mittwoch</th><td>09:00 – 19:00</td></tr>
+              <tr data-day="4"><th scope="row">Donnerstag</th><td>09:00 – 19:00</td></tr>
+              <tr data-day="5"><th scope="row">Freitag</th><td>09:00 – 19:00</td></tr>
+              <tr data-day="6"><th scope="row">Samstag</th><td>08:30 – 18:00</td></tr>
+              <tr data-day="0"><th scope="row">Sonntag</th><td>Geschlossen</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/logo.png" alt="Hood Barber 32 – Sahin's Barberclub" width="160" height="73" loading="lazy">
+    <p>Maskulin Lifestyle. Das Original.</p>
+    <p class="footer__note">Designkonzept – kein offizieller Auftritt von Hood Barber 32. Inhalte und Fotos von hoodbarber.ch.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
