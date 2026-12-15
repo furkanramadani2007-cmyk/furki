@@ -11,7 +11,8 @@ Hier steht, was Claude in diesem Repo **schon weiss**, damit es nicht jedes Mal 
 | Geld verdienen, Angebote, Preise, Kunden finden | `geld-ideen.md` (Text) und `geld-uebersicht.html` (Diagramm, Rechner, Pakete, 30-Tage-Plan) |
 | Rechtliches: Nutzungsbedingungen, Schweiz, Bilder, Werbe-Mails | `recht-checkliste.md` |
 | Gratis-Werkzeuge statt Abos (Hosting, Video, 3D, KI) | `gratis-werkzeuge.md` |
-| Welche Skills es gibt, was installiert ist, deine GitHub-Sterne | `skills-empfehlungen.md` |
+| Welche Skills es gibt, was installiert ist | `skills-empfehlungen.md` |
+| Deine GitHub-Sterne mit Lizenz und Bewertung | `stars.md` |
 
 ## So lernt das Gehirn dazu
 

@@ -27,16 +27,10 @@
 - ✅ ComposioHQ/awesome-claude-skills (gross, breit)
 - ✅ anthropics/skills (offiziell, Vorlage für eigene Skills)
 
-## Deine GitHub-Sterne importieren
+## Deine GitHub-Sterne
 
-Claude kann deine Stern-Liste hier nicht lesen (der Zugriff ist auf das Repo „furki“ beschränkt, die Profilseite ist blockiert). Auf deinem Computer geht es in einer Zeile:
-
-```sh
-sh wissen/stars.sh
-```
-
-Das schreibt `wissen/stars.md` (Name, Sterne, Beschreibung). Danach sagst du in einem Chat: „Lies `wissen/stars.md` und sag mir, welche meiner Sterne für Design, Video und Geldverdienen taugen und welche Lücken es gibt.“
-Voraussetzung: GitHub-CLI `gh` installiert und mit `gh auth login` angemeldet.
+Ausgewertet in **`stars.md`** (14 Repos, Lizenzen geprüft, Bewertung für Design, Video, Geld, Sparen). Die wichtigsten zwei für dich: **ffmpeg-skill** (Reels: Untertitel, 9:16, Ton) und **claude-video** (`/watch`: Claude lernt von Videos).
+Neue Sterne später aktualisieren (auf deinem Computer, `gh` angemeldet): `sh wissen/stars.sh` überschreibt `stars.md` mit der reinen Liste; die Bewertung dann im Chat neu machen lassen.
 
 ## Eigene Skills schreiben (der beste Hebel)
 
