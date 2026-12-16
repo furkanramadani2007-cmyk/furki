@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Café Tannegg, Zürich</title>
+  <meta name="description" content="Kaffee aus eigener Röstung und Gebäck vom Morgen in Zürich, Kreis 4. Designkonzept.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1B3FA6">
+  <script>
+    /* Bewegung nur, wenn der Besucher sie nicht abgeschaltet hat. Ohne diese Klasse ist die Seite eine ruhige, vollständige Seite. */
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+  </script>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@300,400,500&display=block">
+  <link rel="stylesheet" href="vendor/lenis.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#karte">Direkt zur Karte</a>
+
+  <header class="bar">
+    <a class="bar__mark" href="#top">Café Tannegg</a>
+    <nav aria-label="Hauptnavigation">
+      <a href="#karte">Karte</a>
+      <a href="#besuch">Besuch</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <section class="hero" aria-labelledby="titel">
+      <div class="hero__stage">
+        <h1 id="titel" class="title">
+          <span class="sr">Café Tannegg</span>
+          <span class="line" aria-hidden="true">Café</span>
+          <span class="line" aria-hidden="true">Tannegg</span>
+        </h1>
+        <p class="hero__meta">Kaffeehaus in Zürich, Kreis 4. Täglich geöffnet.</p>
+        <p class="hero__lead">Kaffee aus eigener Röstung.<br>Gebäck vom Morgen.</p>
+      </div>
+    </section>
+
+    <section class="scene" aria-label="Der Morgen im Café">
+      <div class="scene__stage">
+        <figure class="scene__frame">
+          <img src="img/giessen.jpg" width="2400" height="1600"
+               alt="Wasser wird aus einem Schwanenhalskessel über einen Filter gegossen, daneben stehen Glaskaraffen.">
+        </figure>
+        <div class="scene__texts">
+          <p>Geröstet wird im Hinterhof, jeden Morgen ab sechs.</p>
+          <p>Das Gebäck kommt aus dem Ofen nebenan und ist meistens vor zehn weg.</p>
+          <p>Am Fenster ist immer ein Platz frei.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="karte" class="menu" tabindex="-1" aria-labelledby="karte-titel">
+      <h2 id="karte-titel" class="display">Karte</h2>
+      <div class="menu__groups">
+
+        <section class="group" aria-labelledby="g-kaffee">
+          <h3 id="g-kaffee">Kaffee</h3>
+          <dl>
+            <div><dt>Espresso</dt><dd>3.80</dd></div>
+            <div><dt>Doppio</dt><dd>4.60</dd></div>
+            <div><dt>Flat White</dt><dd>5.40</dd></div>
+            <div><dt>Milchkaffee</dt><dd>5.20</dd></div>
+            <div><dt>Filterkaffee, Kanne für zwei</dt><dd>9.00</dd></div>
+          </dl>
+        </section>
+
+        <section class="group" aria-labelledby="g-gebaeck">
+          <h3 id="g-gebaeck">Gebäck</h3>
+          <dl>
+            <div><dt>Nussgipfel</dt><dd>3.90</dd></div>
+            <div><dt>Zimtschnecke</dt><dd>4.20</dd></div>
+            <div><dt>Butterzopf, Scheibe</dt><dd>3.50</dd></div>
+            <div><dt>Cake des Tages</dt><dd>6.50</dd></div>
+          </dl>
+        </section>
+
+        <section class="group" aria-labelledby="g-mittag">
+          <h3 id="g-mittag">Mittags, 11.30 bis 14.00</h3>
+          <dl>
+            <div><dt>Tagessuppe mit Brot</dt><dd>9.50</dd></div>
+            <div><dt>Belegtes Brot</dt><dd>12.00</dd></div>
+            <div><dt>Salat mit Brot</dt><dd>14.50</dd></div>
+          </dl>
+        </section>
+
+        <p class="menu__note">Preise in Franken, inklusive Mehrwertsteuer.</p>
+      </div>
+    </section>
+
+    <section id="besuch" class="visit" tabindex="-1" aria-labelledby="besuch-titel">
+      <div class="visit__text">
+        <h2 id="besuch-titel" class="display">Besuch</h2>
+        <address>Kreis 4<br>8004 Zürich<br><span class="soft">Genaue Adresse folgt.</span></address>
+        <dl class="hours">
+          <div><dt>Montag bis Freitag</dt><dd>7.00 bis 18.00</dd></div>
+          <div><dt>Samstag</dt><dd>8.00 bis 18.00</dd></div>
+          <div><dt>Sonntag</dt><dd>9.00 bis 17.00</dd></div>
+        </dl>
+        <p class="fine">Designkonzept. Name, Adresse, Zeiten, Preise und Texte sind Platzhalter.
+          Fotos von Unsplash, Schrift Gambetta von Fontshare.</p>
+      </div>
+      <figure class="visit__photo">
+        <img src="img/fenster.jpg" width="1600" height="1067" loading="lazy"
+             alt="Runder Holztisch am Fenster mit Kolbenkanne, zwei Tassen und einer Topfpflanze.">
+      </figure>
+    </section>
+
+  </main>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

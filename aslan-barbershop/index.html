@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aslan Barbershop, Uster (Designkonzept)</title>
+  <meta name="description" content="Designkonzept für Aslan Barbershop, Freiestrasse 12, 8610 Uster. Kein offizieller Auftritt.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#EAE8E2">
+  <script>
+    /* Bewegung nur, wenn der Besucher sie nicht abgeschaltet hat. Ohne die Klasse ist die Seite eine ruhige, vollständige Seite. */
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+  </script>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=bevellier@400,500&f[]=sentient@400,500,400i&display=block">
+  <link rel="stylesheet" href="vendor/lenis.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#preise">Direkt zu den Preisen</a>
+  <div class="pole" aria-hidden="true"><div class="pole__in"></div></div>
+
+  <header class="top" id="kopf" data-theme="papier">
+    <a class="top__mark" href="#top">Aslan Barbershop</a>
+    <nav class="top__nav" aria-label="Hauptnavigation">
+      <a href="#termin">Termin</a>
+      <a href="tel:+41449400050">Anrufen</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- 1. Hero -->
+    <section class="hero" data-theme="papier" aria-labelledby="titel">
+      <h1 id="titel" class="title">
+        <span class="sr">Aslan Barbershop</span>
+        <span class="title__line title__line--big" aria-hidden="true"><span class="fit">ASLAN</span></span>
+        <span class="title__line title__line--small" aria-hidden="true"><span class="fit">BARBERSHOP</span></span>
+      </h1>
+
+      <figure class="hero__photo media tilt" data-tilt data-parallax>
+        <img src="img/stuhl.webp" srcset="img/stuhl-640.webp 640w, img/stuhl.webp 1200w" sizes="(min-width: 56rem) 30vw, 92vw" width="1200" height="797" fetchpriority="high"
+             alt="Platzhalterfoto: drei schwarze Barber-Stühle vor einer Ziegelwand mit Spiegeln und Hängelampen.">
+        <span class="grain" aria-hidden="true"></span>
+      </figure>
+
+      <div class="hero__body">
+        <p class="lead">Klassische Schnitte und moderne Styles. Termin telefonisch vereinbaren oder spontan vorbeikommen.</p>
+        <a class="btn" href="tel:+41449400050" data-magnet>
+          <span class="btn__label">Anrufen</span>
+          <span class="btn__num">+41 44 940 00 50</span>
+        </a>
+        <p class="status" data-status role="status"></p>
+      </div>
+
+      <p class="hero__where">Freiestrasse 12<br>8610 Uster<br>Seit 2017</p>
+    </section>
+
+    <div class="rule" aria-hidden="true"></div>
+
+    <!-- 2. Haarschnitt-Sequenz -->
+    <section class="seq" id="schnitt" data-theme="tinte" aria-label="Der Haarschnitt in vier Schritten">
+      <div class="seq__stage">
+        <div class="tilt seq__tilt" data-tilt>
+          <figure class="seq__frame media">
+            <canvas class="seq__canvas" aria-hidden="true"></canvas>
+            <img class="seq__still seq__still--nachher" src="img/nachher.webp" width="1080" height="1350" loading="lazy"
+                 alt="Platzhalterfoto: frisch geschnittener Fade, von hinten gesehen.">
+            <img class="seq__still seq__still--vorher" src="img/vorher.webp" width="1080" height="1350" loading="lazy"
+                 alt="Platzhalterfoto in Schwarzweiss: Bart wird mit der Schere getrimmt.">
+            <span class="seq__cut" aria-hidden="true"></span>
+            <span class="grain" aria-hidden="true"></span>
+          </figure>
+        </div>
+
+        <ol class="seq__words">
+          <li class="w">Waschen</li>
+          <li class="w">Schneiden</li>
+          <li class="w">Fade</li>
+          <li class="w">Fertig</li>
+        </ol>
+
+        <div class="seq__bar" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
+    <!-- 3. Preise -->
+    <section class="prices" id="preise" data-theme="papier" tabindex="-1" aria-labelledby="preise-titel">
+      <h2 id="preise-titel" class="display">Preise</h2>
+      <ul class="menu">
+        <li class="row"><span class="row__name">Haarschnitt</span><span class="row__price"><small>ab</small> 30.–<i class="row__line"></i></span></li>
+        <li class="row"><span class="row__name">Bartrasur</span><span class="row__price"><small>ab</small> 17.–<i class="row__line"></i></span></li>
+        <li class="row"><span class="row__name">Kinder <small class="row__hint">bis 12</small></span><span class="row__price">25.–<i class="row__line"></i></span></li>
+        <li class="row"><span class="row__name">Waxing</span><span class="row__price">10.–<i class="row__line"></i></span></li>
+        <li class="row"><span class="row__name">Peeling</span><span class="row__price">10.–<i class="row__line"></i></span></li>
+        <li class="row"><span class="row__name">Waschen</span><span class="row__price">5.–<i class="row__line"></i></span></li>
+      </ul>
+      <p class="note">Preise in Franken.</p>
+    </section>
+
+    <!-- 4. Termin -->
+    <section class="book" id="termin" data-theme="blut" tabindex="-1" aria-labelledby="termin-titel">
+      <div class="rule rule--top" aria-hidden="true"></div>
+      <div class="book__side">
+        <h2 id="termin-titel" class="display">Termin</h2>
+        <p class="book__intro">Stellen Sie Ihren Wunsch in drei Schritten zusammen und rufen Sie danach an. Hier wird nichts gebucht, gespeichert oder gesendet.</p>
+
+        <ol class="progress" aria-hidden="true">
+          <li data-p="1"><i></i><span>Leistung</span></li>
+          <li data-p="2"><i></i><span>Tag</span></li>
+          <li data-p="3"><i></i><span>Uhrzeit</span></li>
+        </ol>
+      </div>
+
+      <form class="steps" id="wunsch" onsubmit="return false">
+        <fieldset class="step" data-step="1">
+          <legend>Welche Leistung?</legend>
+          <div class="opts" id="opt-leistung"></div>
+        </fieldset>
+        <fieldset class="step" data-step="2" disabled>
+          <legend>Welcher Tag?</legend>
+          <div class="opts" id="opt-tag"></div>
+        </fieldset>
+        <fieldset class="step" data-step="3" disabled>
+          <legend>Welche Uhrzeit?</legend>
+          <p class="step__hint" id="hint-zeit">Zeiten nach den Öffnungszeiten, im Takt von 30 Minuten.</p>
+          <div class="slots" id="opt-zeit"></div>
+        </fieldset>
+      </form>
+
+      <div class="result" id="ergebnis" hidden>
+        <p class="result__wish" id="wunsch-text"></p>
+        <h3 class="result__title">Termin per Telefon bestätigen</h3>
+        <p class="result__text">Ihr Wunsch ist noch kein Termin. Der Barbershop sagt Ihnen am Telefon, ob die Zeit frei ist.</p>
+        <a class="btn btn--paper" href="tel:+41449400050" data-magnet>
+          <span class="btn__label">Anrufen</span>
+          <span class="btn__num">+41 44 940 00 50</span>
+        </a>
+        <button class="again" type="button" id="neu">Neu auswählen</button>
+      </div>
+    </section>
+
+    <!-- 5. Besuch -->
+    <section class="visit" id="besuch" data-theme="papier" tabindex="-1" aria-labelledby="besuch-titel">
+      <h2 id="besuch-titel" class="display">Besuch</h2>
+      <p class="status status--big" data-status role="status"></p>
+
+      <dl class="hours" id="zeiten">
+        <div data-day="1"><dt>Montag</dt><dd>10:00 bis 19:00 Uhr</dd></div>
+        <div data-day="2"><dt>Dienstag</dt><dd>10:00 bis 19:00 Uhr</dd></div>
+        <div data-day="3"><dt>Mittwoch</dt><dd>10:00 bis 19:00 Uhr</dd></div>
+        <div data-day="4"><dt>Donnerstag</dt><dd>10:00 bis 19:00 Uhr</dd></div>
+        <div data-day="5"><dt>Freitag</dt><dd>10:00 bis 19:00 Uhr</dd></div>
+        <div data-day="6"><dt>Samstag</dt><dd>09:00 bis 16:00 Uhr</dd></div>
+        <div data-day="0"><dt>Sonntag</dt><dd>Geschlossen</dd></div>
+      </dl>
+
+      <address class="where">
+        Freiestrasse 12<br>8610 Uster<br>
+        <a href="tel:+41449400050">+41 44 940 00 50</a>
+      </address>
+      <p class="visit__text">Spontan vorbeikommen ist möglich. Mit Termin vermeiden Sie Wartezeit.</p>
+      <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Freiestrasse+12+8610+Uster" rel="noopener">Route anzeigen</a>
+    </section>
+
+  </main>
+
+  <footer class="foot" data-theme="tinte">
+    <div class="rule" aria-hidden="true"></div>
+    <div class="foot__in">
+      <p class="foot__mark">Aslan Barbershop</p>
+      <p class="foot__addr">Freiestrasse 12, 8610 Uster<br>
+        <a href="tel:+41449400050">+41 44 940 00 50</a><br>
+        <a href="https://www.facebook.com/barbershopaslan/" rel="noopener">Facebook</a></p>
+      <p class="foot__note"><strong>Designkonzept, kein offizieller Auftritt von Aslan Barbershop.</strong>
+        Adresse, Telefon, Öffnungszeiten, Leistungen und Preise stammen von barbershop-aslan.ch (Stand 16. Dezember 2026).
+        Die Fotos sind Platzhalter von Unsplash. Es wurde nichts veröffentlicht.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

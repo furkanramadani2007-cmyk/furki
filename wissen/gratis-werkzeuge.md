@@ -37,6 +37,9 @@ Für fotorealistische Menschen und Räume (Video-KI, lokale Modelle, 3D-Menschen
 ## Bilder, Schriften, Musik
 
 - ✅ **Google Fonts** (SIL OFL): frei, auch kommerziell; für Kundenseiten besser **selbst hosten**.
+- ✅ **Fontshare** (z. B. Gambetta, ITF Free Font License 2.0): kommerziell frei, Self-Hosting erlaubt. **Aber:** nicht verändern (auch kein Subsetting), nicht weitergeben. Schriftdateien deshalb **nicht ins öffentliche Repo**; Kunden laden sie selbst herunter. Details in `cafe-zuerich/LIZENZEN.md`.
+- ✅ **Bevellier** (schmale Display-Schrift) und **Sentient** (ruhige Serif) von Fontshare: gleiche FFL-2.0 wie Gambetta (Textvergleich geprüft). Gleiche Regeln: nicht verändern, nicht ins öffentliche Repo.
+- ✅ **GSAP** (inkl. ScrollTrigger, Standard-"No Charge"-Lizenz seit 2025) und **Lenis** (MIT): kostenlos auch für Kundenprojekte. GSAP verbietet nur Werkzeuge, die Webflows Animations-Baukasten nachbauen.
 - ❓ **Unsplash/Pexels** für Fotos, **Pixabay** u. ä. für Musik: jeweils Lizenz der Seite lesen (Fotos mit erkennbaren Personen/Marken sind heikel).
 - Fotos der Kunden: nur mit Zustimmung (siehe `recht-checkliste.md`).
 
