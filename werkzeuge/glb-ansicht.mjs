@@ -22,6 +22,7 @@ const page = `<!doctype html><html><body style="margin:0;background:#2b2825">
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from '/vendor/GLTFLoader.js';
+import { MeshoptDecoder } from '/vendor/MeshoptDecoder.js';
 import { RoomEnvironment } from '/vendor/RoomEnvironment.js';
 const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 r.setSize(innerWidth, innerHeight); r.setPixelRatio(1);
@@ -34,7 +35,7 @@ const key = new THREE.DirectionalLight(0xfff4e0, 3.2); key.position.set(3, 4, 5)
 const rim = new THREE.DirectionalLight(0xffffff, 1.5); rim.position.set(-4, 2, -4); scene.add(rim);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.2));
 const cam = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.01, 100);
-const g = await new GLTFLoader().loadAsync('/model.glb');
+const g = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/model.glb');
 const m = g.scene; scene.add(m);
 m.traverse(o => { if (o.isMesh && !o.geometry.attributes.normal) o.geometry.computeVertexNormals(); });
 if (__GOLD__) m.traverse(o => { if (o.isMesh) o.material = new THREE.MeshStandardMaterial({ color: 0xc29a4e, metalness: 1, roughness: 0.38 }); });

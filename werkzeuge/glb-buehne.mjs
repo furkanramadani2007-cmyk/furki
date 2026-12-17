@@ -18,6 +18,7 @@ const page = `<!doctype html><html><body style="margin:0;background:#000">
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from '/vendor/GLTFLoader.js';
+import { MeshoptDecoder } from '/vendor/MeshoptDecoder.js';
 const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 r.setSize(innerWidth, innerHeight); r.setPixelRatio(1);
 r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.35; r.outputColorSpace = THREE.SRGBColorSpace;
@@ -40,9 +41,9 @@ function glatt(geo) {
   for (let i = 0; i < pos.count; i++) { const n = acc.get(key(i)).normalize(); nor.set([n.x, n.y, n.z], i * 3); }
   geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
 }
-const g = await new GLTFLoader().loadAsync('/model.glb');
+const g = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/model.glb');
 const m = g.scene;
-m.traverse(o => { if (o.isMesh) { glatt(o.geometry);
+m.traverse(o => { if (o.isMesh) { if (!o.geometry.attributes.normal) glatt(o.geometry);
   o.castShadow = o.receiveShadow = true; const mt = o.material; if (mt) { mt.roughness = Math.min(mt.roughness ?? 1, 0.55); mt.metalness = Math.max(mt.metalness ?? 0, 0.35); mt.envMapIntensity = 0; } } });
 // Grösse normieren: längste Seite = 2
 let box = new THREE.Box3().setFromObject(m); const s = 2 / Math.max(...box.getSize(new THREE.Vector3()).toArray());
@@ -68,7 +69,7 @@ const kegel = new THREE.Mesh(new THREE.ConeGeometry(1.55, 5.2, 48, 1, true),
   new THREE.MeshBasicMaterial({ color: 0xfff1dc, transparent: true, opacity: 0.022, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
 kegel.position.set(0.15, 2.6, 0.55); kegel.rotation.z = -0.03; scene.add(kegel);
 const cam = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.05, 50);
-window.shot = (az, el, dist) => { const a = az * Math.PI / 180, e = el * Math.PI / 180;
+window.shot = (az, el, k) => { const dist = k * Math.max(h, 1.3); const a = az * Math.PI / 180, e = el * Math.PI / 180;
   cam.position.set(Math.sin(a) * Math.cos(e) * dist, h * 0.5 + Math.sin(e) * dist, Math.cos(a) * Math.cos(e) * dist);
   cam.lookAt(0, h * 0.48, 0); r.render(scene, cam); };
 window.ready = true;
@@ -87,7 +88,7 @@ const p = await browser.newPage({ viewport: TEST ? { width: 400, height: 400 } :
 p.on('pageerror', e => console.error('Seitenfehler:', e.message));
 await p.goto(`http://127.0.0.1:${server.address().port}/`);
 await p.waitForFunction('window.ready === true', null, { timeout: 120000 });
-const bilder = TEST ? [0, 45, 90, 135, 180, 225, 270, 315].map(a => [`test-${a}`, a, 8, 5]) : [[`${NAME}-1-vorne`, 0, 6, 3.5], [`${NAME}-2-schraeg`, 15, 8, 3.5]];
+const bilder = TEST ? [0, 45, 90, 135, 180, 225, 270, 315].map(a => [`test-${a}`, a, 8, 2.6]) : [[`${NAME}-1-vorne`, 0, 4, 2.6], [`${NAME}-2-schraeg`, 15, 6, 2.6]];
 for (const [n, az, el, d] of bilder) { await p.evaluate(([a, e, d]) => window.shot(a, e, d), [az, el, d]);
   const f = path.join(out, `${n}.png`); await p.screenshot({ path: f }); console.log('Screenshot:', f); }
 await browser.close(); server.close();
