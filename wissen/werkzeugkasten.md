@@ -22,6 +22,8 @@ Kommt ein neues Tool für eine Aufgabe, die schon belegt ist, muss es das alte *
 | Reel als gestalteter Film | Remotion (Lemo-Opuscar nicht für Kunden) | gemerkt |
 | Video analysieren (für `/pruefen`) | claude-video (`/watch`) | aktiv |
 | Reels schneiden, Untertitel, 9:16, Export | ffmpeg-skill | aktiv |
+| Sprache zu Text (Untertitel) | faster-whisper, Modell `small` | aktiv (Modell-Download wartet) |
+| Öffentliche Videos holen (nur Analyse) | yt-dlp | aktiv (Regeln unten) |
 | Stimme | VoiceStudio | gemerkt |
 | Terminbuchung für Kunden | fertiges Tool beim Kunden (cal.diy nur gemerkt) | gemerkt |
 | 3D-Figuren | Mixamo | gemerkt |
@@ -62,6 +64,8 @@ Im Repo ist **kein** MCP-Server eingetragen (keine `.mcp.json`). Verbindungen wi
 
 | Tool | Wofür | Gratis | Lizenz | Status | Grund |
 |---|---|---|---|---|---|
+| faster-whisper 1.2.1 + Modell `small` | Untertitel aus Sprache (für ffmpeg-skill) | ja | MIT (Modell: OpenAI Whisper, MIT) | aktiv | dein «Ja» 17.12.2026. Kleines Modell, läuft auf Intel-CPU (int8), keine NVIDIA nötig. Audio bleibt auf dem Computer |
+| yt-dlp 2026.12.12 | öffentliche Videos zur Analyse holen (für `watch`) | ja | Unlicense | aktiv | dein «Ja» 17.12.2026, nur mit den Regeln unten |
 | ffmpeg | Video schneiden, Einzelbilder (`/pruefen`) | ja | LGPL/GPL | aktiv | Cloud: Version 6.1. Auf deinem Computer prüfen |
 | Node.js | Engine starten | ja | MIT | aktiv | Version 22 |
 | Remotion | Videos mit Code (Reels mit Untertiteln) | ja bis 3 Personen | eigene Remotion-Lizenz | gemerkt | in `ablaeufe/reel.md` vorgesehen, noch nicht installiert |
@@ -107,3 +111,18 @@ Gelesen: LICENSE, README, SKILL.md, Plugin-Dateien, Hooks und die Python-Skripte
 - `.claude/skills/watch/` = claude-video v0.3.2 (Tag). Ohne Start-Hook und ohne Gemini-Key. Test: Testvideo lokal in Einzelbilder zerlegt ✓. Für Links braucht es zusätzlich `yt-dlp` (nicht installiert); lokale Dateien gehen ohne.
 - `.claude/skills/ffmpeg-skill/` = npm-Paket 4.40.17 ohne `bin/` (Installer) und `mcp/` (Server). Test: `doctor` ✓ (0 Pflicht-Teile fehlen), Testvideo auf 9:16 gebracht ✓. Untertitel aus Sprache bräuchten noch eine Whisper-Engine (nicht installiert).
 - Update nur über `/pruefen` und dein «Ja»: neue Version lesen, Ordner ersetzen.
+
+## Regeln für yt-dlp (vom Nutzer, 17.12.2026)
+
+1. **Nie mit Login oder Cookies** (kein `--cookies`, kein `--cookies-from-browser`, kein Konto).
+2. **Nur öffentliche Videos.** Fragt eine Seite nach Login oder Alter: abbrechen.
+3. **Nur zur Analyse** (Technik, Stil, Schrift erkennen), nie als Material verwenden.
+4. **Nach der Analyse löschen:** Download- und Arbeitsordner von `watch` sofort entfernen.
+5. **Nichts davon veröffentlichen.**
+6. Muss in der Cloud eine neue Domain freigegeben werden: **vorher den Nutzer fragen.**
+
+## Whisper und yt-dlp einrichten
+
+- **Auf deinem Computer:** einmal `python3 werkzeuge/einrichten.py` im Repo-Ordner. Legt `.venv-werkzeuge/` an (nicht im Git), installiert beide in fester Version und lädt das Modell `small` (ca. 480 MB). Danach ffmpeg-skill mit dem Python aus `.venv-werkzeuge` starten und `FFMPEG_SKILL_ASR_ENGINE=faster-whisper`, `FFMPEG_SKILL_ASR_MODEL=small` setzen.
+- **Cloud:** Pakete lassen sich installieren (getestet), aber das Modell kommt von `huggingface.co`, und Videos von YouTube, Instagram & Co. Beide Domains sind in der Cloud gesperrt; Freigabe nur nach deinem Okay.
+- Untertitel für `watch` (claude-video) laufen über die Original-Untertitel der Videos; eine zweite Whisper-Variante (WhisperX) wird nicht installiert (ein Tool pro Aufgabe).

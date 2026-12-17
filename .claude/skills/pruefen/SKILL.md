@@ -23,6 +23,9 @@ Werkzeug dafür ist der Skill `watch` (claude-video), **immer lokal**:
 python3 .claude/skills/watch/scripts/watch.py "inbox/<datei>" --engine local --no-whisper --detail balanced --out-dir inbox/frames
 ```
 
+**Video-Link statt Datei** (`watch` holt es mit yt-dlp). Regeln des Nutzers, ohne Ausnahme:
+nie Login/Cookies, nur öffentliche Videos, nur zur Analyse, danach den Arbeitsordner löschen (`rm -rf inbox/frames/watch-*`), nichts veröffentlichen. Braucht die Cloud eine neue Domain: erst den Nutzer fragen.
+
 Nur falls `watch` nicht läuft, direkt mit ffmpeg:
 
 ```bash
