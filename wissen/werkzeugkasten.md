@@ -20,8 +20,8 @@ Kommt ein neues Tool für eine Aufgabe, die schon belegt ist, muss es das alte *
 | Design-Regeln | Skill `frontend-design` | aktiv |
 | Programmier-Helfer, Wächter | Plugin ECC | aktiv |
 | Reel als gestalteter Film | Remotion (Lemo-Opuscar nicht für Kunden) | gemerkt |
-| Video analysieren (für `/pruefen`) | claude-video (`/watch`) | jetzt nutzen |
-| Reels schneiden, Untertitel, 9:16, Export | ffmpeg-skill | jetzt nutzen |
+| Video analysieren (für `/pruefen`) | claude-video (`/watch`) | aktiv |
+| Reels schneiden, Untertitel, 9:16, Export | ffmpeg-skill | aktiv |
 | Stimme | VoiceStudio | gemerkt |
 | Terminbuchung für Kunden | fertiges Tool beim Kunden (cal.diy nur gemerkt) | gemerkt |
 | 3D-Figuren | Mixamo | gemerkt |
@@ -42,6 +42,8 @@ Kommt ein neues Tool für eine Aufgabe, die schon belegt ist, muss es das alte *
 | `start` | Chef-Übersicht anzeigen | ja | eigen | aktiv | liest `STATUS.md` |
 | `pruefen` | neues Tool/Video/Screenshot bewerten | ja | eigen | aktiv | füllt diese Datei |
 | `ablauf` | Schritt-für-Schritt-Anleitungen | ja | eigen | aktiv | `wissen/ablaeufe/` |
+| `watch` (claude-video 0.3.2) | Video in Einzelbilder + Text zerlegen | ja | MIT | aktiv | installiert 17.12.2026 nach deinem «Ja» |
+| `ffmpeg-skill` (4.40.17) | Schneiden, Untertitel, 9:16, Lautstärke, Export | ja | MIT | aktiv | installiert 17.12.2026 nach deinem «Ja» |
 
 ## MCP-Server
 
@@ -71,8 +73,8 @@ Im Repo ist **kein** MCP-Server eingetragen (keine `.mcp.json`). Verbindungen wi
 
 | Repo | Wofür | Gratis | Lizenz | Status | Grund |
 |---|---|---|---|---|---|
-| bradautomates/claude-video (`/watch`) | Videos analysieren, für `/pruefen` | ja | MIT | jetzt nutzen | Sicherheitscheck ok (siehe unten), wartet auf dein «Ja» |
-| kajisho5/ffmpeg-skill | Reels schneiden, Untertitel, 9:16, Export | ja | MIT | jetzt nutzen | Sicherheitscheck ok (siehe unten), wartet auf dein «Ja» |
+| bradautomates/claude-video (`/watch`) | Videos analysieren, für `/pruefen` | ja | MIT | aktiv | v0.3.2 fest in `.claude/skills/watch/`, immer `--engine local` |
+| kajisho5/ffmpeg-skill | Reels schneiden, Untertitel, 9:16, Export | ja | MIT | aktiv | v4.40.17 fest in `.claude/skills/ffmpeg-skill/` (ohne Installer und MCP-Server) |
 | mrdoob/three.js | 3D im Browser | ja | MIT | gemerkt | schon in der Engine eingebaut, nichts zu installieren |
 | debpalash/VoiceStudio | Stimme für Reels | ja | AGPL-3.0 | gemerkt | ohne NVIDIA evtl. langsam; nur die eigene Stimme verwenden |
 | chatwoot/chatwoot | Live-Chat als Zusatzverkauf | teils | MIT + Enterprise | gemerkt | braucht einen eigenen Server |
@@ -100,3 +102,8 @@ Gelesen: LICENSE, README, SKILL.md, Plugin-Dateien, Hooks und die Python-Skripte
 - Code: Python-Standardbibliothek, laut SECURITY.md und eigener Prüfung **keine Netzwerk-Zugriffe** in `scripts/` und `mcp/`, kein `shell=True`. ffmpeg darf nur lokale Dateien öffnen. Kein `postinstall`-Skript.
 - Rechte: liest/schreibt nur die genannten Dateien, startet ffmpeg/ffprobe.
 - Aufpassen: `npx ffmpeg-skill setup` würde ffmpeg per Paketmanager installieren → mit `--no-ffmpeg` oder nur `npx ffmpeg-skill`. Wegen der vielen Updates eine feste Version installieren. Optional `FFMPEG_SKILL_ROOTS` auf den Projektordner setzen.
+
+**Installiert am 17.12.2026** (nach deinem «Ja»), als Ordner im Repo, damit jede Sitzung dieselbe Version hat:
+- `.claude/skills/watch/` = claude-video v0.3.2 (Tag). Ohne Start-Hook und ohne Gemini-Key. Test: Testvideo lokal in Einzelbilder zerlegt ✓. Für Links braucht es zusätzlich `yt-dlp` (nicht installiert); lokale Dateien gehen ohne.
+- `.claude/skills/ffmpeg-skill/` = npm-Paket 4.40.17 ohne `bin/` (Installer) und `mcp/` (Server). Test: `doctor` ✓ (0 Pflicht-Teile fehlen), Testvideo auf 9:16 gebracht ✓. Untertitel aus Sprache bräuchten noch eine Whisper-Engine (nicht installiert).
+- Update nur über `/pruefen` und dein «Ja»: neue Version lesen, Ordner ersetzen.

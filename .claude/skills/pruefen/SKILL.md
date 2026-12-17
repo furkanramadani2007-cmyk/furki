@@ -17,6 +17,14 @@ Grundsatz: **Nichts installieren.** Erst nach dem ausdrücklichen «Ja» des Nut
 
 ## 2. Video in Einzelbilder zerlegen
 
+Werkzeug dafür ist der Skill `watch` (claude-video), **immer lokal**:
+
+```bash
+python3 .claude/skills/watch/scripts/watch.py "inbox/<datei>" --engine local --no-whisper --detail balanced --out-dir inbox/frames
+```
+
+Nur falls `watch` nicht läuft, direkt mit ffmpeg:
+
 ```bash
 mkdir -p inbox/frames/<name>
 ffmpeg -hide_banner -loglevel error -i "inbox/<datei>" -vf "fps=1,scale=720:-1" "inbox/frames/<name>/%03d.jpg"

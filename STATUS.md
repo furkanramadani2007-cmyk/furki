@@ -19,12 +19,12 @@ Echte zahlende Kunden: **noch keine**.
 
 1. **Café und Aslan nach `main` holen:** Pull Request für den Branch `claude/cafe-aslan-1797458731` öffnen und mergen. Dabei in `cafe-zuerich/LIZENZEN.md` korrigieren: Das Repo ist **privat**, nicht öffentlich.
 2. **Aslan Barbershop anfragen:** Konzept zeigen, Okay holen, dazu echte Fotos, 5–8 s Haarschnitt-Video (Hochformat) und Logo. Dann Platzhalter ersetzen.
-3. **claude-video und ffmpeg-skill installieren:** Sicherheitscheck ist ok (`wissen/werkzeugkasten.md`). Wartet nur auf dein «Ja».
+3. **Erstes echtes Reel mit ffmpeg-skill:** Untertitel, 9:16 und Ton für ein Kunden-Reel (z. B. Aslan), Ablauf `/ablauf reel`.
 
 ## Was mir fehlt
 
 - **Kundenmaterial:** Aslan: Okay des Ladens, echte Fotos, Video, Logo. Café: echter Name und echter Kunde.
-- **Tools:** Video-Analyse und Reel-Schnitt (claude-video, ffmpeg-skill: warten auf «Ja»). Stimme und Terminbuchung nur gemerkt.
+- **Tools:** claude-video und ffmpeg-skill sind installiert. Es fehlen noch yt-dlp (Videos per Link) und eine Whisper-Engine (Untertitel aus Sprache). Stimme und Terminbuchung nur gemerkt.
 - **Hardware:** Nur Intel-Grafik, keine NVIDIA. Lokale Video-KI (ComfyUI, Wan 2.2) fällt weg; realistische Clips nur über Handy-Videos oder bezahlte Testzugänge.
 - **Wissen:** Verkaufsablauf mit echtem Kunden noch nie durchgespielt; Rechnung mit Schweizer QR-Code ungeklärt.
 - **Offene Engine-Ideen (nur mit deinem Ja):** Farben aus Kundenfotos, Untertitel/Ton im Reel, realistische Figuren (Mixamo).
