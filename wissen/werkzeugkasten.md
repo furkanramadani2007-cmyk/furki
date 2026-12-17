@@ -142,3 +142,14 @@ Gelesen: LICENSE, README, SKILL.md, Plugin-Dateien, Hooks und die Python-Skripte
 - **Sketchfab-Modell importieren:** Ja, Spline nimmt GLB, GLTF, FBX, OBJ, STL. Aber: Jedes Sketchfab-Modell hat eigene Lizenz (CC BY = Namensnennung, CC BY-NC = nicht für Kunden, «Standard» = gekauft). Vor dem Download Lizenz lesen und in `aslan-v2` notieren.
 - **Ein Tool pro Aufgabe:** Ein Sketchfab-GLB kann die Engine auch **ohne Spline** direkt mit three.js laden (GLTFLoader). Spline lohnt sich nur, wenn du das Modell visuell bearbeiten oder per KI erzeugen willst.
 - **Urteil: MERKEN.** Sicher und offiziell, aber gratis kaum nutzbar (Wasserzeichen, keine KI); für den Löwenkopf reicht ein lizenzfreies Sketchfab-GLB direkt in three.js.
+
+## Prüfung Reel-Repos (17.12.2026)
+
+Quelle: Insta-Reel, Profil vermutlich KI-generiert. Geprüft: GitHub-Seite, LICENSE, README, SKILL.md und (bei 1 und 2) die Skripte gelesen, nichts ausgeführt.
+
+| Tool | Wofür | Gratis | Lizenz | Status | Grund |
+|---|---|---|---|---|---|
+| antialgorithm (mankidev, v1.1.0) | zwingt Claude weg von der ersten, durchschnittlichen Idee (Design, Namen, Texte) | ja | MIT | gemerkt (Ja ausstehend) | echt: 1,6k Sterne, 92 Commits, 7 Mitwirkende, letzter Commit 13.12.2026. Nur Text + 4 Python-Skripte ohne Internet, kein Hook. Ergänzt `frontend-design`, ersetzt es nicht |
+| Scrolltide AI Studio (scrolltide/ai-studio-skill) | Scroll-Websites aus fertigen Vorlagen (React/Vite/Tailwind), Bildsequenz-Film | Skill gratis, Vorlagen nur zur Nutzung | Skill MIT, Vorlagen und Bilder © Scrolltide | gemerkt | echt, aber Werbe-Trichter (Bezahl-MCP, Werbezeile im Chat). Nur 4 Commits trotz 1,5k Sternen. Springt bei *jeder* Website-Anfrage an und kollidiert mit `studio`; zweiter Scroll-Stack neben GSAP+Lenis; Bilder kommen von scrolltide.co; will `npx playwright install` (bricht die Cloud). Höchstens `patterns/film.md` als Lesestoff |
+| «Visualize» (Name aus dem Reel) | interaktive 3D-Erklärungen | – | – | gemerkt | kein Repo passt genau. Kandidaten: viettranx/3dviz-pro-max (1,8k Sterne, MIT, three.js + Blender, 3D) und careerhackeralex/visualize (308 Sterne, MIT, HTML-Folien/Infografiken, kein 3D). Genauen Namen beim Nutzer holen, dann Code prüfen |
+| claude-shorts-skills (fahniazz) | 3D-Cartoon-Shorts mit Stimme und Untertiteln (Remotion + three.js) | ja; Stimme über ElevenLabs kostet | MIT | gemerkt | echt: 844 Sterne, 58 Commits, letzter 15.12.2026, Beispielkanäle verlinkt. Braucht Remotion (eigene Lizenz, gratis bis 3 Personen), Linux ungetestet, 3D-Rendern auf Intel-Grafik langsam. `captions` doppelt sich mit ffmpeg-skill. Für den Bildungskanal später; vor Installation alle Skripte lesen, nur `cartoon-3d-short` nehmen |
