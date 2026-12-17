@@ -140,14 +140,7 @@
 
   /* Ladeanzeige: Schriften, Seite und 3D-Szene */
   (function loader() {
-    var mane = $('.loader__mane'), pctEl = $('.loader__pct');
-    /* Mähne: 18 Zacken um das Gesicht */
-    var d = '', n = 18;
-    for (var i = 0; i <= n * 2; i++) {
-      var a = (i / (n * 2)) * Math.PI * 2 - Math.PI / 2, r = i % 2 ? 30 : 46 + (i % 4 === 0 ? 6 : 0);
-      d += (i ? 'L' : 'M') + (Math.cos(a) * r).toFixed(1) + ' ' + (Math.sin(a) * r * 1.05 + 2).toFixed(1) + ' ';
-    }
-    mane.setAttribute('d', d + 'Z');
+    var pctEl = $('.loader__pct'), logo = $('.loader__logo');
     var done = 0, total = 3, shown = 0;
     function tick() { done++; }
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(tick);
@@ -155,16 +148,48 @@
     window.addEventListener('scenes-ready', tick, { once: true });
     var start = Date.now();
     (function step() {
+      if (!root.classList.contains('is-loading')) { window.dispatchEvent(new Event('page-ready')); return; }
       var target = Math.min(100, (done / total) * 100);
       shown += (target - shown) * 0.12;
       pctEl.textContent = Math.round(shown);
+      logo.style.setProperty('--p', shown.toFixed(1));
+      logo.style.setProperty('--f', clamp((shown - 62) / 30, 0, 1).toFixed(2));
       var minTime = motion ? 1400 : 0;
-      if ((done >= total && shown > 98.5 && Date.now() - start > minTime) || Date.now() - start > 6000) {
+      if ((done >= total && shown > 98.5 && Date.now() - start > minTime) || Date.now() - start > 3200) {
         root.classList.remove('is-loading'); window.dispatchEvent(new Event('page-ready')); return;
       }
       requestAnimationFrame(step);
     })();
   })();
+
+
+  /* Lightbox für die Fade-Galerie (Tippen oder Klick) */
+  (function lightbox() {
+    var box = document.createElement('div'); box.className = 'lb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Grossansicht');
+    box.innerHTML = '<img alt=""><button class="lb__x" type="button" aria-label="Schliessen">×</button>';
+    document.body.appendChild(box);
+    var img = box.querySelector('img');
+    function close() { box.classList.remove('is-open'); }
+    box.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    $$('.fades__btn').forEach(function (b) {
+      b.addEventListener('click', function () { var i = b.querySelector('img'); img.src = i.currentSrc || i.src; img.alt = i.alt; box.classList.add('is-open'); box.querySelector('.lb__x').focus(); });
+    });
+  })();
+
+  /* Hero-Film: nur abspielen, wenn Bewegung erlaubt und sichtbar */
+  var heroVid = $('.film__video');
+  if (heroVid) {
+    if (!motion) { heroVid.pause(); }
+    else if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) heroVid.play().catch(function () {}); else heroVid.pause(); }); }, { threshold: 0.15 }).observe(heroVid);
+    } else heroVid.play().catch(function () {});
+  }
+  var storyVid = $('.story__video');
+  if (storyVid && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { storyVid.preload = 'auto'; storyVid.load(); o.disconnect(); } }, { rootMargin: '150% 0px' }).observe($('.fades'));
+  }
+  if (storyVid && !motion) storyVid.setAttribute('controls', '');
 
   /* Kopfleiste bekommt Glas, sobald der Löwe vorbei ist */
   var kopf = $('#kopf');
@@ -215,20 +240,41 @@
   gsap.fromTo('.crown__photo img', { yPercent: -10 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.crown', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.from('.prices li', { x: 40, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: '.prices', start: 'top 80%' } });
 
-  /* 4. Story: fixiert, Bilder wechseln, Worte leuchten auf */
-  var imgs = $$('.story__img'), words = $$('.sw'), bar = $('.story__bar i'), last = -1;
+  /* 3. Fade-Galerie: fixiert, Bilder ziehen seitwärts */
+  var track = $('#fadesTrack');
+  gsap.to(track, { x: function () { return -Math.max(0, track.scrollWidth - window.innerWidth); }, ease: 'none',
+    scrollTrigger: { trigger: '.fades', start: 'top top', end: function () { return '+=' + Math.max(0, track.scrollWidth - window.innerWidth); }, pin: '.fades__stage', scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 } });
+
+  /* 4. Story: Reel läuft mit dem Scrollen, Worte leuchten auf */
+  var words = $$('.sw'), bar = $('.story__bar i'), last = -1, vTarget = 0, vNow = 0, vReady = false;
+  if (storyVid) {
+    storyVid.addEventListener('loadedmetadata', function () { vReady = true; });
+    if (storyVid.readyState >= 1) vReady = true;
+    gsap.ticker.add(function () {
+      if (!vReady || !storyVid.duration) return;
+      vNow += (vTarget - vNow) * 0.2;
+      var t = vNow * (storyVid.duration - 0.08);
+      if (Math.abs(storyVid.currentTime - t) > 0.03) { try { storyVid.currentTime = t; } catch (e) {} }
+    });
+  }
   ScrollTrigger.create({
-    trigger: '.story', start: 'top top', end: '+=320%', pin: '.story__stage', scrub: true,
+    trigger: '.story', start: 'top top', end: '+=300%', pin: '.story__stage', scrub: true,
     onUpdate: function (self) {
       var p = self.progress, idx = Math.min(3, Math.floor(p * 4));
+      vTarget = p;
       gsap.set(bar, { scaleX: p });
-      imgs.forEach(function (im, i) { gsap.set(im, { scale: 1.12 - 0.1 * clamp(p * 4 - i, 0, 1) }); });
       if (idx !== last) {
         last = idx;
-        imgs.forEach(function (im, i) { gsap.to(im, { opacity: i === idx ? 1 : 0, duration: 0.6, ease: 'power2.out', overwrite: 'auto' }); });
         words.forEach(function (w, i) { w.classList.toggle('is-on', i === idx); w.classList.toggle('is-past', i < idx); });
       }
     }
+  });
+
+  /* 5. Lounge und Werkzeug: Bilder gleiten mit verschiedener Geschwindigkeit */
+  $$('[data-speed]').forEach(function (el) {
+    var sp = parseFloat(el.getAttribute('data-speed')) || 0.1;
+    gsap.fromTo(el, { y: function () { return sp * 320; } }, { y: function () { return -sp * 320; }, ease: 'none',
+      scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
   });
 
   /* 6. Termin: Glas-Karte schwebt herein */

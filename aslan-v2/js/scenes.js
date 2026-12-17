@@ -210,6 +210,7 @@ async function lionScene() {
     spot.target.position.set(0, pivot.position.y, 0);
     renderer.render(scene, camera);
   }
+  canvas.classList.add('is-in');
   if (motion) renderer.setAnimationLoop(() => { if (visible) frame(); });
   else frame();
 }
@@ -217,6 +218,7 @@ async function lionScene() {
 /* ---------- Szene 2: Schere ---------- */
 async function toolScene() {
   const canvas = document.querySelector('.tool__canvas');
+  if (!canvas) return;
   const st = stage(canvas); if (!st) return;
   const { renderer, scene, camera, spot } = st;
   const pivot = new THREE.Group(); scene.add(pivot);
