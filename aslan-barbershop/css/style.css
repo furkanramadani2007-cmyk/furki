@@ -25,7 +25,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-padding-top: var(--bar); -webkit-text-size-adjust: 100%; }
+html { scroll-padding-top: var(--bar); -webkit-text-size-adjust: 100%; overflow-x: clip; }
 
 body {
   margin: 0;
@@ -167,10 +167,11 @@ button { font: inherit; color: inherit; }
 .seq__words { display: flex; flex-wrap: wrap; gap: 0.05em 0.45em; font-family: var(--display); font-size: min(16vw, 12svh); line-height: 0.95; }
 .w { padding-bottom: 0.06em; }
 .seq__bar { display: none; }
+.seq__index { display: none; }
 
 /* ---------- 3. Preise ---------- */
 
-.prices { padding: var(--section) var(--pad) var(--section) calc(var(--pad) + var(--pole-w)); background: var(--papier); }
+.prices { overflow-x: clip; padding: var(--section) var(--pad) var(--section) calc(var(--pad) + var(--pole-w)); background: var(--papier); }
 .prices .display { margin-bottom: clamp(2rem, 6vw, 4rem); }
 
 .menu { border-bottom: 1px solid var(--tinte); }
@@ -299,10 +300,16 @@ button { font: inherit; color: inherit; }
   .seq__stage { padding-block: 4rem; }
   .menu, .prices .display { max-width: 100%; }
   .visit { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 2rem; }
-  .visit .display { grid-column: 1 / -1; }
-  .visit .status { grid-column: 1 / -1; }
-  .visit .hours { grid-column: 1 / 8; grid-row: 3 / span 4; }
-  .visit .where, .visit .visit__text, .visit .link { grid-column: 9 / 13; }
+  .visit .display { grid-column: 1 / 7; grid-row: 1; }
+  .visit .status { grid-column: 1 / 7; grid-row: 2; }
+  .visit .where { grid-column: 1 / 6; grid-row: 3; margin-top: 1rem; }
+  .visit .visit__text { grid-column: 1 / 6; grid-row: 4; }
+  .visit .link { grid-column: 1 / 6; grid-row: 5; justify-self: start; }
+  .visit .hours { grid-column: 7 / 13; grid-row: 1 / span 5; align-self: end; max-width: none; }
+  .hours > div { padding-block: 1rem 0.85rem; }
+  .hours dt { font-size: 2.25rem; }
+  .hours dd { font-size: 1.1875rem; }
+  .row { font-size: clamp(3rem, 7vw, 6rem); }
   .foot__in { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
   .foot__mark { grid-column: 1 / 5; }
   .foot__addr { grid-column: 5 / 8; }
@@ -318,7 +325,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Bewegung ---------- */
 
-.motion .seq { /* Sektion wird von ScrollTrigger fixiert */ }
+.motion .seq { overflow: clip; } /* Sektion wird fixiert; ohne clip ragt das gekippte Bild über den Rand und das Handy zoomt heraus */
 .motion .seq__stage {
   height: 100vh; height: 100svh; padding: calc(var(--bar) + 0.75rem) var(--pad) 1rem;
   grid-template-rows: minmax(0, 1fr) auto auto; gap: 0.75rem; overflow: hidden;
@@ -351,6 +358,20 @@ button { font: inherit; color: inherit; }
   .motion .seq__tilt { grid-column: 2; grid-row: 1; aspect-ratio: 4 / 5; justify-self: end; }
   .motion .seq__words { grid-column: 1; grid-row: 1; align-self: end; font-size: min(11vw, 22svh); }
   .motion .seq__bar { grid-column: 1 / -1; grid-row: 2; }
+
+  /* Ablauf links oben: alle vier Schritte, der aktuelle mit Stangen-Marke */
+  .motion .seq__index {
+    display: grid; gap: 0.35rem; grid-column: 1; grid-row: 1; align-self: start;
+    font-family: var(--display); font-size: 1.75rem; line-height: 1.1;
+  }
+  .seq__index li { position: relative; padding-left: 1.5rem; opacity: 0.35; transition: opacity 0.4s; }
+  .seq__index li.is-past { opacity: 0.6; }
+  .seq__index li.is-on { opacity: 1; }
+  .seq__index li::before {
+    content: ""; position: absolute; left: 0; top: 0.2em; bottom: 0.25em; width: 8px;
+    background: var(--pole-img) 0 0 / 16px 16px; transform: scaleY(0); transition: transform 0.4s;
+  }
+  .seq__index li.is-on::before { transform: scaleY(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {

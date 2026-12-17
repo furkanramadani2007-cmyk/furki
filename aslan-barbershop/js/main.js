@@ -281,7 +281,7 @@
   /* 2. Haarschnitt-Sequenz: Canvas-Player mit Schnittkante */
   var seq = (function () {
     var section = $('.seq'), canvas = $('.seq__canvas'), frame = $('.seq__frame'), cut = $('.seq__cut');
-    var barFill = $('.seq__bar i'), words = $$('.seq__words .w');
+    var barFill = $('.seq__bar i'), words = $$('.seq__words .w'), index = $$('.seq__index li');
     var ctx = canvas.getContext('2d', { alpha: false });
     var W = 1, H = 1, dpr = 1, dirty = true;
     var mode = 'stills', before, after, frames = [], count = 0, loaded = 0;
@@ -331,6 +331,7 @@
       var w = p < 0.22 ? 0 : p < 0.55 ? 1 : p < 0.88 ? 2 : 3;
       if (w !== lastIdx) {
         words.forEach(function (el, i) { el.classList.toggle('is-on', i === w); el.classList.toggle('is-past', i < w); });
+        index.forEach(function (el, i) { el.classList.toggle('is-on', i === w); el.classList.toggle('is-past', i < w); });
         lastIdx = w;
       }
       barFill.style.clipPath = 'inset(0 ' + ((1 - p) * 100).toFixed(2) + '% 0 0)';

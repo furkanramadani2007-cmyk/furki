@@ -104,3 +104,17 @@ Die Schriftdateien liegen deshalb **nicht** im Repo. Die Seite lädt sie über d
 7. **Texte:** Soll das Team genannt werden (nur mit Namen, die er freigibt)? Welche Marken (nur auf Wunsch)? Echte Kundenstimmen nur mit Erlaubnis der Personen.
 8. **Impressum und Datenschutz:** bestehende Texte, und die Entscheidung zum Selbst-Hosting der Schrift.
 9. **Domain und Hosting:** wohin die Seite soll und wer sie betreut. Die bestehende Seite stammt laut Fusszeile von einer Agentur. Das ist vorher zu klären.
+
+## Screenshots (17. Dezember 2026)
+
+`screenshots/` enthält Handy (390 × 844) und Desktop (1440 × 900), je 6 Stellen, dazu `uebersicht.png` und `uebersicht-vorher.png`. Neu erzeugen (Server auf Port 8766 muss laufen):
+
+```bash
+node screenshots/shoot.js /tmp/shots && node screenshots/sheet.js /tmp/shots screenshots/uebersicht.png "Titel" 2
+```
+
+Verbessert nach der Prüfung:
+- **Fehler am Handy:** Die Preiszeilen gleiten von rechts herein und machten die Seite kurz breiter. Das Handy zoomte heraus, «Anrufen» oben rechts war abgeschnitten. Jetzt mit `overflow-x: clip` an `html` und `.prices` behoben.
+- **Desktop-Sequenz:** Die linke Hälfte war leer. Jetzt stehen dort alle vier Schritte, der aktuelle mit Stangen-Marke.
+- **Desktop-Besuch:** Zeiten rechts neben dem Titel statt einer leeren Ecke, grössere Schrift.
+- **Desktop-Preise:** Zeilen etwas kleiner, damit mehr auf einen Blick passt.

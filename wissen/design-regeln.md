@@ -59,3 +59,4 @@ Die Engine (`studio/engine/`) benutzt selbst einige der oben genannten Muster: n
 - **Zeit-Logik immer in Zürcher Zeit** (`Intl` mit `Europe/Zurich`), nie nach der Uhr des Besuchers. Mit überschriebener Uhr testen: Sonntag, Abend, Samstag kurz vor Ladenschluss.
 - **Ehrliche Terminwahl:** Wunsch zusammenstellen, dann anrufen. Kein Buchungssystem vortäuschen.
 - **Statische Fassung für „reduzierte Bewegung“ immer einzeln prüfen.** Gestapelte Elemente (Wörter, Overlays) liegen dort sonst übereinander.
+- **Elemente, die von der Seite hereingleiten, machen am Handy die Seite breiter** (der Browser zoomt heraus, die Kopfleiste wird abgeschnitten). `overflow-x: clip` an `html` und an der Sektion. Prüfen: auf 390 px direkt an die Stelle springen und `document.documentElement.scrollWidth` messen.
