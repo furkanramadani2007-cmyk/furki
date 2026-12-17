@@ -28,7 +28,7 @@ Kommt ein neues Tool für eine Aufgabe, die schon belegt ist, muss es das alte *
 | Terminbuchung für Kunden | fertiges Tool beim Kunden (cal.diy nur gemerkt) | gemerkt |
 | 3D-Figuren | Mixamo | gemerkt |
 | 3D-Szenen visuell bearbeiten (Editor) | Spline (MCP) | MERKEN, Nutzer installiert selbst |
-| 3D-Modell (GLB) aus einem Foto erzeugen | TRELLIS.2 über Skill `/bild3d` (gradio_client 2.7.2) | aktiv |
+| 3D-Modell (GLB) aus einem Foto erzeugen | TRELLIS (Microsoft) über Skill `/bild3d` (gradio_client 2.7.2) | aktiv |
 
 ## Plugins
 
@@ -46,7 +46,7 @@ Kommt ein neues Tool für eine Aufgabe, die schon belegt ist, muss es das alte *
 | `start` | Chef-Übersicht anzeigen | ja | eigen | aktiv | liest `STATUS.md` |
 | `pruefen` | neues Tool/Video/Screenshot bewerten | ja | eigen | aktiv | füllt diese Datei |
 | `ablauf` | Schritt-für-Schritt-Anleitungen | ja | eigen | aktiv | `wissen/ablaeufe/` |
-| `bild3d` | Foto → 3D-Modell (GLB), 3 Screenshots | ja (Gratis-GPU von Hugging Face, Token nötig) | eigen; nutzt TRELLIS.2 (MIT) | aktiv | 17.12.2026 auf deinen Wunsch. Siehe «Prüfung Bild zu 3D» unten |
+| `bild3d` | Foto → 3D-Modell (GLB), 3 Screenshots | ja (Gratis-GPU von Hugging Face, Token nötig) | eigen; nutzt TRELLIS (MIT) + rembg/u2net (MIT/Apache) | aktiv | 17.12.2026 auf deinen Wunsch. Siehe «Prüfung Bild zu 3D» unten |
 | `watch` (claude-video 0.3.2) | Video in Einzelbilder + Text zerlegen | ja | MIT | aktiv | installiert 17.12.2026 nach deinem «Ja» |
 | `ffmpeg-skill` (4.40.17) | Schneiden, Untertitel, 9:16, Lautstärke, Export | ja | MIT | aktiv | installiert 17.12.2026 nach deinem «Ja» |
 
@@ -152,8 +152,8 @@ Gesucht: gratis, ohne Spline, ohne NVIDIA, GLB-Export. Geprüft über die Huggin
 
 | Demo (Space) | Läuft? | Lizenz Modell | Kommerziell | GLB | Urteil |
 |---|---|---|---|---|---|
-| **microsoft/TRELLIS.2** | ja (ZeroGPU) | MIT | ja | ja, mit Textur | **genommen** – neuestes, beste Qualität |
-| trellis-community/TRELLIS | ja (ZeroGPU) | MIT | ja | ja | Ersatz, ältere Qualität, andere Schnittstelle |
+| **trellis-community/TRELLIS** | ja (ZeroGPU) | MIT, Freisteller rembg/u2net (MIT/Apache) | ja | ja, mit Textur | **genommen** – läuft mit Gratis-Konto, ca. 30 s, ca. 2 MB |
+| microsoft/TRELLIS.2 | ja (ZeroGPU) | MIT, aber Freisteller BRIA RMBG-2.0 = CC BY-NC | nur mit eigenem PNG-Freisteller | ja | gemerkt: bessere Qualität, Lauf braucht mehr GPU-Zeit als gratis erlaubt → nur mit HF PRO (9 $/Mt.), Option `--v2` |
 | stabilityai/stable-fast-3d | ja (ZeroGPU) | Stability Community License | nur unter 1 Mio. $ Umsatz/Jahr, Anmeldung bei Stability nötig | ja | gemerkt |
 | stabilityai/TripoSR | **nein** (Laufzeitfehler) | MIT | ja | ja | fällt weg |
 | tencent/Hunyuan3D-2 / 2.1 | ja | Tencent Community License (gilt nicht in EU, UK, Südkorea; eigene Regeln) | heikel | ja | gemerkt, Lizenz zu unklar für Kunden |
@@ -161,7 +161,8 @@ Gesucht: gratis, ohne Spline, ohne NVIDIA, GLB-Export. Geprüft über die Huggin
 
 Wichtig für `/bild3d`:
 - **Gratis-GPU:** ZeroGPU teilt ein Tageskontingent. Ohne Konto ist es in der Cloud meist leer (viele Nutzer, eine Adresse). Mit Gratis-Konto und Token (`HF_TOKEN`, Typ „Read“) geht es; PRO (9 $/Mt.) nur falls es öfter nicht reicht.
-- **Hintergrund-Falle:** Die TRELLIS.2-Demo entfernt Hintergründe mit **BRIA RMBG-2.0 = CC BY-NC 4.0 (nicht kommerziell)**. Wird ein PNG mit transparentem Hintergrund geschickt, überspringt die Demo diesen Schritt (im Code von `app.py` geprüft). Für Kunden daher immer selbst freistellen; `bild3d.py` stoppt sonst.
+- **Hintergrund-Falle (nur TRELLIS.2):** Die TRELLIS.2-Demo entfernt Hintergründe mit **BRIA RMBG-2.0 = CC BY-NC 4.0 (nicht kommerziell)**; mit transparentem PNG wird das übersprungen (in `app.py` geprüft). Die TRELLIS-Demo nutzt rembg mit u2net (in `trellis_image_to_3d.py` geprüft) → kommerziell ok.
+- **Getestet 17.12.2026:** Löwe vom Holstentor (Unsplash) → `lion.glb` 2,06 MB, 29 917 Dreiecke, 29 s. Vorderseite gut erkennbar, Rückseite geraten, Mähne etwas weich.
 - **Cloud-Netz:** freigegeben nach deinem Okay am 17.12.2026: `microsoft-trellis-2.hf.space`, `trellis-community-trellis.hf.space`.
 - **Daten:** Das Foto geht an Hugging Face (öffentliche Demo). Keine privaten Kundenfotos ohne Erlaubnis hochladen.
 - **Screenshots:** `node werkzeuge/glb-ansicht.mjs modell.glb ordner` (Playwright + three.js r171, `GLTFLoader` liegt jetzt in `studio/engine/vendor/`).
