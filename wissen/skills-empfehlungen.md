@@ -9,7 +9,7 @@
 | `studio` | Firma → 3D-Website, Video, Mail | eigen |
 | `reel` | Reels/Shorts | eigen |
 | `frontend-design` | Design mit Haltung, gegen „KI-Look“ | ✅ anthropics/skills, Apache-2.0 |
-| ECC-Plugin (`ecc:*`) | über 200 Skills, Helfer und Wächter | ✅ per `.claude/settings.json` |
+| ECC-Plugin (`ecc:*`) | über 200 Skills, Helfer und Wächter | ⏸ abgeschaltet seit 17.12.2026 (nie genutzt, Hooks bremsten) – in `.claude/settings.json` auf `true` stellen |
 
 ## Empfehlungen für Design und Verkaufen
 

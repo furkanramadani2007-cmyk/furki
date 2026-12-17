@@ -41,7 +41,7 @@ Etwas gefällt dir nicht? Sag es einfach („Überschrift lustiger“, „Wände
 
 ## Skills, die dir noch helfen können
 
-Schon da (über ECC in diesem Repo):
+ECC ist seit 17.12.2026 abgeschaltet (wurde nie genutzt). Die `ecc:`-Skills unten gehen erst wieder, wenn du ECC in `.claude/settings.json` auf `true` stellst:
 
 | Skill | Wofür |
 |---|---|
