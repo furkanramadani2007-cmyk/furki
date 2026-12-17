@@ -27,7 +27,8 @@ Kommt ein neues Tool für eine Aufgabe, die schon belegt ist, muss es das alte *
 | Stimme | VoiceStudio | gemerkt |
 | Terminbuchung für Kunden | fertiges Tool beim Kunden (cal.diy nur gemerkt) | gemerkt |
 | 3D-Figuren | Mixamo | gemerkt |
-| 3D-Modelle bauen/erzeugen (Editor) | Spline (MCP) | MERKEN, Nutzer installiert selbst |
+| 3D-Szenen visuell bearbeiten (Editor) | Spline (MCP) | MERKEN, Nutzer installiert selbst |
+| 3D-Modell (GLB) aus einem Foto erzeugen | TRELLIS.2 über Skill `/bild3d` (gradio_client 2.7.2) | aktiv |
 
 ## Plugins
 
@@ -45,6 +46,7 @@ Kommt ein neues Tool für eine Aufgabe, die schon belegt ist, muss es das alte *
 | `start` | Chef-Übersicht anzeigen | ja | eigen | aktiv | liest `STATUS.md` |
 | `pruefen` | neues Tool/Video/Screenshot bewerten | ja | eigen | aktiv | füllt diese Datei |
 | `ablauf` | Schritt-für-Schritt-Anleitungen | ja | eigen | aktiv | `wissen/ablaeufe/` |
+| `bild3d` | Foto → 3D-Modell (GLB), 3 Screenshots | ja (Gratis-GPU von Hugging Face, Token nötig) | eigen; nutzt TRELLIS.2 (MIT) | aktiv | 17.12.2026 auf deinen Wunsch. Siehe «Prüfung Bild zu 3D» unten |
 | `watch` (claude-video 0.3.2) | Video in Einzelbilder + Text zerlegen | ja | MIT | aktiv | installiert 17.12.2026 nach deinem «Ja» |
 | `ffmpeg-skill` (4.40.17) | Schneiden, Untertitel, 9:16, Lautstärke, Export | ja | MIT | aktiv | installiert 17.12.2026 nach deinem «Ja» |
 
@@ -73,6 +75,7 @@ Im Repo selbst ist **kein** MCP-Server eingetragen (keine `.mcp.json`). Verbindu
 | yt-dlp 2026.12.12 | öffentliche Videos zur Analyse holen (für `watch`) | ja | Unlicense | aktiv | dein «Ja» 17.12.2026, nur mit den Regeln unten |
 | ffmpeg | Video schneiden, Einzelbilder (`/pruefen`) | ja | LGPL/GPL | aktiv | Cloud: Version 6.1. Auf deinem Computer prüfen |
 | Node.js | Engine starten | ja | MIT | aktiv | Version 22 |
+| gradio_client 2.7.2 | steuert Hugging-Face-Demos aus Python (für `/bild3d`) | ja | Apache-2.0 | aktiv | dein Auftrag 17.12.2026. Feste Version, steckt in `werkzeuge/einrichten.py`. Cloud: nur in einer eigenen venv, nie systemweit |
 | Remotion | Videos mit Code (Reels mit Untertiteln) | ja bis 3 Personen | eigene Remotion-Lizenz | gemerkt | in `ablaeufe/reel.md` vorgesehen, noch nicht installiert |
 | Lemo-Opuscar | Film-Stile aus Code | ja | Code MIT, Stile **CC BY-NC** | aktiv (nur intern) | für Kunden erst LemoLab fragen |
 | Mixamo | fertige animierte 3D-Figuren | ja (Adobe-Konto) | Adobe-Bedingungen ❓ | gemerkt | für `ablaeufe/3d.md` |
@@ -142,3 +145,23 @@ Gelesen: LICENSE, README, SKILL.md, Plugin-Dateien, Hooks und die Python-Skripte
 - **Sketchfab-Modell importieren:** Ja, Spline nimmt GLB, GLTF, FBX, OBJ, STL. Aber: Jedes Sketchfab-Modell hat eigene Lizenz (CC BY = Namensnennung, CC BY-NC = nicht für Kunden, «Standard» = gekauft). Vor dem Download Lizenz lesen und in `aslan-v2` notieren.
 - **Ein Tool pro Aufgabe:** Ein Sketchfab-GLB kann die Engine auch **ohne Spline** direkt mit three.js laden (GLTFLoader). Spline lohnt sich nur, wenn du das Modell visuell bearbeiten oder per KI erzeugen willst.
 - **Urteil: MERKEN.** Sicher und offiziell, aber gratis kaum nutzbar (Wasserzeichen, keine KI); für den Löwenkopf reicht ein lizenzfreies Sketchfab-GLB direkt in three.js.
+
+## Prüfung Bild zu 3D (17.12.2026)
+
+Gesucht: gratis, ohne Spline, ohne NVIDIA, GLB-Export. Geprüft über die Hugging-Face-API (Status, Hardware, Lizenz).
+
+| Demo (Space) | Läuft? | Lizenz Modell | Kommerziell | GLB | Urteil |
+|---|---|---|---|---|---|
+| **microsoft/TRELLIS.2** | ja (ZeroGPU) | MIT | ja | ja, mit Textur | **genommen** – neuestes, beste Qualität |
+| trellis-community/TRELLIS | ja (ZeroGPU) | MIT | ja | ja | Ersatz, ältere Qualität, andere Schnittstelle |
+| stabilityai/stable-fast-3d | ja (ZeroGPU) | Stability Community License | nur unter 1 Mio. $ Umsatz/Jahr, Anmeldung bei Stability nötig | ja | gemerkt |
+| stabilityai/TripoSR | **nein** (Laufzeitfehler) | MIT | ja | ja | fällt weg |
+| tencent/Hunyuan3D-2 / 2.1 | ja | Tencent Community License (gilt nicht in EU, UK, Südkorea; eigene Regeln) | heikel | ja | gemerkt, Lizenz zu unklar für Kunden |
+| microsoft/TRELLIS | nein (Konfig-Fehler) | MIT | ja | – | fällt weg |
+
+Wichtig für `/bild3d`:
+- **Gratis-GPU:** ZeroGPU teilt ein Tageskontingent. Ohne Konto ist es in der Cloud meist leer (viele Nutzer, eine Adresse). Mit Gratis-Konto und Token (`HF_TOKEN`, Typ „Read“) geht es; PRO (9 $/Mt.) nur falls es öfter nicht reicht.
+- **Hintergrund-Falle:** Die TRELLIS.2-Demo entfernt Hintergründe mit **BRIA RMBG-2.0 = CC BY-NC 4.0 (nicht kommerziell)**. Wird ein PNG mit transparentem Hintergrund geschickt, überspringt die Demo diesen Schritt (im Code von `app.py` geprüft). Für Kunden daher immer selbst freistellen; `bild3d.py` stoppt sonst.
+- **Cloud-Netz:** freigegeben nach deinem Okay am 17.12.2026: `microsoft-trellis-2.hf.space`, `trellis-community-trellis.hf.space`.
+- **Daten:** Das Foto geht an Hugging Face (öffentliche Demo). Keine privaten Kundenfotos ohne Erlaubnis hochladen.
+- **Screenshots:** `node werkzeuge/glb-ansicht.mjs modell.glb ordner` (Playwright + three.js r171, `GLTFLoader` liegt jetzt in `studio/engine/vendor/`).

@@ -5,7 +5,7 @@ Einmal auf deinem Computer im Repo-Ordner starten:
 
 Was passiert:
 1. Eigener Python-Ordner `.venv-werkzeuge/` im Repo (nichts wird systemweit installiert).
-2. Feste Versionen: faster-whisper 1.2.1 (MIT) und yt-dlp 2026.12.12 (Unlicense).
+2. Feste Versionen: faster-whisper 1.2.1 (MIT), yt-dlp 2026.12.12 (Unlicense), gradio_client 2.7.2 (Apache-2.0, für /bild3d).
 3. Lädt das kleine Whisper-Modell "small" (ca. 480 MB, läuft auf Intel ohne NVIDIA, int8 auf der CPU).
 Danach: `FFMPEG_SKILL_ASR_ENGINE=faster-whisper` und `FFMPEG_SKILL_ASR_MODEL=small` setzen
 (macht `werkzeuge/env.sh` bzw. das Skript sagt es dir).
@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VENV = ROOT / ".venv-werkzeuge"
-PAKETE = ["faster-whisper==1.2.1", "av==15.1.0", "yt-dlp==2026.12.12"]  # av 16+ passt nicht zu faster-whisper 1.2.1
+PAKETE = ["faster-whisper==1.2.1", "av==15.1.0", "yt-dlp==2026.12.12", "gradio_client==2.7.2"]  # gradio_client für /bild3d; av 16+ passt nicht zu faster-whisper 1.2.1
 MODELL = "small"
 
 def py():
