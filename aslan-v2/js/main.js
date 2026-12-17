@@ -39,7 +39,7 @@
 
   function statusText(now) {
     var t = HOURS[now.wd];
-    if (t && now.mins >= t[0] * 60 && now.mins < t[1] * 60) return { open: true, text: 'Jetzt geöffnet, bis ' + hm(t[1] * 60) + ' Uhr' };
+    if (t && now.mins >= t[0] * 60 && now.mins < t[1] * 60) return { open: true, text: 'Jetzt geöffnet – bis ' + hm(t[1] * 60) };
     for (var i = 0; i < 8; i++) {
       var wd = (now.wd + i) % 7, h = HOURS[wd];
       if (!h) continue;
@@ -172,7 +172,7 @@
     function close() { box.classList.remove('is-open'); }
     box.addEventListener('click', close);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-    $$('.fades__btn').forEach(function (b) {
+    $$('.nk').forEach(function (b) {
       b.addEventListener('click', function () { var i = b.querySelector('img'); img.src = i.currentSrc || i.src; img.alt = i.alt; box.classList.add('is-open'); box.querySelector('.lb__x').focus(); });
     });
   })();
@@ -187,9 +187,24 @@
   }
   var storyVid = $('.story__video');
   if (storyVid && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { storyVid.preload = 'auto'; storyVid.load(); o.disconnect(); } }, { rootMargin: '150% 0px' }).observe($('.fades'));
+    new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { storyVid.preload = 'auto'; storyVid.load(); o.disconnect(); } }, { rootMargin: '150% 0px' }).observe($('.nacken'));
   }
   if (storyVid && !motion) storyVid.setAttribute('controls', '');
+
+
+  /* Preisliste: beim Berühren erscheint das passende Werkzeug */
+  (function priceTools() {
+    var rows = $$('#preisliste li'), tl = $$('.nummer__obj .tl');
+    function pick(li) {
+      var name = li.getAttribute('data-tool');
+      tl.forEach(function (t) { t.classList.toggle('is-on', t.getAttribute('data-tool') === name); });
+      rows.forEach(function (r) { r.classList.toggle('is-active', r === li); });
+    }
+    rows.forEach(function (li) {
+      ['pointerenter', 'focusin', 'click'].forEach(function (ev) { li.addEventListener(ev, function () { pick(li); }); });
+    });
+    if (rows[0]) pick(rows[0]);
+  })();
 
   /* Kopfleiste bekommt Glas, sobald der Löwe vorbei ist */
   var kopf = $('#kopf');
@@ -232,18 +247,21 @@
   window.addEventListener('page-ready', function () {
     gsap.from('.lion__beam', { opacity: 0, duration: 1.6, ease: 'power2.out' });
     gsap.from('.lion__ghost', { opacity: 0, yPercent: 8, duration: 1.8, ease: 'expo.out', delay: 0.2 });
-    gsap.from(['.hello', '.lion__title', '.lion__text .btn'], { opacity: 0, y: 18, duration: 1.1, ease: 'power3.out', stagger: 0.12, delay: 0.6 });
+    gsap.from('.film__title', { yPercent: 18, opacity: 0, duration: 1.6, ease: 'expo.out', delay: 0.1 });
+    gsap.from(['.film__logo', '.film__line', '.film__sub', '.status--hero', '.film__actions'], { opacity: 0, y: 16, duration: 1, ease: 'power3.out', stagger: 0.1, delay: 0.5 });
   }, { once: true });
 
-  /* 3. Krone: Wörter steigen auf, Foto langsamer, Preise gleiten nacheinander rein */
-  gsap.from('.crown__title span', { yPercent: 60, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: 0.12, scrollTrigger: { trigger: '.crown', start: 'top 65%' } });
-  gsap.fromTo('.crown__photo img', { yPercent: -10 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.crown', start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.from('.prices li', { x: 40, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: '.prices', start: 'top 80%' } });
+  /* Hero: langsame Kamerafahrt, beim Scrollen weiter hinein */
+  gsap.to('.film__media', { scale: 1.22, ease: 'none', scrollTrigger: { trigger: '.film', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.film__text', { yPercent: -12, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.film', start: '40% top', end: 'bottom top', scrub: true } });
 
-  /* 3. Fade-Galerie: fixiert, Bilder ziehen seitwärts */
-  var track = $('#fadesTrack');
-  gsap.to(track, { x: function () { return -Math.max(0, track.scrollWidth - window.innerWidth); }, ease: 'none',
-    scrollTrigger: { trigger: '.fades', start: 'top top', end: function () { return '+=' + Math.max(0, track.scrollWidth - window.innerWidth); }, pin: '.fades__stage', scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 } });
+  /* 3. Galerie: Karten steigen nacheinander auf */
+  gsap.from('.nacken .big > *', { yPercent: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: '.nacken', start: 'top 70%' } });
+  ScrollTrigger.batch('.nacken__grid li', { start: 'top 90%', onEnter: function (b) { gsap.from(b, { y: 60, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.1 }); } });
+
+  /* 7. Preise: Zeilen gleiten ein */
+  gsap.from('.nummer .big > *', { yPercent: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: '.nummer', start: 'top 70%' } });
+  gsap.from('#preisliste li', { x: -40, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: '#preisliste', start: 'top 80%' } });
 
   /* 4. Story: Reel läuft mit dem Scrollen, Worte leuchten auf */
   var words = $$('.sw'), bar = $('.story__bar i'), last = -1, vTarget = 0, vNow = 0, vReady = false;

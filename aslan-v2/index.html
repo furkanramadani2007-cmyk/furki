@@ -6,14 +6,14 @@
   <title>Aslan Barbershop, Uster (Designkonzept)</title>
   <meta name="description" content="Designkonzept für Aslan Barbershop, Freiestrasse 12, 8610 Uster. Kein offizieller Auftritt.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0a0908">
+  <meta name="theme-color" content="#0a0a0a">
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
     document.documentElement.classList.add('is-loading');
     setTimeout(function () { document.documentElement.classList.remove('is-loading'); }, 3500);
   </script>
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=anton@400&f[]=satoshi@400,500,700&f[]=boska@400i&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@100,400,500,800&f[]=satoshi@400,500,700&display=swap">
   <link rel="stylesheet" href="vendor/lenis.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="modulepreload" href="vendor/three.core.min.js">
@@ -22,7 +22,7 @@
 <body>
   <a class="skip" href="#preise">Direkt zu den Preisen</a>
 
-  <!-- Ladeanzeige: goldener Löwen-Umriss (Mähne als Strahlenkranz) -->
+  <!-- Ladeanzeige: das Logo zeichnet sich als Linie -->
   <div class="loader" aria-hidden="true">
     <div class="loader__logo">
       <img class="loader__line" src="media/logo-linie.png" alt="" width="394" height="435">
@@ -36,6 +36,7 @@
   <header class="top" id="kopf">
     <a class="top__mark" href="#top" aria-label="Aslan Barbershop, nach oben">ASLAN</a>
     <nav class="top__nav" aria-label="Hauptnavigation">
+      <a href="#nacken">Fades</a>
       <a href="#preise">Preise</a>
       <a href="#termin">Termin</a>
       <a href="#besuch">Besuch</a>
@@ -45,8 +46,25 @@
 
   <main id="top">
 
-    <!-- 1 + 2. Der Löwe -->
-    <section class="lion" aria-labelledby="titel">
+    <!-- 1. Hero: Imagefilm in Schwarz-Weiss, langsame Kamerafahrt -->
+    <section class="film" id="film" aria-labelledby="titel">
+      <div class="film__media"><video class="film__video" src="media/sw/clips/hero-loop.mp4" poster="media/sw/stills/hero-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+      <span class="film__scrim" aria-hidden="true"></span>
+      <div class="film__text wrap">
+        <img class="film__logo" src="media/logo-weiss.png" alt="Logo Barbershop Aslan: Löwe mit Krone" width="394" height="435">
+        <h1 id="titel" class="film__title">Aslan</h1>
+        <p class="film__line"><span class="thin">Seit 2018.</span> <b>Schnitt für Schnitt.</b></p>
+        <p class="film__sub">Gentlemen&#39;s Barber Lounge <span class="dot">·</span> Uster</p>
+        <p class="status status--hero" data-status role="status"></p>
+        <div class="film__actions">
+          <a class="btn btn--gold" href="tel:+41449400050" data-magnet><span>Anrufen</span><span class="btn__num">044 940 00 50</span></a>
+          <a class="btn btn--line" href="#termin" data-magnet><span>Termin</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Der Löwe im dunklen Raum, das Licht folgt Maus oder Handy-Neigung -->
+    <section class="lion" aria-labelledby="loewe-titel">
       <div class="lion__stage">
         <div class="ornament" aria-hidden="true"></div>
         <div class="lion__name" aria-hidden="true">
@@ -56,99 +74,39 @@
         <span class="lion__beam" aria-hidden="true"></span>
         <canvas class="lion__canvas" aria-hidden="true"></canvas>
         <div class="lion__text">
-          <p class="hello" lang="tr">Hoş geldiniz</p>
-          <h1 id="titel" class="lion__title">Barbershop <span class="dot">·</span> Uster</h1>
+          <h2 id="loewe-titel" class="lion__title"><span class="thin">Der Löwe</span> <b>von Uster.</b></h2>
           <a class="btn btn--gold" href="tel:+41449400050" data-magnet><span>Anrufen</span><span class="btn__num">044 940 00 50</span></a>
         </div>
         <p class="lion__mean" aria-hidden="true"><em>aslan</em> — türkisch für Löwe</p>
       </div>
     </section>
 
-    <!-- 2. Imagefilm als Hero -->
-    <section class="film" id="film" aria-labelledby="film-titel">
-      <video class="film__video" src="media/clips/hero-loop.mp4" poster="media/stills/hero-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-      <span class="film__scrim" aria-hidden="true"></span>
-      <div class="film__text wrap">
-        <img class="film__logo" src="media/logo-weiss.png" alt="Logo Barbershop Aslan: Löwe mit Krone" width="394" height="435">
-        <h2 id="film-titel" class="film__title">Barbershop <br>Aslan</h2>
-        <p class="film__sub">Gentlemen&#39;s Barber Lounge <span class="dot">·</span> Uster <span class="dot">·</span> seit&nbsp;2018</p>
-        <div class="film__actions">
-          <a class="btn btn--gold" href="tel:+41449400050" data-magnet><span>Anrufen</span><span class="btn__num">044 940 00 50</span></a>
-          <a class="btn btn--line" href="#termin" data-magnet><span>Termin</span></a>
-        </div>
-      </div>
-      <span class="film__led" aria-hidden="true"></span>
-    </section>
-
-    <!-- 3. Fade-Galerie -->
-    <section class="fades" id="fades" aria-labelledby="fades-titel">
-      <div class="fades__stage">
-        <div class="fades__head">
-          <p class="kicker">Aus dem Laden</p>
-          <h2 id="fades-titel" class="h2">Fades.</h2>
-        </div>
-        <ul class="fades__track" id="fadesTrack">
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 1 vergrössern"><img src="media/fotos/gross-1.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 1" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 2 vergrössern"><img src="media/fotos/gross-2.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 2" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 3 vergrössern"><img src="media/fotos/gross-3.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 3" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 4 vergrössern"><img src="media/fotos/gross-4.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 4" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 5 vergrössern"><img src="media/fotos/fade-20.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 5" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 6 vergrössern"><img src="media/fotos/fade-21.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 6" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 7 vergrössern"><img src="media/fotos/fade-22.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 7" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 8 vergrössern"><img src="media/fotos/fade-23.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 8" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 9 vergrössern"><img src="media/fotos/fade-24.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 9" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 10 vergrössern"><img src="media/fotos/fade-25.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 10" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 11 vergrössern"><img src="media/fotos/fade-26.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 11" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 12 vergrössern"><img src="media/fotos/fade-27.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 12" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 13 vergrössern"><img src="media/fotos/fade-28.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 13" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 14 vergrössern"><img src="media/fotos/fade-29.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 14" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 15 vergrössern"><img src="media/fotos/fade-30.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 15" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 16 vergrössern"><img src="media/fotos/fade-31.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 16" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 17 vergrössern"><img src="media/fotos/fade-33.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 17" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 18 vergrössern"><img src="media/fotos/fade-34.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 18" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 19 vergrössern"><img src="media/fotos/fade-35.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 19" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 20 vergrössern"><img src="media/fotos/fade-36.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 20" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 21 vergrössern"><img src="media/fotos/fade-37.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 21" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 22 vergrössern"><img src="media/fotos/fade-38.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 22" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 23 vergrössern"><img src="media/fotos/fade-40.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 23" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 24 vergrössern"><img src="media/fotos/fade-41.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 24" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 25 vergrössern"><img src="media/fotos/fade-42.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 25" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 26 vergrössern"><img src="media/fotos/fade-43.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 26" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 27 vergrössern"><img src="media/fotos/fade-53.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 27" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 28 vergrössern"><img src="media/fotos/fade-54.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 28" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 29 vergrössern"><img src="media/fotos/fade-57.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 29" loading="lazy" decoding="async"></button></li>
-          <li class="fades__item"><button type="button" class="fades__btn" aria-label="Haarschnitt 30 vergrössern"><img src="media/fotos/fade-58.webp" alt="Haarschnitt aus dem Laden, Fade, Bild 30" loading="lazy" decoding="async"></button></li>
+    <!-- 3. Galerie: Fades in Schwarz-Weiss -->
+    <section class="nacken" id="nacken" aria-labelledby="nacken-titel">
+      <div class="wrap">
+        <h2 id="nacken-titel" class="big"><span class="thin">Sieh den</span> <b>Nacken,</b> <span class="thin">bevor du</span> <b>sitzt.</b></h2>
+        <ul class="nacken__grid">
+          <li><button type="button" class="nk" aria-label="Nr. 01, Taper Fade, vergrössern"><img src="media/sw/fotos/gross-1.webp" alt="Taper Fade von der Seite, Nacken mit Kreuz-Tattoo." width="592" height="591" loading="lazy" decoding="async"><span class="nk__cap"><i>Nr. 01</i> Taper Fade</span></button></li>
+          <li><button type="button" class="nk" aria-label="Nr. 02, Taper Fade, vergrössern"><img src="media/sw/fotos/reel-4.webp" alt="Taper Fade von hinten, sauberer Übergang im Nacken." width="504" height="808" loading="lazy" decoding="async"><span class="nk__cap"><i>Nr. 02</i> Taper Fade</span></button></li>
+          <li><button type="button" class="nk" aria-label="Nr. 03, Fade, vergrössern"><img src="media/sw/fotos/reel-3.webp" alt="Fade von hinten, Ohr und Nacken frei." width="504" height="808" loading="lazy" decoding="async"><span class="nk__cap"><i>Nr. 03</i> Fade</span></button></li>
+          <li><button type="button" class="nk" aria-label="Nr. 04 vergrössern"><img src="media/sw/fotos/fade-25.webp" alt="Fade mit Linie, Seitenansicht." width="394" height="526" loading="lazy" decoding="async"><span class="nk__cap"><i>Nr. 04</i></span></button></li>
+          <li><button type="button" class="nk" aria-label="Nr. 05 vergrössern"><img src="media/sw/fotos/reel-1.webp" alt="Haarschnitt von hinten, Deckhaar und Nacken." width="504" height="808" loading="lazy" decoding="async"><span class="nk__cap"><i>Nr. 05</i></span></button></li>
+          <li><button type="button" class="nk" aria-label="Nr. 06 vergrössern"><img src="media/sw/fotos/fade-26.webp" alt="Fade, Seitenansicht mit Deckhaar." width="394" height="526" loading="lazy" decoding="async"><span class="nk__cap"><i>Nr. 06</i></span></button></li>
+          <li><button type="button" class="nk" aria-label="Nr. 07 vergrössern"><img src="media/sw/fotos/fade-27.webp" alt="Fade mit Rasurlinie und Bart." width="394" height="526" loading="lazy" decoding="async"><span class="nk__cap"><i>Nr. 07</i></span></button></li>
+          <li><button type="button" class="nk" aria-label="Nr. 08 vergrössern"><img src="media/sw/fotos/reel-2.webp" alt="Haarschnitt von hinten, weicher Übergang." width="504" height="808" loading="lazy" decoding="async"><span class="nk__cap"><i>Nr. 08</i></span></button></li>
+          <li><button type="button" class="nk" aria-label="Nr. 09 vergrössern"><img src="media/sw/fotos/fade-30.webp" alt="Kurzer Schnitt mit Bart, Frontansicht." width="394" height="526" loading="lazy" decoding="async"><span class="nk__cap"><i>Nr. 09</i></span></button></li>
+          <li><button type="button" class="nk" aria-label="Nr. 10 vergrössern"><img src="media/sw/fotos/fade-31.webp" alt="Locken oben, Fade an den Seiten." width="394" height="526" loading="lazy" decoding="async"><span class="nk__cap"><i>Nr. 10</i></span></button></li>
+          <li><button type="button" class="nk" aria-label="Nr. 11 vergrössern"><img src="media/sw/fotos/fade-38.webp" alt="Kurzer Schnitt mit Bart, Seitenansicht." width="394" height="526" loading="lazy" decoding="async"><span class="nk__cap"><i>Nr. 11</i></span></button></li>
+          <li><button type="button" class="nk" aria-label="Nr. 12 vergrössern"><img src="media/sw/fotos/fade-64.webp" alt="Fade mit kurzem Deckhaar, Seitenansicht." width="394" height="526" loading="lazy" decoding="async"><span class="nk__cap"><i>Nr. 12</i></span></button></li>
         </ul>
-        <p class="fades__hint" aria-hidden="true">Seitwärts scrollen · Tippen zum Vergrössern</p>
       </div>
     </section>
 
-    <!-- 7. Porträt mit Preisen -->
-    <section class="crown" id="preise" tabindex="-1" aria-labelledby="krone-titel">
-      <div class="ornament ornament--soft" aria-hidden="true"></div>
-      <figure class="crown__photo">
-        <img src="media/fotos/gross-1.webp" width="592" height="591" alt="Taper Fade mit nach hinten gekämmtem Deckhaar, Aufnahme aus dem Laden." loading="lazy">
-      </figure>
-      <h2 id="krone-titel" class="crown__title"><span>Deine</span> <span>Krone.</span></h2>
-      <div class="crown__prices">
-        <ul class="prices" id="preisliste">
-          <li data-name="Haarschnitt" data-price="ab 30.–"><span>Haarschnitt</span><b><small>ab</small> 30.–</b></li>
-          <li data-name="Bartrasur" data-price="ab 17.–"><span>Bartrasur</span><b><small>ab</small> 17.–</b></li>
-          <li data-name="Kinder bis 12" data-price="25.–"><span>Kinder <small>bis 12</small></span><b>25.–</b></li>
-          <li data-name="Waxing" data-price="10.–"><span>Waxing</span><b>10.–</b></li>
-          <li data-name="Peeling" data-price="10.–"><span>Peeling</span><b>10.–</b></li>
-          <li data-name="Waschen" data-price="5.–"><span>Waschen</span><b>5.–</b></li>
-        </ul>
-        <p class="prices__note">Preise in Franken</p>
-        <a class="btn btn--gold" href="#termin" data-magnet><span>Termin</span></a>
-      </div>
-    </section>
-
-    <!-- 4. Haarschnitt-Story: Reel läuft mit dem Scrollen -->
+    <!-- 4. Story: Reel läuft mit dem Scrollen -->
     <section class="story" id="story" aria-label="Der Haarschnitt im Clip">
       <div class="story__stage">
         <div class="story__frames">
-          <video class="story__video" src="media/clips/reel-scrub.mp4" poster="media/stills/reel-poster.jpg" muted playsinline preload="none" aria-label="Clip: Taper Fade, Nacken und Hinterkopf"></video>
+          <video class="story__video" src="media/sw/clips/reel-scrub.mp4" poster="media/sw/stills/reel-poster.jpg" muted playsinline preload="none" aria-label="Clip: Taper Fade, Nacken und Hinterkopf"></video>
           <span class="story__shade" aria-hidden="true"></span>
         </div>
         <p class="story__words">
@@ -163,39 +121,51 @@
 
     <!-- 5. Lounge -->
     <section class="lounge" id="lounge" aria-labelledby="lounge-titel">
-      <div class="ornament ornament--soft" aria-hidden="true"></div>
       <div class="wrap lounge__in">
-        <p class="kicker">Gentlemen&#39;s Barber Lounge</p>
-        <h2 id="lounge-titel" class="h2">Lounge.</h2>
-        <figure class="lounge__a" data-speed="0.08"><img src="media/stills/sofa.jpg" width="1120" height="630" alt="Wartebereich mit braunem Chesterfield-Sofa, Tisch und Fenster." loading="lazy"></figure>
-        <figure class="lounge__b" data-speed="0.18"><img src="media/stills/logo-schild.jpg" width="1120" height="630" alt="Rundes Holzschild mit dem Löwen-Logo an der Wand." loading="lazy"></figure>
-        <figure class="lounge__c" data-speed="0.12"><img src="media/stills/uhr.jpg" width="1120" height="630" alt="Wanduhr an einer Wand mit Rautenmuster." loading="lazy"></figure>
+        <h2 id="lounge-titel" class="big"><span class="thin">Leder, Holz,</span> <b>ein Platz zum Ankommen.</b></h2>
+        <figure class="lounge__a" data-speed="0.08"><img src="media/sw/stills/sofa.webp" width="1120" height="630" alt="Wartebereich mit Chesterfield-Sofa, Tisch und Fenster." loading="lazy"></figure>
+        <figure class="lounge__b" data-speed="0.18"><img src="media/sw/stills/logo-schild.webp" width="1120" height="630" alt="Rundes Holzschild mit dem Löwen-Logo an der Wand." loading="lazy"></figure>
+        <figure class="lounge__c" data-speed="0.12"><img src="media/sw/stills/uhr.webp" width="1120" height="630" alt="Wanduhr an einer Wand mit Rautenmuster." loading="lazy"></figure>
       </div>
     </section>
 
     <!-- 6. Werkzeug -->
     <section class="tool" id="werkzeug" aria-labelledby="tool-titel">
-      <div class="tool__name" aria-hidden="true">HANDWERK</div>
       <div class="wrap tool__in">
-        <p class="kicker">Handwerk</p>
-        <h2 id="tool-titel" class="h2">Klassisch<br>und modern.</h2>
-        <p class="tool__lead">Klassische Schnitte und moderne Styles, mit Schere, Messer und Maschine.</p>
-        <ul class="icons" aria-label="Werkzeug">
-          <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="51" r="7"/><circle cx="33" cy="51" r="7"/><path d="M19 45 L44 6 M30 45 L7 6"/><circle cx="24.5" cy="35" r="1.2"/></svg><span>Schere</span></li>
-          <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="21" y="24" width="22" height="36" rx="9"/><path d="M26 24 V11 H38 V24 M29 14.5 v6 M32 14.5 v6 M35 14.5 v6"/><circle cx="32" cy="42" r="3.2"/></svg><span>Maschine</span></li>
-          <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 20 H40 L48 28 H6 Z"/><path d="M48 28 L58 48 L51 52 L38 33"/><circle cx="46" cy="28" r="1.6"/><path d="M12 24 H36"/></svg><span>Rasiermesser</span></li>
-          <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="18" width="52" height="14" rx="2"/><path d="M12 32 v16 M18 32 v16 M24 32 v16 M30 32 v16 M36 32 v16 M42 32 v16 M48 32 v16 M54 32 v16"/></svg><span>Kamm</span></li>
-        </ul>
-        <figure class="tool__a" data-speed="0.1"><img src="media/stills/scheren-reihe.jpg" width="1120" height="630" alt="Scheren und Kämme in einer Reihe auf dem Arbeitsplatz." loading="lazy"></figure>
-        <figure class="tool__b" data-speed="0.2"><img src="media/stills/scheren-ablage.jpg" width="1120" height="630" alt="Haarschneidemaschine am Hinterkopf, im Hintergrund der Laden." loading="lazy"></figure>
-        <figure class="tool__c" data-speed="0.14"><img src="media/stills/maschinen-matte.jpg" width="1120" height="630" alt="Maschine am Nacken, Nahaufnahme." loading="lazy"></figure>
-        <figure class="tool__d" data-speed="0.06"><img src="media/stills/barbier-maschine.jpg" width="1120" height="630" alt="Barbier hält eine Haarschneidemaschine mit beiden Händen." loading="lazy"></figure>
+        <h2 id="tool-titel" class="big"><span class="thin">Schere, Messer,</span> <b>Maschine.</b></h2>
+        <figure class="tool__a" data-speed="0.1"><img src="media/sw/stills/scheren-reihe.webp" width="1120" height="630" alt="Scheren und Kämme in einer Reihe auf dem Arbeitsplatz." loading="lazy"></figure>
+        <figure class="tool__b" data-speed="0.2"><img src="media/sw/stills/scheren-ablage.webp" width="1120" height="630" alt="Haarschneidemaschine am Hinterkopf." loading="lazy"></figure>
+        <figure class="tool__c" data-speed="0.14"><img src="media/sw/stills/maschinen-matte.webp" width="1120" height="630" alt="Maschine am Nacken, Nahaufnahme." loading="lazy"></figure>
+      </div>
+    </section>
+
+    <!-- 7. Preise: helle Seite, jeder Schnitt hat eine Nummer -->
+    <section class="nummer" id="preise" tabindex="-1" aria-labelledby="preise-titel">
+      <div class="wrap nummer__in">
+        <h2 id="preise-titel" class="big"><span class="thin">Jeder Schnitt hat</span> <b>eine Nummer.</b></h2>
+        <div class="nummer__obj" aria-hidden="true">
+          <svg class="tl is-on" data-tool="maschine" viewBox="0 0 200 320"><rect x="62" y="96" width="76" height="212" rx="34" fill="#141414"/><rect x="74" y="20" width="52" height="86" rx="6" fill="#141414"/><path d="M82 30v54M92 30v54M102 30v54M112 30v54M122 30v54" stroke="#c9a467" stroke-width="3"/><circle cx="100" cy="190" r="14" fill="none" stroke="#c9a467" stroke-width="4"/><path d="M80 250h40" stroke="#c9a467" stroke-width="3"/></svg>
+          <svg class="tl" data-tool="schere" viewBox="0 0 200 320"><circle cx="58" cy="252" r="34" fill="none" stroke="#141414" stroke-width="12"/><circle cx="142" cy="252" r="34" fill="none" stroke="#141414" stroke-width="12"/><path d="M70 222L128 24 134 28 92 226ZM130 222L72 24 66 28 108 226Z" fill="#141414"/><circle cx="100" cy="150" r="7" fill="#c9a467"/></svg>
+          <svg class="tl" data-tool="messer" viewBox="0 0 200 320"><path d="M40 40h108l22 22H40Z" fill="#141414"/><path d="M52 50h86" stroke="#c9a467" stroke-width="3"/><path d="M160 62L176 160 150 176 128 70Z" fill="#141414"/><circle cx="150" cy="62" r="6" fill="#c9a467"/><path d="M150 176 124 292 100 280 128 160Z" fill="#141414"/></svg>
+          <svg class="tl" data-tool="kamm" viewBox="0 0 200 320"><rect x="20" y="60" width="160" height="56" rx="8" fill="#141414"/><path d="M34 116v150M54 116v150M74 116v150M94 116v150M114 116v150M134 116v150M154 116v150M168 116v150" stroke="#141414" stroke-width="9" stroke-linecap="round"/><path d="M34 88h132" stroke="#c9a467" stroke-width="3"/></svg>
+          <svg class="tl" data-tool="pinsel" viewBox="0 0 200 320"><path d="M64 150C58 88 72 40 100 16c28 24 42 72 36 134Z" fill="#141414"/><path d="M78 118h44" stroke="#c9a467" stroke-width="3"/><rect x="62" y="150" width="76" height="22" fill="#c9a467"/><path d="M68 172h64l-8 138h-48Z" fill="#141414"/></svg>
+        </div>
+        <ol class="nummer__list" id="preisliste">
+          <li data-name="Haarschnitt" data-price="ab 30.–" data-tool="maschine"><button type="button" class="row"><span class="no">#0</span><span class="nm">Haarschnitt</span><span class="pr"><small>ab</small> 30.–</span></button></li>
+          <li data-name="Bartrasur" data-price="ab 17.–" data-tool="messer"><button type="button" class="row"><span class="no">#1</span><span class="nm">Bartrasur</span><span class="pr"><small>ab</small> 17.–</span></button></li>
+          <li data-name="Kinder bis 12" data-price="25.–" data-tool="schere"><button type="button" class="row"><span class="no">#2</span><span class="nm">Kinder <small>bis 12</small></span><span class="pr">25.–</span></button></li>
+          <li data-name="Waxing" data-price="10.–" data-tool="kamm"><button type="button" class="row"><span class="no">#3</span><span class="nm">Waxing</span><span class="pr">10.–</span></button></li>
+          <li data-name="Peeling" data-price="10.–" data-tool="pinsel"><button type="button" class="row"><span class="no">#4</span><span class="nm">Peeling</span><span class="pr">10.–</span></button></li>
+          <li data-name="Waschen" data-price="5.–" data-tool="kamm"><button type="button" class="row"><span class="no">#5</span><span class="nm">Waschen</span><span class="pr">5.–</span></button></li>
+        </ol>
+        <p class="nummer__note">Preise in Franken, laut barbershop-aslan.ch</p>
+        <a class="btn btn--dark" href="#termin" data-magnet><span>Termin</span></a>
       </div>
     </section>
 
     <!-- 8. Termin -->
     <section class="book" id="termin" tabindex="-1" aria-labelledby="termin-titel">
-      <img class="book__bg" src="media/stills/sofa.jpg" alt="" loading="lazy">
+      <img class="book__bg" src="media/sw/stills/sofa.webp" alt="" loading="lazy">
       <span class="book__shade" aria-hidden="true"></span>
       <div class="glass" data-tilt-card>
         <h2 id="termin-titel" class="glass__title">Termin</h2>
@@ -213,7 +183,8 @@
           <div class="result step" id="ergebnis" data-step="4" hidden>
             <p class="result__wish" id="wunsch-text"></p>
             <a class="btn btn--gold btn--full" href="tel:+41449400050" data-magnet><span>Jetzt anrufen</span><span class="btn__num">044 940 00 50</span></a>
-            <p class="result__note">Hier wird nichts gebucht, gespeichert oder gesendet.</p>
+            <a class="btn btn--line btn--full" href="tel:+41786010101"><span>Oder</span><span class="btn__num">078 601 01 01</span></a>
+            <p class="result__note">Hier wird nichts gebucht, gespeichert oder gesendet. Der Termin gilt erst nach der Bestätigung am Telefon.</p>
           </div>
         </form>
         <button class="back" type="button" id="zurueck" hidden>Zurück</button>
@@ -222,11 +193,10 @@
 
     <!-- 9. Besuch -->
     <section class="visit" id="besuch" tabindex="-1" aria-labelledby="besuch-titel">
-      <div class="ornament ornament--soft" aria-hidden="true"></div>
       <div class="wrap visit__grid">
-        <figure class="visit__photo"><img src="media/stills/fassade-1.jpg" width="1120" height="630" alt="Fassade von Barbershop Aslan an der Freiestrasse 12 in Uster, Eingang mit Ballonbogen." loading="lazy"></figure>
+        <figure class="visit__photo"><img src="media/sw/stills/fassade-1.webp" width="1120" height="630" alt="Fassade von Barbershop Aslan an der Freiestrasse 12 in Uster, Eingang mit Ballonbogen." loading="lazy"></figure>
         <div class="visit__head">
-          <h2 id="besuch-titel" class="h2">Besuch</h2>
+          <h2 id="besuch-titel" class="big"><span class="thin">Auch</span> <b>ohne Termin.</b></h2>
           <p class="status" data-status role="status"></p>
         </div>
         <dl class="hours" id="zeiten">
@@ -256,10 +226,11 @@
     <div class="wrap foot__in">
       <p class="foot__mark">ASLAN</p>
       <p class="foot__addr">Aslan Barbershop<br>Freiestrasse 12, 8610 Uster<br>
-        <a href="tel:+41449400050">+41 44 940 00 50</a> · <a href="https://www.facebook.com/barbershopaslan/" rel="noopener">Facebook</a></p>
+        <a href="tel:+41449400050">+41 44 940 00 50</a> · <a href="tel:+41786010101">+41 78 601 01 01</a><br>
+        <a href="https://www.facebook.com/barbershopaslan/" rel="noopener">Facebook</a></p>
       <p class="foot__note"><strong>Designkonzept, kein offizieller Auftritt von Aslan Barbershop.</strong>
         Adresse, Telefon, Öffnungszeiten, Leistungen und Preise stammen von barbershop-aslan.ch (Stand 16. Dezember 2026).
-        Fotos, Clips und Logo stammen aus dem Instagram-Profil barbershop_aslan und dienen nur der internen Demo. Vor einer Veröffentlichung braucht es die Erlaubnis von Aslan (und des Filmers). Es wurde nichts veröffentlicht.</p>
+        Fotos, Clips und Logo stammen aus dem Instagram-Profil barbershop_aslan und dienen nur der internen Demo, sie sind für die Darstellung in Schwarz-Weiss umgewandelt. Vor einer Veröffentlichung braucht es die Erlaubnis von Aslan (und des Filmers). Es wurde nichts veröffentlicht.</p>
       <p class="foot__note">3D-Modell «Seated Lion» von <a href="https://skfb.ly/69Ksx" rel="noopener">Rigsters</a>, Lizenz <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, für die Darstellung eingefärbt.</p>
     </div>
   </footer>

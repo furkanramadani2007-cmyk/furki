@@ -206,8 +206,9 @@ async function lionScene() {
     const e = p * p * (3 - 2 * p);
     camera.position.set(-e * 2.6, 1.55 + e * 0.4, (mobile ? (realLion ? 13.5 : 9.2) : 7.2) - e * (mobile ? 5 : 3.2));
     camera.lookAt(e * 0.6, pivot.position.y - 0.05, 0);
-    spot.position.set(-2.5 + e * 5, 8, 1.5 + e * 1);
-    spot.target.position.set(0, pivot.position.y, 0);
+    spot.position.set(-2.5 + e * 5 + pointer.sx * 4.5, 8, 1.5 + e * 1 + pointer.sy * 1.5);
+    spot.target.position.set(pointer.sx * 1.4, pivot.position.y, 0);
+    canvas.parentElement.style.setProperty('--sx', pointer.sx.toFixed(3));
     renderer.render(scene, camera);
   }
   canvas.classList.add('is-in');
