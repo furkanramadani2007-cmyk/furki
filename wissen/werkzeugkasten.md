@@ -166,3 +166,11 @@ Wichtig für `/bild3d`:
 - **Cloud-Netz:** freigegeben nach deinem Okay am 17.12.2026: `microsoft-trellis-2.hf.space`, `trellis-community-trellis.hf.space`.
 - **Daten:** Das Foto geht an Hugging Face (öffentliche Demo). Keine privaten Kundenfotos ohne Erlaubnis hochladen.
 - **Screenshots:** `node werkzeuge/glb-ansicht.mjs modell.glb ordner` (Playwright + three.js r171, `GLTFLoader` liegt jetzt in `studio/engine/vendor/`).
+- **Bühnen-Vorschau:** `node werkzeuge/glb-buehne.mjs modell.glb ordner --vorne=GRAD` = schwarzer Raum, harter Spot von oben, goldenes Rim-Licht, Nebel, Kamera vorne und +15°. `--test` macht 8 Bilder rundherum, um die Vorderseite zu finden.
+- **Ehrliche Grenze von TRELLIS (17.12.2026):** Oberfläche bleibt leicht eckig, Mähne weich. Nutzer fand es «nach KI aussehend». Für Hauptmotive besser echte 3D-Scans (siehe unten).
+
+## Echte 3D-Scans (Sketchfab), 17.12.2026
+
+- Suche ohne Konto über `api.sketchfab.com/v3/search?...&downloadable=true` (Cloud-Browser). **Download braucht ein Sketchfab-Konto** → der Nutzer lädt herunter und legt die Datei in `inbox/`.
+- Kandidaten Löwe: «Seated Lion» von Barye, Bronze, Glyptotek Kopenhagen, Scan von Rigsters, **CC BY** (Namensnennung), GLB 33 MB (8k-Texturen, 100 000 Dreiecke) – sketchfab.com/3d-models/e7e957b26c4b480ab2daf47fe93beede. «Lion Statue – optimized», Sandstein, Nationalbibliothek Wien, **CC0**, GLB 7,3 MB – sketchfab.com/3d-models/62662d27c94d4994b2479b8de3a66ca7. CC BY-NC-Modelle (z. B. Canova-Löwe) nicht für Kunden.
+- Grosse Scans auf unter 3 MB bringen braucht ein Komprimier-Werkzeug (Kandidat gltf-transform, MIT) → nur nach «Ja».
