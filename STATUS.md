@@ -24,7 +24,7 @@ Echte zahlende Kunden: **noch keine**.
 ## Was mir fehlt
 
 - **Kundenmaterial:** Aslan: Okay des Ladens, echte Fotos, Video, Logo. Café: echter Name und echter Kunde.
-- **Tools:** claude-video und ffmpeg-skill sind installiert. Es fehlen noch yt-dlp (Videos per Link) und eine Whisper-Engine (Untertitel aus Sprache). Stimme und Terminbuchung nur gemerkt.
+- **Tools:** claude-video, ffmpeg-skill, Whisper (small) und yt-dlp sind eingerichtet. Auf deinem Computer einmal `python3 werkzeuge/einrichten.py` starten. Videos per Link gehen in der Cloud oft nicht → Bildschirmaufnahme schicken. Stimme und Terminbuchung nur gemerkt.
 - **Hardware:** Nur Intel-Grafik, keine NVIDIA. Lokale Video-KI (ComfyUI, Wan 2.2) fällt weg; realistische Clips nur über Handy-Videos oder bezahlte Testzugänge.
 - **Wissen:** Verkaufsablauf mit echtem Kunden noch nie durchgespielt; Rechnung mit Schweizer QR-Code ungeklärt.
 - **Offene Engine-Ideen (nur mit deinem Ja):** Farben aus Kundenfotos, Untertitel/Ton im Reel, realistische Figuren (Mixamo).

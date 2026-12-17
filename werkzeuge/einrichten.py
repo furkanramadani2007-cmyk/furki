@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VENV = ROOT / ".venv-werkzeuge"
-PAKETE = ["faster-whisper==1.2.1", "yt-dlp==2026.12.12"]
+PAKETE = ["faster-whisper==1.2.1", "av==15.1.0", "yt-dlp==2026.12.12"]  # av 16+ passt nicht zu faster-whisper 1.2.1
 MODELL = "small"
 
 def py():

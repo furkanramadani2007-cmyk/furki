@@ -22,7 +22,7 @@ Kommt ein neues Tool für eine Aufgabe, die schon belegt ist, muss es das alte *
 | Reel als gestalteter Film | Remotion (Lemo-Opuscar nicht für Kunden) | gemerkt |
 | Video analysieren (für `/pruefen`) | claude-video (`/watch`) | aktiv |
 | Reels schneiden, Untertitel, 9:16, Export | ffmpeg-skill | aktiv |
-| Sprache zu Text (Untertitel) | faster-whisper, Modell `small` | aktiv (Modell-Download wartet) |
+| Sprache zu Text (Untertitel) | faster-whisper, Modell `small` | aktiv |
 | Öffentliche Videos holen (nur Analyse) | yt-dlp | aktiv (Regeln unten) |
 | Stimme | VoiceStudio | gemerkt |
 | Terminbuchung für Kunden | fertiges Tool beim Kunden (cal.diy nur gemerkt) | gemerkt |
@@ -124,5 +124,6 @@ Gelesen: LICENSE, README, SKILL.md, Plugin-Dateien, Hooks und die Python-Skripte
 ## Whisper und yt-dlp einrichten
 
 - **Auf deinem Computer:** einmal `python3 werkzeuge/einrichten.py` im Repo-Ordner. Legt `.venv-werkzeuge/` an (nicht im Git), installiert beide in fester Version und lädt das Modell `small` (ca. 480 MB). Danach ffmpeg-skill mit dem Python aus `.venv-werkzeuge` starten und `FFMPEG_SKILL_ASR_ENGINE=faster-whisper`, `FFMPEG_SKILL_ASR_MODEL=small` setzen.
-- **Cloud:** Pakete lassen sich installieren (getestet), aber das Modell kommt von `huggingface.co`, und Videos von YouTube, Instagram & Co. Beide Domains sind in der Cloud gesperrt; Freigabe nur nach deinem Okay.
+- **Cloud (getestet 17.12.2026):** Freigegeben nach deinem Okay: Hugging Face (`huggingface.co`, `cas-bridge.xethub.hf.co`, `cas-server.xethub.hf.co`, `us.aws.cdn.hf.co`, `cdn-lfs.hf.co`) sowie YouTube, Instagram, TikTok (Hauptseiten). Modell `small` lädt und läuft ✓. Wichtig: `av==15.1.0` festhalten, neuere Versionen brechen faster-whisper 1.2.1.
+- **Videos per Link in der Cloud:** yt-dlp liest Titel und Länge ✓, aber die Videodateien selbst liegen auf wechselnden Servern (z. B. `*.googlevideo.com`), die sich nicht einzeln freigeben lassen. Dann meldet Claude «Link blockiert», und du schickst eine Bildschirmaufnahme in `inbox/`. Auf deinem Computer gibt es diese Grenze nicht.
 - Untertitel für `watch` (claude-video) laufen über die Original-Untertitel der Videos; eine zweite Whisper-Variante (WhisperX) wird nicht installiert (ein Tool pro Aufgabe).
