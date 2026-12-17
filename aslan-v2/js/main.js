@@ -1,0 +1,256 @@
+/* Aslan Barbershop v2 – Designkonzept
+   Bewegung: GSAP + ScrollTrigger + Lenis. Ohne Skripte oder bei "reduzierte Bewegung"
+   bleibt eine vollständige, ruhige Seite. Zeit-Logik und Terminwunsch laufen immer. */
+
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+
+  var motion = root.classList.contains('motion');
+  var hasLibs = !!(window.gsap && window.ScrollTrigger && window.Lenis);
+  if (motion && !hasLibs) { root.classList.remove('motion'); motion = false; }
+  var finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* ============================================================
+     Öffnungszeiten (echt, barbershop-aslan.ch, Stand 16.12.2026)
+     Mo bis Fr 10:00 bis 19:00, Sa 09:00 bis 16:00, So geschlossen
+     ============================================================ */
+  var HOURS = { 0: null, 1: [10, 19], 2: [10, 19], 3: [10, 19], 4: [10, 19], 5: [10, 19], 6: [9, 16] };
+  var DAY = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+  var MONTH = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  var WD = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  var SLOT = 30; /* Minuten, Annahme für das Konzept */
+
+  var fmt = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23', weekday: 'short'
+  });
+  function zurichNow() {
+    var o = {};
+    fmt.formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
+    return { y: +o.year, mo: +o.month, d: +o.day, wd: WD[o.weekday], mins: parseInt(o.hour, 10) * 60 + parseInt(o.minute, 10) };
+  }
+  function hm(m) { return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
+
+  function statusText(now) {
+    var t = HOURS[now.wd];
+    if (t && now.mins >= t[0] * 60 && now.mins < t[1] * 60) return { open: true, text: 'Jetzt geöffnet, bis ' + hm(t[1] * 60) + ' Uhr' };
+    for (var i = 0; i < 8; i++) {
+      var wd = (now.wd + i) % 7, h = HOURS[wd];
+      if (!h) continue;
+      if (i === 0 && now.mins >= h[0] * 60) continue;
+      return { open: false, text: 'Geschlossen, öffnet ' + (i === 0 ? 'heute' : i === 1 ? 'morgen' : DAY[wd]) + ' um ' + hm(h[0] * 60) + ' Uhr' };
+    }
+    return { open: false, text: 'Geschlossen' };
+  }
+  function updateStatus() {
+    var now = zurichNow(), s = statusText(now);
+    $$('[data-status]').forEach(function (el) { el.textContent = s.text; el.setAttribute('data-open', s.open ? 'true' : 'false'); });
+    $$('#zeiten [data-day]').forEach(function (row) {
+      var today = +row.getAttribute('data-day') === now.wd;
+      row.classList.toggle('is-today', today);
+      if (today) row.setAttribute('aria-current', 'date'); else row.removeAttribute('aria-current');
+    });
+  }
+  updateStatus();
+  setInterval(updateStatus, 30000);
+
+  /* ============================================================
+     Terminwunsch: Leistung → Tag → Uhrzeit (bucht nichts, sendet nichts)
+     ============================================================ */
+  (function booking() {
+    var form = $('#wunsch'); if (!form) return;
+    var steps = $$('.step', form), nav = $$('.steps-nav li');
+    var optL = $('#opt-leistung'), optT = $('#opt-tag'), optZ = $('#opt-zeit'), hint = $('#hint-zeit');
+    var result = $('#ergebnis'), wishEl = $('#wunsch-text'), back = $('#zurueck');
+    var sel = {}, current = 1;
+    result.setAttribute('aria-live', 'polite');
+
+    function opt(name, value, main, small, disabled) {
+      var l = document.createElement('label'); l.className = 'opt';
+      l.innerHTML = '<input type="radio" name="' + name + '" value="' + value + '"' + (disabled ? ' disabled' : '') + '>' +
+        '<span class="opt__in"><span>' + main + '</span>' + (small ? '<small>' + small + '</small>' : '') + '</span>';
+      return l;
+    }
+
+    /* Leistungen aus der Preisliste lesen, damit nichts doppelt gepflegt wird */
+    $$('#preisliste li').forEach(function (t, i) {
+      var l = opt('leistung', i, t.dataset.name, t.dataset.price);
+      var inp = l.querySelector('input'); inp.dataset.name = t.dataset.name; inp.dataset.price = t.dataset.price;
+      optL.appendChild(l);
+    });
+
+    function buildDays() {
+      var now = zurichNow(); optT.innerHTML = '';
+      for (var i = 0; i < 7; i++) {
+        var dt = new Date(Date.UTC(now.y, now.mo - 1, now.d + i, 12));
+        var wd = dt.getUTCDay(), h = HOURS[wd], date = dt.getUTCDate() + '. ' + MONTH[dt.getUTCMonth()];
+        var lateToday = i === 0 && h && now.mins >= (h[1] * 60 - SLOT);
+        var small = !h ? 'geschlossen' : lateToday ? 'heute vorbei' : (i === 0 ? 'heute, ' : i === 1 ? 'morgen, ' : '') + date;
+        var l = opt('tag', i, DAY[wd], small, !h || lateToday);
+        var inp = l.querySelector('input'); inp.dataset.label = DAY[wd] + ', ' + date; inp.dataset.wd = wd; inp.dataset.offset = i;
+        optT.appendChild(l);
+      }
+    }
+    function buildSlots() {
+      var now = zurichNow(); optZ.innerHTML = '';
+      var h = HOURS[+sel.day.wd], off = +sel.day.offset, n = 0;
+      for (var m = h[0] * 60; m <= h[1] * 60 - SLOT; m += SLOT) {
+        if (off === 0 && m <= now.mins) continue;
+        optZ.appendChild(opt('zeit', m, hm(m), '', false)); n++;
+      }
+      hint.textContent = n ? 'Im Takt von ' + SLOT + ' Minuten, nach den Öffnungszeiten.' : 'Heute ist keine Zeit mehr frei. Bitte einen anderen Tag wählen.';
+    }
+
+    function show(n) {
+      var from = steps[current - 1], to = steps[n - 1];
+      steps.forEach(function (s, i) { s.disabled = i + 1 > Math.max(n, 1) && s !== result; });
+      nav.forEach(function (li, i) { li.classList.toggle('is-on', i + 1 === Math.min(n, 3)); li.classList.toggle('is-done', i + 1 < n); });
+      back.hidden = n === 1;
+      var swap = function () { from.classList.remove('is-active'); if (to === result) to.hidden = false; to.classList.add('is-active'); };
+      if (motion && from !== to) {
+        var dir = n > current ? 1 : -1;
+        gsap.to(from, { opacity: 0, x: -24 * dir, duration: 0.22, ease: 'power2.in', onComplete: function () {
+          swap(); gsap.fromTo(to, { opacity: 0, x: 24 * dir }, { opacity: 1, x: 0, duration: 0.45, ease: 'power3.out', clearProps: 'transform,opacity' });
+        } });
+      } else swap();
+      current = n;
+      var focusEl = to.querySelector('input:not([disabled]), a'); if (focusEl && n > 1) setTimeout(function () { focusEl.focus({ preventScroll: true }); }, motion ? 300 : 0);
+    }
+
+    form.addEventListener('change', function (e) {
+      var t = e.target; if (t.type !== 'radio') return;
+      if (t.name === 'leistung') { sel = { service: { name: t.dataset.name, price: t.dataset.price } }; buildDays(); show(2); }
+      else if (t.name === 'tag') { sel.day = { label: t.dataset.label, wd: t.dataset.wd, offset: t.dataset.offset }; buildSlots(); show(3); }
+      else if (t.name === 'zeit') {
+        sel.time = +t.value; wishEl.textContent = '';
+        [sel.service.name + ', ' + sel.service.price, sel.day.label + ', ' + hm(sel.time) + ' Uhr'].forEach(function (s) {
+          var sp = document.createElement('span'); sp.textContent = s; wishEl.appendChild(sp);
+        });
+        show(4);
+      }
+    });
+    back.addEventListener('click', function () { if (current > 1) show(current - 1); });
+  })();
+
+  /* Ladeanzeige: Schriften, Seite und 3D-Szene */
+  (function loader() {
+    var mane = $('.loader__mane'), pctEl = $('.loader__pct');
+    /* Mähne: 18 Zacken um das Gesicht */
+    var d = '', n = 18;
+    for (var i = 0; i <= n * 2; i++) {
+      var a = (i / (n * 2)) * Math.PI * 2 - Math.PI / 2, r = i % 2 ? 30 : 46 + (i % 4 === 0 ? 6 : 0);
+      d += (i ? 'L' : 'M') + (Math.cos(a) * r).toFixed(1) + ' ' + (Math.sin(a) * r * 1.05 + 2).toFixed(1) + ' ';
+    }
+    mane.setAttribute('d', d + 'Z');
+    var done = 0, total = 3, shown = 0;
+    function tick() { done++; }
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(tick);
+    if (document.readyState === 'complete') tick(); else window.addEventListener('load', tick);
+    window.addEventListener('scenes-ready', tick, { once: true });
+    var start = Date.now();
+    (function step() {
+      var target = Math.min(100, (done / total) * 100);
+      shown += (target - shown) * 0.12;
+      pctEl.textContent = Math.round(shown);
+      var minTime = motion ? 1400 : 0;
+      if ((done >= total && shown > 98.5 && Date.now() - start > minTime) || Date.now() - start > 6000) {
+        root.classList.remove('is-loading'); window.dispatchEvent(new Event('page-ready')); return;
+      }
+      requestAnimationFrame(step);
+    })();
+  })();
+
+  /* Kopfleiste bekommt Glas, sobald der Löwe vorbei ist */
+  var kopf = $('#kopf');
+  function headState() { kopf.classList.toggle('is-solid', window.scrollY > window.innerHeight * 1.2); }
+  headState(); window.addEventListener('scroll', headState, { passive: true });
+
+  if (!motion) return;
+
+  /* ============================================================
+     Ab hier Bewegung
+     ============================================================ */
+  gsap.registerPlugin(ScrollTrigger);
+  var lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+  window.__lenis = lenis;
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+  gsap.ticker.lagSmoothing(0);
+
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href'); if (id.length < 2) return;
+      var t = $(id); if (!t) return; e.preventDefault();
+      lenis.scrollTo(id === '#top' ? 0 : t, { duration: 1.6, onComplete: function () { t.focus && t.focus({ preventScroll: true }); } });
+    });
+  });
+
+  /* 1 + 2. Der Löwe: Licht schwenkt, Kamera fährt vorbei, ASLAN füllt sich mit Gold */
+  window.__lion = { p: 0 };
+  gsap.timeline({
+    scrollTrigger: { trigger: '.lion', start: 'top top', end: '+=140%', pin: '.lion__stage', scrub: 0.7, anticipatePin: 1,
+      onUpdate: function (self) { window.__lion.p = self.progress; } }
+  })
+    .fromTo('.lion__gold', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', duration: 1 }, 0)
+    .fromTo('.lion__beam', { rotation: 0 }, { rotation: 24, ease: 'none', duration: 1 }, 0)
+    .to('.lion__text', { opacity: 0, y: 40, ease: 'none', duration: 0.35 }, 0)
+    .to(['.lion__note', '.lion__mean'], { opacity: 0, duration: 0.2 }, 0)
+    .to('.lion__name', { scale: 1.08, ease: 'none', duration: 1 }, 0);
+
+  /* Einstieg nach dem Laden */
+  window.addEventListener('page-ready', function () {
+    gsap.from('.lion__beam', { opacity: 0, duration: 1.6, ease: 'power2.out' });
+    gsap.from('.lion__ghost', { opacity: 0, yPercent: 8, duration: 1.8, ease: 'expo.out', delay: 0.2 });
+    gsap.from(['.hello', '.lion__title', '.lion__text .btn'], { opacity: 0, y: 18, duration: 1.1, ease: 'power3.out', stagger: 0.12, delay: 0.6 });
+  }, { once: true });
+
+  /* 3. Krone: Wörter steigen auf, Foto langsamer, Preise gleiten nacheinander rein */
+  gsap.from('.crown__title span', { yPercent: 60, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: 0.12, scrollTrigger: { trigger: '.crown', start: 'top 65%' } });
+  gsap.fromTo('.crown__photo img', { yPercent: -10 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.crown', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.from('.prices li', { x: 40, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: '.prices', start: 'top 80%' } });
+
+  /* 4. Story: fixiert, Bilder wechseln, Worte leuchten auf */
+  var imgs = $$('.story__img'), words = $$('.sw'), bar = $('.story__bar i'), last = -1;
+  ScrollTrigger.create({
+    trigger: '.story', start: 'top top', end: '+=320%', pin: '.story__stage', scrub: true,
+    onUpdate: function (self) {
+      var p = self.progress, idx = Math.min(3, Math.floor(p * 4));
+      gsap.set(bar, { scaleX: p });
+      imgs.forEach(function (im, i) { gsap.set(im, { scale: 1.12 - 0.1 * clamp(p * 4 - i, 0, 1) }); });
+      if (idx !== last) {
+        last = idx;
+        imgs.forEach(function (im, i) { gsap.to(im, { opacity: i === idx ? 1 : 0, duration: 0.6, ease: 'power2.out', overwrite: 'auto' }); });
+        words.forEach(function (w, i) { w.classList.toggle('is-on', i === idx); w.classList.toggle('is-past', i < idx); });
+      }
+    }
+  });
+
+  /* 6. Termin: Glas-Karte schwebt herein */
+  gsap.fromTo('.book__bg', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.book', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.from('.glass', { y: 90, opacity: 0, scale: 0.96, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.book', start: 'top 70%' } });
+
+  $$('.h2').forEach(function (h) { gsap.from(h, { yPercent: 30, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } }); });
+
+  /* 7. Magnetische Buttons und kippende Glas-Karte (nur mit Maus) */
+  if (finePointer) {
+    $$('[data-magnet]').forEach(function (el) {
+      var xTo = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3.out' }), yTo = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3.out' });
+      el.addEventListener('pointermove', function (e) { var r = el.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * 0.3); yTo((e.clientY - r.top - r.height / 2) * 0.4); });
+      el.addEventListener('pointerleave', function () { xTo(0); yTo(0); });
+    });
+    var card = $('[data-tilt-card]');
+    var rx = gsap.quickTo(card, 'rotationX', { duration: 0.8, ease: 'power3.out' }), ry = gsap.quickTo(card, 'rotationY', { duration: 0.8, ease: 'power3.out' });
+    gsap.set(card, { transformPerspective: 1200 });
+    $('.book').addEventListener('pointermove', function (e) { rx(((e.clientY / window.innerHeight) - 0.5) * -6); ry(((e.clientX / window.innerWidth) - 0.5) * 8); });
+    $('.book').addEventListener('pointerleave', function () { rx(0); ry(0); });
+  }
+
+  window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+})();
