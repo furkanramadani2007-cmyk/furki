@@ -50,3 +50,13 @@ Die Engine (`studio/engine/`) benutzt selbst einige der oben genannten Muster: n
 - [ ] Alle Zahlen (Preise, Zeiten, Adresse, Telefon) mit der echten Website verglichen
 - [ ] Keine Fotos oder Logos gezeigt, ohne dass der Kunde zugestimmt hat (siehe `recht-checkliste.md`)
 - [ ] Vermerk „Designkonzept“ drin, solange es keinen Auftrag gibt
+
+## Muster, die in Konzepten funktioniert haben
+
+- **Ein Motiv aus der Branche, überall als feine Linie** (Barbershop: rot-weisse Stange als 45-Grad-Streifen: Seitenrand, Trennlinie, Schnittkante, Fortschritt). Das hält die Seite zusammen, ohne Dekoration.
+- **Titel per Skript auf Spaltenbreite einpassen** (Schrift messen, Grösse setzen), nicht von Hand raten. Spalte mit `minmax(0, 1fr)` fixieren, sonst wächst sie mit dem Titel mit.
+- **Scroll-Sequenz als Canvas-Player** (`aslan-barbershop/`): Frames aus `frames/manifest.json`, sonst Platzhalterfotos; zeichnet nur bei Änderung.
+- **Zeit-Logik immer in Zürcher Zeit** (`Intl` mit `Europe/Zurich`), nie nach der Uhr des Besuchers. Mit überschriebener Uhr testen: Sonntag, Abend, Samstag kurz vor Ladenschluss.
+- **Ehrliche Terminwahl:** Wunsch zusammenstellen, dann anrufen. Kein Buchungssystem vortäuschen.
+- **Statische Fassung für „reduzierte Bewegung“ immer einzeln prüfen.** Gestapelte Elemente (Wörter, Overlays) liegen dort sonst übereinander.
+- **Elemente, die von der Seite hereingleiten, machen am Handy die Seite breiter** (der Browser zoomt heraus, die Kopfleiste wird abgeschnitten). `overflow-x: clip` an `html` und an der Sektion. Prüfen: auf 390 px direkt an die Stelle springen und `document.documentElement.scrollWidth` messen.
