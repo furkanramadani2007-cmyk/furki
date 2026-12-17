@@ -63,6 +63,8 @@ Letzter Commit vor dieser Datei: `51c9d76`. Alles bis dahin ist committed und ge
 - Zusätzliche Funktionen: englische Seiten, SEO-Tags mit schema.org, Reel-Modus (`?reel`), Telefonnummern-Formatierung, Zonen werden automatisch gefüllt.
 - Das Memphis-Reel ist gebaut. Der Lesbarkeitstest für die Einblendungen ist bestanden.
 - Rechner und Übersichtsseiten sind geprüft (zwei Fehler behoben: doppelte ID, überlappende Beschriftungen).
+- Neu: Der Look kommt aus Logo und Fotos (`look.json`). Bei Hood Barber 32 findet die Analyse das Vorhang-Blau und den Holzton, passend zum echten Laden.
+- Neu: `scene.figures: "glb"` in `overrides.json` setzt realistische Figuren in den Laden (Beispiel-Modelle per `node studio/tools/getmodels.mjs`, nicht im Repo).
 
 ---
 
@@ -82,13 +84,15 @@ Letzter Commit vor dieser Datei: `51c9d76`. Alles bis dahin ist committed und ge
 1. **Café-Website Zürich bauen.** Ordner `cafe-zuerich/` gibt es noch nicht. Auftrag: Hero mit grossem Titel, der beim Scrollen auseinanderfährt; danach fixierte Sektion, in der ein Bild zoomt und Text einblendet; Fontshare-Serif; keine Verläufe, keine Emojis, keine runden Karten-Raster; danach mit Playwright Screenshots prüfen und alles verbessern, was billig aussieht.
 2. **PR #2 mergen** (das machst du). Erst dann bekommen neue Chats `CLAUDE.md` und `wissen/`.
 
-**Wartet auf deine Antwort:**
-3. Hast du einen Computer mit **NVIDIA-Grafikkarte** oder nur Handy und Laptop? Davon hängt ab, ob sich Wan 2.2 lokal lohnt oder ein bezahlter Testzugang sinnvoller ist.
+**Beantwortet:**
+3. Keine NVIDIA-Grafikkarte (nur Intel) → Wan 2.2 lokal fällt weg. Bleiben: bezahlte Testzugänge oder eigene Handy-Clips (`wissen/video-wege.md`).
 
-**Vorschläge, die ich nur mit deinem Ja angehe:**
-4. Die Engine soll Farben, Helligkeit und Schrift pro Kunde aus echten Fotos ableiten.
+**Erledigt am 17. Dezember (deine Vorschläge 4 und 6):**
+4. Look pro Kunde aus Logo und Fotos (Farben, hell/dunkel, Schrift) – `studio/departments/look.mjs`.
+6. Realistische Figuren als Option (`.glb`, Mixamo-Skelett) – `studio/engine/glbfig.js`. Erste Version: läuft in allen 6 Branchen, aber mit nur zwei Beispiel-Modellen, passende Kleidung pro Rolle fehlt noch.
+
+**Vorschläge, noch offen (nur mit deinem Ja):**
 5. Untertitel und Ton im Stil von ffmpeg-skill für die Engine-Reels.
-6. Realistische Figuren (Mixamo-`.glb`) statt gezeichneter.
 7. Passende Skills aus `wissen/skills-empfehlungen.md` installieren (Favoriten aus deinen Sternen: ffmpeg-skill, claude-video, cal.diy, Cap, openwhispr).
 8. Bei Lemo-Opuscar nachfragen, ob kommerzielle Nutzung erlaubt ist.
 

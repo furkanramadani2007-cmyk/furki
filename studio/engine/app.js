@@ -1,5 +1,6 @@
 // Studio-Engine: baut die ganze Seite aus window.CONFIG (config.js) und startet den 3D-Laden.
 import { startScene } from './scene.js';
+import { figures } from './chars.js';
 import { icon, mountIcons } from './icons.js';
 
 const CFG = window.CONFIG;
@@ -131,6 +132,13 @@ const desktop = () => window.innerWidth > 860;
 async function boot() {
   try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]); } catch { /* optional */ }
   bar.style.width = '70%';
+  // Realistische Figuren (optional): scene.figures = "glb" in overrides.json; fehlen die Modelle, bleiben es die gezeichneten Figuren
+  if (CFG.scene?.figures === 'glb') {
+    try {
+      const { loadFigureModels, makeGlbPerson } = await import('./glbfig.js');
+      if (await loadFigureModels(CFG.scene.models || [])) figures.factory = makeGlbPerson;
+    } catch (err) { console.warn('Realistische Figuren nicht verfügbar', err); }
+  }
   try { api = startScene({ canvas: $('#scene'), stage, reducedMotion, onReady: finishLoading, config: CFG }); }
   catch (err) { console.warn('3D nicht verfügbar', err); api = null; }
   if (!api) { stage.classList.add('no-webgl'); finishLoading(); return; }

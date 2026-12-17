@@ -4,7 +4,7 @@
 |---|---|
 | Scout | 4 Seiten gelesen · 15 Leistungen · 2 Zeiten-Zeilen · 8 Bilder |
 | CEO | Branche **barbershop** · Zonen: Haarschnitt, Bart & Rasur, Waschen & Farbe, Lounge, Spiel & Spass, Empfang |
-| Design | Farben #1d3a9e / #e2c275 · Schrift "Cormorant Garamond" |
+| Design | Farben #044295 / #e0bc93 · Schrift "Cormorant Garamond" |
 | Coder | `site/index.html` |
 | QA | OK |
 | Marketing | kein Video · reel.mp4 · email.md · social.md |

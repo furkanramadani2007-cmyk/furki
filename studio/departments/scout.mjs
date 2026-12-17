@@ -136,6 +136,13 @@ export async function scout({ target, dir, name, type, city }) {
   // Nur echte Markenfarben: CSS-Variablen wie --primary/--brand/--accent oder theme-color. Theme-Standardfarben werden ignoriert.
   const vars = [...css.matchAll(/--[\w-]*(?:primary|brand|accent|main|theme|corporate)[\w-]*\s*:\s*(#[0-9a-f]{3,6})\b/gi)].map((m) => m[1]).join(' ');
   brief.colors = colorsFrom(`${vars} ${brief.themeColor || ''}`);
+  // Schriften der Website: Google-Fonts-Links und die Schrift der Überschriften (h1–h3) im CSS
+  {
+    const google = [...all.matchAll(/fonts\.googleapis\.com\/css2?\?([^"'>\s]+)/gi)].flatMap((m) => [...m[1].matchAll(/family=([^:&;"]+)/g)].map((f) => decodeURIComponent(f[1].replace(/\+/g, ' '))));
+    const first = (v) => ((v.match(/^\s*["']?([^,"';]+)/) || [])[1] || '').trim();
+    const heading = first((css.match(/(?:^|[}\s,])h[1-3]\b[^{}]*\{[^}]*?font-family\s*:\s*([^;}]+)/i) || [])[1] || '');
+    brief.fonts = { google: [...new Set(google)].slice(0, 6), heading: /^(inherit|sans-serif|serif|system-ui)$/i.test(heading) ? '' : heading };
+  }
 
   // Bilder (grösste zuerst nach Dateiname-Heuristik), Logo
   const imgs = [...new Set([...all.matchAll(/<img[^>]+(?:src|data-src)=["']([^"']+\.(?:jpe?g|png|webp))[^"']*["'][^>]*>/gi)].map((m) => abs(m[1], target)).filter(Boolean))];

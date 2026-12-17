@@ -7,6 +7,8 @@ export function build({ dir, decisions }) {
   const site = path.join(dir, 'site');
   fs.rmSync(site, { recursive: true, force: true });
   copyDir(ENGINE, site);
+  // Die grossen Figuren-Modelle (engine/models) nur mitnehmen, wenn die Seite sie auch benutzt
+  if (decisions.scene?.figures !== 'glb') fs.rmSync(path.join(site, 'models'), { recursive: true, force: true });
   const assets = path.join(dir, 'assets');
   if (fs.existsSync(assets)) copyDir(assets, path.join(site, 'assets'));
   // SEO: Titel, Beschreibung, Vorschau (Open Graph) und strukturierte Daten direkt ins HTML

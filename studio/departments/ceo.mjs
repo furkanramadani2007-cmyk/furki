@@ -47,6 +47,46 @@ function hexMix(a, b, t) {
   const c = [16, 8, 0].map((s) => Math.round(((pa >> s) & 255) * (1 - t) + ((pb >> s) & 255) * t));
   return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
 }
+// ---------- Look pro Kunde (aus look.json, siehe look.mjs) ----------
+const lum = (hex) => { const c = [1, 3, 5].map((i) => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+// Fotos sind durch Licht und Kamera blass: Sättigung anheben (HSL), damit die Farbe wieder so leuchtet wie im echten Laden
+function boostSat(hex, k) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  if (!d) return hex;
+  const s = Math.min(1, (d / (1 - Math.abs(2 * l - 1))) * k);
+  let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  h = (h * 60 + 360) % 360;
+  const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2;
+  const [R, G, B] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return '#' + [R + m, G + m, B + m].map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
+}
+// Mischt die Farbe Schritt für Schritt mit `towards`, bis sie die Helligkeits-Grenze einhält (Text muss lesbar bleiben)
+function clampLum(hex, towards, { max = 1, min = 0 }) {
+  let c = hex;
+  for (let i = 0; i < 12 && (lum(c) > max || lum(c) < min); i++) c = hexMix(c, towards, 0.15);
+  return c;
+}
+// Schriften, die die Engine sicher laden kann (Google Fonts); Wert = Teil der URL mit Schnitten
+const FONTS = {
+  'Playfair Display': 'Playfair+Display:ital,wght@0,500;0,600;1,500', 'Cormorant Garamond': 'Cormorant+Garamond:ital,wght@0,500;0,600;1,500',
+  'DM Serif Display': 'DM+Serif+Display:ital@0;1', 'Fraunces': 'Fraunces:ital,wght@0,500;0,600;1,500', 'Lora': 'Lora:ital,wght@0,500;0,600;1,500',
+  'Libre Baskerville': 'Libre+Baskerville:ital,wght@0,400;0,700;1,400', 'Merriweather': 'Merriweather:ital,wght@0,400;0,700;1,400', 'Cinzel': 'Cinzel:wght@500;600',
+  'Abril Fatface': 'Abril+Fatface', 'Bebas Neue': 'Bebas+Neue', 'Anton': 'Anton', 'Oswald': 'Oswald:wght@500;600',
+  'Montserrat': 'Montserrat:ital,wght@0,500;0,600;1,500', 'Poppins': 'Poppins:ital,wght@0,500;0,600;1,500', 'Raleway': 'Raleway:ital,wght@0,500;0,600;1,500',
+  'Josefin Sans': 'Josefin+Sans:ital,wght@0,500;0,600;1,500', 'Syne': 'Syne:wght@500;600', 'Space Grotesk': 'Space+Grotesk:wght@500;600',
+};
+const SERIFISH = /garamond|baskerville|bodoni|didot|playfair|times|georgia|cormorant|caslon|lora|merriweather|fraunces|gloock|prata|cardo|serif/i;
+function pickFont(brief, pre) {
+  const cands = [brief.fonts?.heading, ...(brief.fonts?.google || [])].filter(Boolean);
+  for (const c of cands) { const k = Object.keys(FONTS).find((n) => n.toLowerCase() === c.toLowerCase()); if (k) return { display: `"${k}", ${SERIFISH.test(k) ? 'Georgia, serif' : 'system-ui, sans-serif'}`, href: FONTS[k], note: `Schrift der Website: ${k}` }; }
+  const h = cands[0];
+  if (h) {   // Schrift nicht in der Liste: wenigstens die Art übernehmen (mit Serifen oder ohne)
+    const serif = SERIFISH.test(h) && !/sans/i.test(h), presetSerif = /serif/i.test(pre.display) && !/sans-serif/i.test(pre.display);
+    if (serif !== presetSerif) { const k = serif ? 'Playfair Display' : 'Montserrat'; return { display: `"${k}", ${serif ? 'Georgia, serif' : 'system-ui, sans-serif'}`, href: FONTS[k], note: `Schrift der Website (${h}) ist ${serif ? 'eine Serifenschrift' : 'serifenlos'} → ${k}` }; }
+  }
+  return { display: pre.display, href: pre.fontsHref, note: `Branchen-Schrift (${pre.display.split(',')[0].replace(/"/g, '')})` };
+}
 const fmtPrice = (p, cur) => (/^\s*(ab\s*)?\d/.test(p) && !/chf|€|eur|fr/i.test(p) ? p : p.replace(/\s+/g, ' '));
 
 export function decide({ dir, brief, type }) {
@@ -56,13 +96,22 @@ export function decide({ dir, brief, type }) {
   log('CEO', `Branche: ${KITS[kit].label}${type ? ' (vorgegeben)' : ` (Signale: ${Object.entries(det.score).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(', ') || 'keine'})`}`);
   const pre = PRESETS[kit];
   // Nur eine ausdrücklich gesetzte Markenfarbe (theme-color) wird automatisch übernommen; CSS-Funde stehen in brief.colors zur Auswahl.
-  const brand = /^#[0-9a-f]{6}$/i.test(brief.themeColor || '') ? brief.themeColor : null;
-  log('Design', brand ? `Markenfarbe übernommen: ${brand}` : `Branchen-Farben (gefundene Website-Farben zur Auswahl: ${(brief.colors || []).join(' ') || '–'})`);
-  const royal = brand ? hexMix(brand, pre.ink, 0.35) : pre.royal;
+  // Danach der Look aus Logo und Fotos (look.json, von look.mjs); ohne Bilder bleiben die Branchen-Farben.
+  const look = readJSON(path.join(dir, 'look.json'), null);
+  const themeOK = /^#[0-9a-f]{6}$/i.test(brief.themeColor || '');
+  const brand = themeOK ? brief.themeColor : (look?.brand || null);
+  log('Design', brand ? `Markenfarbe: ${brand} (${themeOK ? 'theme-color der Website' : `aus ${look.brandSource === 'logo' ? 'dem Logo' : 'den Fotos'}`})` : `Branchen-Farben (gefundene Website-Farben zur Auswahl: ${(brief.colors || []).join(' ') || '–'})`);
+  // Wand-Farbe muss dunkel genug für weissen Text bleiben; Hintergründe nehmen einen Hauch der Markenfarbe an (helle Fotos → etwas mehr)
+  const fromImages = !themeOK && !!look?.brand;
+  const royal = brand ? clampLum(hexMix(fromImages ? boostSat(brand, 1.4) : brand, pre.ink, fromImages ? 0.1 : 0.35), pre.ink, { max: 0.2 }) : pre.royal;
+  const tint = (c, k) => (brand ? hexMix(c, brand, k * (look && look.luma > 0.55 ? 1.5 : 1)) : c);
+  const gold = look?.accent2 ? clampLum(boostSat(look.accent2, 1.3), '#ffffff', { min: 0.5 }) : pre.gold;
   const palette = {
-    ink: pre.ink, navy: pre.navy, 'navy-2': pre['navy-2'], royal, gold: pre.gold, 'gold-2': pre['gold-2'], 'gold-hi': pre['gold-hi'], sun: pre.sun,
-    ivory: '#f4efe4', mute: '#a3acc6', line: `${pre.gold}33`, glass: `${pre.navy}9e`,
+    ink: tint(pre.ink, 0.1), navy: tint(pre.navy, 0.1), 'navy-2': tint(pre['navy-2'], 0.12), royal, gold, 'gold-2': look?.accent2 ? hexMix(gold, pre.ink, 0.25) : pre['gold-2'], 'gold-hi': look?.accent2 ? hexMix(gold, '#ffffff', 0.45) : pre['gold-hi'], sun: pre.sun,
+    ivory: '#f4efe4', mute: '#a3acc6', line: `${gold}33`, glass: `${tint(pre.navy, 0.1)}9e`,
   };
+  const font = pickFont(brief, pre);
+  log('Design', font.note);
   const EN = brief.lang === 'en';
   const C = EN ? COPY_EN[kit] : COPY[kit];
   const walkin = /ohne termin|walk.?in|first come/i.test(text) && C.walkin;
@@ -111,8 +160,8 @@ export function decide({ dir, brief, type }) {
       logo: brief.logo ? `assets/${path.basename(brief.logo)}` : '',
     },
     palette,
-    fonts: { display: pre.display, body: '"Manrope", system-ui, sans-serif', display3d: pre.display, googleHref: `https://fonts.googleapis.com/css2?family=${pre.fontsHref}&family=Manrope:wght@400;500;600;700&display=swap` },
-    scene: { wall: royal, wallStyle: pre.wallStyle, floor: pre.floor, floorType: pre.floorType, metal: pre.gold, furniture: pre.furniture, accent: royal, accent2: pre.accent2, uniform: '#14151a', neon: pre.neon, description: EN ? MISC_EN.description(brief.name, zones.length) : `3D-Ansicht von ${brief.name}: animierte Figuren an ${zones.length} Stationen.` },
+    fonts: { display: font.display, body: '"Manrope", system-ui, sans-serif', display3d: font.display, googleHref: `https://fonts.googleapis.com/css2?family=${font.href}&family=Manrope:wght@400;500;600;700&display=swap` },
+    scene: { wall: royal, wallStyle: pre.wallStyle, floor: pre.floor, floorType: pre.floorType, metal: gold, furniture: pre.furniture, accent: royal, accent2: pre.accent2, uniform: '#14151a', neon: pre.neon, figures: 'cartoon', models: ['models/michelle.glb', 'models/xbot.glb'], description: EN ? MISC_EN.description(brief.name, zones.length) : `3D-Ansicht von ${brief.name}: animierte Figuren an ${zones.length} Stationen.` },
     hero: { kicker: [brief.name, city].filter(Boolean).join(' · '), title: walkin ? walkin[0] : C.title, titleEm: walkin ? walkin[1] : C.em, hint: EN ? MISC_EN.hint : 'Tippe auf eine Nummer und schau dich um.' },
     sections: { servicesTitle: C.servicesTitle, servicesLead: services.some((g) => g.items.some((i) => i.price)) ? (EN ? MISC_EN.servicesLead : 'Preise laut Website. Änderungen vorbehalten.') : '', galleryTitle: C.galleryTitle, visitTitle: C.visitTitle },
     statement, statementGold: [],

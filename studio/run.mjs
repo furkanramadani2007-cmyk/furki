@@ -15,6 +15,7 @@ import path from 'node:path';
 import { log, slugify, projectDir, readJSON, STUDIO } from './departments/lib.mjs';
 import { scout } from './departments/scout.mjs';
 import { decide } from './departments/ceo.mjs';
+import { analyseLook } from './departments/look.mjs';
 import { build } from './departments/coder.mjs';
 import { qa } from './departments/qa.mjs';
 import { demoVideo, reel, writeCopy, writeReport } from './departments/marketing.mjs';
@@ -28,6 +29,7 @@ const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 
 const flag = (k) => argv.includes(`--${k}`);
 
 async function pipeline(dir, brief, { video = true, test = true } = {}) {
+  await analyseLook({ dir, brief, force: flag('relook') });   // Look aus Logo/Fotos (wird zwischengespeichert: look.json)
   const decisions = decide({ dir, brief, type: opt('type') });
   const site = build({ dir, decisions });
   const qaReport = test ? await qa({ dir, site }) : null;

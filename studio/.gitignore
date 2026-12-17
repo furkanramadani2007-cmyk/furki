@@ -6,3 +6,6 @@ out/*/site/
 out/*/screens/
 out/_selftest-*/
 out/*/reel.mp4
+engine/models/*.glb
+engine/models/*.fbx
+out/_glbtest*/

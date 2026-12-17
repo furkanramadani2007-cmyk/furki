@@ -49,8 +49,12 @@ class Limb {
 /**
  * opts: skin, top, bottom, hair, beard (Farbe oder null), hairStyle ('fade'|'curly'|'bun'|'short'|'bald'), cape (bool), shoes
  */
+// Weiche: setzt app.js eine Fabrik (realistische .glb-Figuren, glbfig.js), entstehen damit alle Figuren; sonst die Cartoon-Figuren unten
+export const figures = { factory: null };
+
 export function makePerson(opts) {
-  const o = Object.assign({ skin: 0xd9a27a, top: 0x1b1c22, bottom: 0x2b2f3a, hair: 0x1a120d, beard: null, hairStyle: 'fade', shoes: 0x111111, cape: false }, opts);
+  if (figures.factory) return figures.factory(opts);
+  const o =Object.assign({ skin: 0xd9a27a, top: 0x1b1c22, bottom: 0x2b2f3a, hair: 0x1a120d, beard: null, hairStyle: 'fade', shoes: 0x111111, cape: false }, opts);
   const root = new THREE.Group();
   const body = new THREE.Group(); // Becken; wird für Sitzen/Lehnen bewegt
   body.position.y = 0.88;
@@ -160,6 +164,7 @@ const tmpS = new THREE.Vector3(), tmpT = new THREE.Vector3(), tmpH = new THREE.V
 
 // Arm s (-1 links, +1 rechts) zu einem Weltpunkt führen
 export function reach(p, s, worldTarget, pole) {
+  if (p.glb) return p.glb.reach(s, worldTarget, pole);
   if (!p.arms) return;
   p.root.updateMatrixWorld(true);
   tmpS.set(0.21 * s, 0.5, 0);
@@ -169,18 +174,21 @@ export function reach(p, s, worldTarget, pole) {
 }
 // Arm zu einem Punkt in Body-Koordinaten führen
 export function reachLocal(p, s, localTarget, pole) {
+  if (p.glb) return p.glb.reachLocal(s, localTarget, pole);
   if (!p.arms) return;
   tmpS.set(0.21 * s, 0.5, 0);
   p.arms[s < 0 ? 0 : 1].update(tmpS, localTarget, pole);
 }
 // Bein s zu einem Fusspunkt in Root-Koordinaten führen; Hüfte folgt dem Becken
 export function step(p, s, localFoot, pole) {
+  if (p.glb) return p.glb.step(s, localFoot, pole);
   p.body.updateMatrix();
   tmpH.set(0.1 * s, -0.02, 0).applyMatrix4(p.body.matrix);
   p.legs[s < 0 ? 0 : 1].update(tmpH, localFoot, pole);
 }
 
 export function blink(p, t) {
+  if (p.glb) return;
   const phase = (t + p.blinkAt) % 4.2;
   const sy = phase < 0.12 ? 0.15 : 1;
   p.eyes.forEach((e) => { e.scale.y = sy; });

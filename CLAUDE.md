@@ -23,6 +23,12 @@ Vor Design-, Verkaufs-, Rechts- oder Video-Aufgaben zuerst `wissen/README.md` le
 3. **Neue Branche oder neue Bewegung?** Nur dann Code anfassen: Station in `studio/engine/kits.js` (KITS + ACT), Möbel in `studio/engine/props.js`.
 4. Nichts veröffentlichen und keine E-Mails senden, ohne dass der Nutzer es ausdrücklich will. Fremde Firmen-Websites sind Designkonzepte, keine offiziellen Auftritte.
 
+## Look und Figuren (Studio)
+
+- Der Look (Farben, Schrift) kommt automatisch aus Logo/Fotos (`look.json`, Abteilung `look.mjs`). Neu auswerten: `build <kunde> --relook`.
+- Realistische Figuren sind optional: `node studio/tools/getmodels.mjs`, dann in `overrides.json` `{"scene":{"figures":"glb"}}`. Standard bleiben die gezeichneten Figuren. Details: `studio/README.md`.
+- Der Nutzer hat nur Intel-Grafik: keine lokale Video-KI (Wan, ComfyUI) vorschlagen, nur Cloud-/Bezahl-Wege.
+
 ## Cloud-Sitzungen
 
 - Netzwerk: Die Cloud-Umgebung lässt nur freigegebene Websites zu. Für eine neue Kunden-Website muss deren Host freigegeben werden (Umgebung „furki“). Auf dem eigenen Computer gibt es diese Grenze nicht.
