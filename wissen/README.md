@@ -14,6 +14,8 @@ Hier steht, was Claude in diesem Repo **schon weiss**, damit es nicht jedes Mal 
 | Warum Videos nach KI aussehen; Video-KI, gratis/günstig, echte 3D-Menschen | `video-wege.md` |
 | Welche Skills es gibt, was installiert ist | `skills-empfehlungen.md` |
 | Deine GitHub-Sterne mit Lizenz und Bewertung | `stars.md` |
+| Welche Tools aktiv/gemerkt/abgelehnt sind (pro Aufgabe ein Tool) | `werkzeugkasten.md` |
+| Schritt-für-Schritt: Website, Reel, 3D-Figur | `ablaeufe/` (Skill `/ablauf`) |
 
 ## So lernt das Gehirn dazu
 

@@ -12,6 +12,20 @@ Dieses Repo ist das gemeinsame Büro. Erklärung für Menschen: `ANLEITUNG.md`. 
 | Reels/Shorts als gestalteter Film | `hoodbarber-reel/` als Vorlage | Skill `/reel` (Lemo-Opuscar, aufwendig) |
 | Erstes Einzelprojekt Hood Barber 32 | `hoodbarber/` | Handarbeit, Vorbild für die Engine |
 
+## Chef-Management
+
+- `STATUS.md` (Hauptordner): Stand, nächste 3 Schritte, was fehlt. **Am Ende jeder Sitzung aktualisieren**, max. ein Bildschirm.
+- Skills: `/start` (Übersicht), `/pruefen` (neues Tool/Video bewerten, Eingang `inbox/`), `/ablauf` (Website, Reel, 3D).
+- Tools nur aus `wissen/werkzeugkasten.md`, pro Aufgabe EIN Tool. Installieren nur nach ausdrücklichem «Ja».
+
+## Sparsam arbeiten
+
+- Antworte kurz. Keine Zusammenfassungen, ausser der Nutzer fragt.
+- Lies nur Dateien, die die Aufgabe braucht.
+- Bei grossen Aufgaben: zuerst kurzer Plan (max. 5 Punkte), dann bauen.
+- Keine Erklärungen zu Grundlagen – Fragen stellt der Nutzer im Chat.
+- Am Ende: `STATUS.md` aktualisieren, dann fertig.
+
 ## Gehirn (`wissen/`)
 
 Vor Design-, Verkaufs-, Rechts- oder Video-Aufgaben zuerst `wissen/README.md` lesen und nur die passende Datei laden (Design: `design-regeln.md` + Skill `frontend-design`; Geld: `geld-ideen.md`; Recht: `recht-checkliste.md`; Gratis-Tools: `gratis-werkzeuge.md`; Skills: `skills-empfehlungen.md`). Neue Erkenntnisse, die mehr als einmal nützlich sind, als kurzen Eintrag dort ergänzen, damit kein Chat bei null anfängt. Vorbilder des Nutzers (Reels/Websites) als Stilkarte in `wissen/stilkarten/` festhalten.
