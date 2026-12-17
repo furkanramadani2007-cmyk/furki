@@ -1,0 +1,1 @@
+Quelle: https://github.com/mankidev/antialgorithm, Commit 8e00a8e (v1.1.0), MIT. Installiert 17.12.2026 nach Nutzer-Ja. Nur SKILL.md, visuals.md, scripts/ übernommen (ohne images/, docs/, .claude-plugin/).

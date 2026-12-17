@@ -44,6 +44,21 @@ Die Engine (`studio/engine/`) benutzt selbst einige der oben genannten Muster: n
 - Ton macht die Hälfte aus: Geräusche zu jeder sichtbaren Aktion, ein bis zwei Momente Stille, Musik mit lizenzfreiem Titel.
 - Letzte Sekunde: eine klare Aufforderung (Adresse, „Termin?“, Link).
 
+## Scroll-Film aus Einzelbildern (z. B. Aslan-Haarschnitt)
+
+Ideen aus `patterns/film.md` von scrolltide/ai-studio-skill (MIT, nur gelesen, nicht installiert). Umsetzung mit unserem GSAP + ScrollTrigger + Lenis.
+
+- **Einzelbilder statt `<video>`.** Ein Video beim Scrollen vor- und zurückspulen ruckelt. Ein Bild auf ein `<canvas>` malen geht sofort.
+- **Ausgangsmaterial:** eine durchgehende Aufnahme ohne Schnitt, langsame Bewegung, Motiv bleibt im Bild. 12–20 s bei 24 fps (ca. 290–480 Bilder).
+- **Zwei Fassungen:** Querformat 1600 px breit und Hochformat 9:16, 720 px breit fürs Handy. WebP, Ziel 15–40 KB pro Bild. Handy lädt nur die Hochformat-Fassung.
+  `ffmpeg -i film.mp4 -vf "fps=24,scale=1600:-2" -c:v libwebp -quality 72 frames/d/f%03d.webp`
+  `ffmpeg -i film.mp4 -vf "fps=24,crop=ih*9/16:ih:(iw-ih*9/16)*0.5:0,scale=720:-2" -c:v libwebp -quality 70 frames/m/f%03d.webp`
+- **Grob nach fein laden:** zuerst Bild 1, dann jedes 32., 16., 8. … Bild, 6 gleichzeitig. Fehlt ein Bild, wird das nächste vorhandene gemalt. So bleibt auch schnelles Scrollen nie leer. `Image`-Objekte behalten, keine `ImageBitmap` (zu viel Speicher auf dem Handy).
+- **Halten und fahren:** Scroll-Fortschritt nicht gleichmässig auf die Filmzeit legen, sondern über Taktpunkte `[Fortschritt, Sekunde]`. Zwei Punkte mit gleicher Sekunde = der Film steht still, dort kommt Text oder eine Preis-Karte. Dazwischen weich beschleunigen. Darf nie rückwärts laufen.
+- **Motiv sichtbar halten:** Bild wie `object-fit: cover` zuschneiden, aber um einen Brennpunkt (z. B. Schere/Kopf) statt der Mitte. Bei Text daneben den Brennpunkt mitwandern lassen.
+- **Ladeanzeige:** erst weg, wenn ca. jedes 16. Bild geladen ist, spätestens nach 6 s. Erstes Bild schon dahinter malen.
+- **Prüfen:** schnell ganz durchscrollen (keine leeren oder falschen Bilder), langsam durch jede Pause (Film steht), Netz auf «Fast 3G» drosseln, auf dem Handy lädt die 9:16-Fassung.
+
 ## Vor dem Zeigen an einen Kunden
 
 - [ ] Auf dem Handy und am Computer angeschaut
