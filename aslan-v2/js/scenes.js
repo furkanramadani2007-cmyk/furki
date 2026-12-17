@@ -6,6 +6,7 @@
 import * as THREE from '../vendor/three.module.js';
 import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
 import { GLTFLoader } from '../vendor/GLTFLoader.js';
+import { MeshoptDecoder } from '../vendor/meshopt_decoder.module.js';
 
 const motion = document.documentElement.classList.contains('motion');
 const pointer = { x: 0, y: 0, sx: 0, sy: 0, gx: 0, gy: 0 };
@@ -65,7 +66,8 @@ async function loadGlb(url, height) {
   try {
     const head = await fetch(url, { method: 'HEAD' });
     if (!head.ok) return null;
-    const gltf = await new GLTFLoader().loadAsync(url);
+    const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+    const gltf = await loader.loadAsync(url);
     const obj = gltf.scene;
     const box = new THREE.Box3().setFromObject(obj), s = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
     const k = height / Math.max(s.x, s.y, s.z);
@@ -171,12 +173,19 @@ async function lionScene() {
   const st = stage(canvas); if (!st) return;
   const { renderer, scene, camera, spot } = st;
   const pivot = new THREE.Group(); scene.add(pivot);
-  let model = await loadGlb('models/loewe.glb', 2.6);
-  if (model) { shadowsOn(model); document.querySelector('.lion__note')?.remove(); } else model = lionPlaceholder();
+  /* Warmes Frontlicht, damit der Löwe auch aus der Ferne (Handy) Zeichnung behält */
+  const front = new THREE.DirectionalLight(0xffdcae, 1.5); front.position.set(-4, 3.5, 7); scene.add(front);
+  let model = await loadGlb('models/loewe.glb', 2.9);
+  const realLion = !!model;
+  if (model) {
+    shadowsOn(model); document.querySelector('.lion__note')?.remove();
+    /* Der Scan ist grau: per Material in warmes Gold färben, Form und Details bleiben */
+    model.traverse((o) => { if (o.isMesh) { o.material.color.set(0xb68c52); o.material.metalness = 1; o.material.roughness = Math.max(o.material.roughness, 0.55); o.material.envMapIntensity = 1.4; } });
+  } else model = lionPlaceholder();
   pivot.add(model);
 
   let mobile = false;
-  size(st, canvas, (w) => { mobile = w < 700; });
+  size(st, canvas, (w) => { mobile = w < 700; scene.fog.near = mobile ? 17 : 7; scene.fog.far = mobile ? 30 : 15; });
 
   let visible = true;
   new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(canvas);
@@ -189,13 +198,13 @@ async function lionScene() {
     pointer.sy += ((pointer.y + pointer.gy) - pointer.sy) * 0.05;
 
     /* Kopf folgt Maus/Neigung, atmet ganz leicht */
-    pivot.rotation.y = pointer.sx * 0.55;
-    pivot.rotation.x = pointer.sy * 0.22 + 0.05;
-    pivot.position.y = (mobile ? 1.55 : 1.45) + (motion ? Math.sin(t * 1.1) * 0.03 : 0);
+    pivot.rotation.y = (realLion ? 0.55 : 0) + pointer.sx * 0.26;
+    pivot.rotation.x = pointer.sy * 0.1 + 0.02;
+    pivot.position.y = (mobile ? 1.9 : 1.45) + (motion ? Math.sin(t * 1.1) * 0.03 : 0);
 
     /* Kamera fährt beim Scrollen am Löwen vorbei, Licht schwenkt */
     const e = p * p * (3 - 2 * p);
-    camera.position.set(-e * 2.6, 1.55 + e * 0.4, (mobile ? 9.2 : 7.2) - e * 3.2);
+    camera.position.set(-e * 2.6, 1.55 + e * 0.4, (mobile ? (realLion ? 13.5 : 9.2) : 7.2) - e * (mobile ? 5 : 3.2));
     camera.lookAt(e * 0.6, pivot.position.y - 0.05, 0);
     spot.position.set(-2.5 + e * 5, 8, 1.5 + e * 1);
     spot.target.position.set(0, pivot.position.y, 0);
