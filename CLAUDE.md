@@ -45,5 +45,5 @@ Vor Design-, Verkaufs-, Rechts- oder Video-Aufgaben zuerst `wissen/README.md` le
 
 ## Werkzeuge
 
-- ECC-Plugin ist für dieses Repo aktiv (`.claude/settings.json`).
+- ECC-Plugin ist seit 17.12.2026 **abgeschaltet** (`"ecc@ecc": false` in `.claude/settings.json`), weil es nie genutzt wurde und die Hooks bremsten. Wieder einschalten: Wert auf `true` setzen – nur mit Ja des Nutzers.
 - Lemo-Opuscar (Videos aus Code): Anleitung in `hoodbarber-reel/TREATMENT.md` und `build.sh`. Stil-Anleitungen sind nur nicht-kommerziell lizenziert (CC BY-NC 4.0).
