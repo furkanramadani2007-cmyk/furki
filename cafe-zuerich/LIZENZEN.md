@@ -36,9 +36,9 @@ Nicht erlaubt (wichtig für unsere Arbeitsweise):
 3. **Nicht an Dritte liefern**: Kunden, Agenturen oder Drucker dürfen die Dateien nicht von uns bekommen. Jeder lädt sie selbst bei Fontshare herunter.
 4. Nicht als wählbare Schrift in einem Editor, Baukasten oder SaaS für Dritte anbieten.
 
-**Folgen für dieses Repo (`furki` ist öffentlich):**
+**Folgen für dieses Repo (`furki` ist privat auf GitHub; die Regeln gelten trotzdem, denn die Lizenz verbietet Weitergabe per Repository allgemein, auch privat):**
 - Die Schriftdateien liegen **nicht** im Repo. Die Seite lädt Gambetta über die Fontshare-API (`api.fontshare.com`), das ist laut Lizenz zulässig.
-- Datenschutz: Dabei sieht Fontshare die IP-Adresse der Besucher. Für eine echte Kundenseite in der Schweiz besser selbst hosten (Kunde oder wir laden die Originaldateien bei Fontshare, legen sie auf den **Server des Kunden**, nicht ins öffentliche Repo) und das in der Datenschutzerklärung berücksichtigen.
+- Datenschutz: Dabei sieht Fontshare die IP-Adresse der Besucher. Für eine echte Kundenseite in der Schweiz besser selbst hosten (Kunde oder wir laden die Originaldateien bei Fontshare, legen sie auf den **Server des Kunden**, nicht ins Repo) und das in der Datenschutzerklärung berücksichtigen.
 - Lizenz bei Fontshare gilt pro Download und ist mit Version 2.0 neu gefasst. Den Text des Downloads bei Auslieferung erneut ansehen.
 
 ## Weitere Bausteine dieser Seite

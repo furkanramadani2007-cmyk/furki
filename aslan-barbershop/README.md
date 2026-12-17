@@ -79,7 +79,7 @@ Richtwerte: 24 Bilder pro Sekunde, 1080 Pixel Breite, `-q:v 4` ergibt etwa 60 bi
 | Bevellier und Sentient (Fontshare) | ITF Free Font License 2.0, Text aus dem Download gelesen (identisch mit Gambetta) | Ja, kostenlos auch kommerziell. **Nicht verändern** (auch kein Subsetting oder Umwandeln), **nicht weitergeben** (auch nicht über ein Repository). Selbst hosten auf der eigenen Website ist erlaubt. |
 | Fotos | Unsplash-Lizenz | Platzhalter. Für den Kunden werden echte Fotos genommen. |
 
-Die Schriftdateien liegen deshalb **nicht** im Repo. Die Seite lädt sie über die Fontshare-API, das erlaubt die Lizenz. Dabei sieht Fontshare die IP-Adresse der Besucher. Für die echte Seite: Originaldateien bei Fontshare laden und auf dem Server des Kunden selbst hosten (nicht ins öffentliche Repo, nicht per Mail an den Kunden), und in der Datenschutzerklärung berücksichtigen. Details zum GSAP- und Fontshare-Wortlaut: `../cafe-zuerich/LIZENZEN.md`.
+Die Schriftdateien liegen deshalb **nicht** im Repo. Die Seite lädt sie über die Fontshare-API, das erlaubt die Lizenz. Dabei sieht Fontshare die IP-Adresse der Besucher. Für die echte Seite: Originaldateien bei Fontshare laden und auf dem Server des Kunden selbst hosten (nicht ins Repo, nicht per Mail an den Kunden), und in der Datenschutzerklärung berücksichtigen. Details zum GSAP- und Fontshare-Wortlaut: `../cafe-zuerich/LIZENZEN.md`.
 
 ## Qualität und Technik
 
