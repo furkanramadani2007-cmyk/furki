@@ -37,6 +37,8 @@ Die Engine (`studio/engine/`) benutzt selbst einige der oben genannten Muster: n
 
 ## Reels und Shorts (9:16)
 
+- **FESTE REGEL (Furki, 18.12.2026): Nie wieder Poster-Collage-Reels mit freigestellten Köpfen, Papierkanten und Goldkreisen vorschlagen oder bauen.** Sie wirkten tot und nach KI. rembg nur für Werkzeug-Fotos, nicht für Köpfe/Personen.
+
 - **Hook in den ersten 2 Sekunden:** das Eindrücklichste zuerst, nicht das Logo.
 - Länge 15–40 Sekunden, ein Gedanke pro Video.
 - Grosse Schrift (mindestens ein Drittel der Breite pro Zeile), in der oberen zwei Dritteln, nicht über dem Bedienbereich der App.
