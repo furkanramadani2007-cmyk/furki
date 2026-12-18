@@ -241,6 +241,18 @@
     requestAnimationFrame(frame);
   })();
 
+
+  /* Google-Karte erst nach dem Tippen laden (Datenschutz) */
+  (function map() {
+    var b = $('#karteLaden'), box = $('#karte'); if (!b || !box) return;
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.title = 'Karte: Freiestrasse 12, 8610 Uster'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.src = 'https://www.google.com/maps?q=Freiestrasse+12,+8610+Uster&hl=de&z=16&output=embed';
+      box.innerHTML = ''; box.appendChild(f); box.classList.add('is-loaded');
+    });
+  })();
+
   /* Kopfleiste bekommt Glas, sobald der Löwe vorbei ist */
   var kopf = $('#kopf');
   function headState() { kopf.classList.toggle('is-solid', window.scrollY > window.innerHeight * 1.2); }

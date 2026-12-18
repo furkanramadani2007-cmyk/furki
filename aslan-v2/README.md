@@ -40,3 +40,16 @@ Mitgliedschaften, Gutscheinkarten, Anzahlung/Online-Buchung mit Zahlung, Auswahl
 - Ladezeit: erstes Bild nach ca. 1 s, die Ladeanzeige verschwindet spätestens nach 3,5 s. Der Löwe lädt das erste Bild sofort, die restlichen Bilder der Folge nach und nach.
 - Bei «reduzierte Bewegung»: statische Seite, Film steht, Reel mit Bedienelementen.
 - Unbenutzt und löschbar: `js/tool3d.js`, `js/scenes.js`, `img/`, `vendor/three*` und `vendor/GLTFLoader.js` (nur das Render-Werkzeug braucht sie).
+
+## Runde «Pflicht und Zusatz» (18.12.)
+
+Aus dem Vergleich mit barbershop-aslan.ch übernommen: `impressum.html` und `datenschutz.html` (Platzhalter mit den Daten der offiziellen Seite, keine Rechtsberatung), Google-Karte mit Route (lädt erst nach Tippen auf «Karte laden»), Link «Bewertungen auf Google ansehen» (keine erfundenen Bewertungen).
+
+Zusätzlich: Dock am unteren Rand auf dem Handy (Anrufen + WhatsApp, `wa.me/41786010101`), Instagram-Wand mit 6 Fades und Link, Platzhalter «Online-Termin buchen (bald)».
+
+Offen, von Aslan zu klären:
+- Gründungsjahr: offizielle Seite 2017, Instagram 2018. Auf der Seite steht neutral «Gentlemen's Barber Lounge in Uster».
+- Impressum der offiziellen Seite nennt «8134 Zürich», der Laden ist in Uster.
+- Instagram-Name: Material kam von `barbershop_aslan`, das offizielle Impressum verlinkt `aslanbarbershop_ch`. Link in `index.html` prüfen.
+- Hat 078 601 01 01 WhatsApp?
+- Schriften später selbst hosten, dann entfällt der Fontshare-Hinweis im Datenschutz.
