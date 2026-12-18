@@ -30,3 +30,4 @@ Echte zahlende Kunden: **noch keine**.
 - **Wissen:** Verkaufsablauf mit echtem Kunden noch nie durchgespielt; Rechnung mit Schweizer QR-Code ungeklärt.
 - **Reel-Repos (17.12.):** `antialgorithm` installiert (Skill gegen Durchschnitts-Ideen). Scrolltide nur gelesen: Scroll-Film-Ideen stehen jetzt in `wissen/design-regeln.md` (wichtig fürs Aslan-Haarschnitt-Video). claude-shorts-skills und 3dviz-pro-max für den Bildungskanal gemerkt.
 - **Offene Engine-Ideen (nur mit deinem Ja):** Farben aus Kundenfotos, Untertitel/Ton im Reel, realistische Figuren (Mixamo).
+- **Geprüft 18.12. (awesome-skills.com):** gemerkt: Video Shotcraft (Reels), Claude SEO (Google, Standard) und GEO SEO Claude (nur Alternative), Scroll Craft, Taste Skill, Hallmark. Unslop abgelehnt, `antialgorithm` bleibt. Nichts installiert. Details: `wissen/werkzeugkasten.md`.
