@@ -213,19 +213,61 @@
     var ctx = canvas.getContext('2d'), mobile = window.innerWidth < 700, N = mobile ? 60 : 90;
     var dir = 'media/loewe/' + (mobile ? 'handy' : 'desktop') + '/';
     var imgs = new Array(N), cur = -1, shown = 0, nextLoad = 1, ready = false, sx = 0, px = 0;
-    function fit() { var r = canvas.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2); canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.height * d); cur = -1; }
+    function fit() { var r = canvas.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2); canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.height * d); cur = -1;
+      if (dc) { dc.width = canvas.width; dc.height = canvas.height; } }
     function draw(i) {
       var im = imgs[i]; if (!im || !im.complete || !im.naturalWidth) return false;
       var cw = canvas.width, ch = canvas.height, k = Math.max(cw / im.naturalWidth, ch / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
       ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cw, ch); ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h); return true;
     }
+    /* Staub: feine Körner im Lichtkegel, langsam schwebend (nur im Browser, nicht im Render) */
+    var dc = $('.lion__dust'), dx = dc && dc.getContext('2d'), grains = [], NG = mobile ? 26 : 56, tPrev = 0;
+    for (var g = 0; g < NG; g++) grains.push({ x: Math.random(), y: Math.random(), r: 0.5 + Math.random() * 1.1, vx: (Math.random() - 0.5) * 0.006, vy: -0.004 - Math.random() * 0.008, ph: Math.random() * 6.28, sp: 0.2 + Math.random() * 0.4 });
+    function dust(now, p) {
+      if (!dc || !motion) return;
+      var w = dc.width, h = dc.height, dt = Math.min(0.05, (now - tPrev) / 1000 || 0.016), th = 0.38 * (1 - p); tPrev = now;
+      dx.clearRect(0, 0, w, h);
+      for (var k = 0; k < grains.length; k++) {
+        var q = grains[k]; q.x += (q.vx + Math.sin(now / 4000 * q.sp + q.ph) * 0.003) * dt * 1; q.y += q.vy * dt;
+        if (q.y < -0.02) { q.y = 1.02; q.x = Math.random(); } if (q.x < -0.02) q.x = 1.02; if (q.x > 1.02) q.x = -0.02;
+        var rx = q.x - 0.5, ry = q.y * h / w, phi = Math.atan2(rx, Math.max(ry, 0.001));
+        var wgt = Math.exp(-Math.pow((phi - th) / 0.22, 2)) * (0.35 + 0.65 * Math.min(1, q.y * 1.4)) * Math.min(1, q.y * 6);
+        var a = 0.95 * wgt * (0.6 + 0.4 * Math.sin(now / 1800 * q.sp + q.ph)); if (a < 0.02) continue;
+        dx.fillStyle = 'rgba(255,214,160,' + a.toFixed(3) + ')'; dx.beginPath(); dx.arc(q.x * w, q.y * h, q.r * 1.25 * (window.devicePixelRatio || 1), 0, 6.283); dx.fill();
+      }
+    }
+    /* Glanzstreifen: einmal goldener Schimmer über die Mähne, wenn die Fahrt am Ende ist */
+    var tmp = document.createElement('canvas'), tx = tmp.getContext('2d'), sheen = { run: false, done: false, t0: 0, dirty: false, tm: null };
+    function paintSheen(im, u) {
+      var cw = canvas.width, ch = canvas.height; if (tmp.width !== cw || tmp.height !== ch) { tmp.width = cw; tmp.height = ch; }
+      var k = Math.max(cw / im.naturalWidth, ch / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
+      tx.globalCompositeOperation = 'source-over'; tx.clearRect(0, 0, cw, ch); tx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
+      tx.globalCompositeOperation = 'multiply'; tx.fillStyle = 'rgb(255,196,96)'; tx.fillRect(0, 0, cw, ch);
+      tx.globalCompositeOperation = 'lighter'; tx.drawImage(tmp, 0, 0);
+      var e = u * u * (3 - 2 * u), bx = cw * (0.32 + 0.4 * e), bw = cw * 0.07, gr = tx.createLinearGradient(bx - bw, -bw * 0.5, bx + bw, bw * 0.5);
+      gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.5, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      tx.globalCompositeOperation = 'destination-in'; tx.fillStyle = gr; tx.fillRect(0, 0, cw, ch);
+      ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = Math.sin(Math.PI * u); ctx.drawImage(tmp, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    }
+    function sheenStart() {
+      sheen.run = true; sheen.t0 = performance.now() + 500; sheen.done = true;
+      sheen.tm = setTimeout(function () { var a = $('.lion__aslan'); if (a) a.classList.add('is-on'); }, 2900);
+    }
+    function sheenReset() { sheen.run = false; sheen.done = false; clearTimeout(sheen.tm); var a = $('.lion__aslan'); if (a) a.classList.remove('is-on'); }
     function load(i, cb) { var im = new Image(); im.decoding = 'async'; im.onload = cb || null; im.onerror = cb || null; im.src = dir + 'f' + String(i).padStart(3, '0') + '.webp'; imgs[i] = im; }
     function more() { var n = 0; while (n < 6 && nextLoad < N) { load(nextLoad++, function () { more(); }); n++; if (n >= 2) break; } }
     function frame() {
       var p = motion ? ((window.__lion && window.__lion.p) || 0) : 1;
       shown += (p * (N - 1) - shown) * 0.2; if (Math.abs(p * (N - 1) - shown) < 0.02) shown = p * (N - 1);
       var i = Math.round(shown); while (i > 0 && !(imgs[i] && imgs[i].complete && imgs[i].naturalWidth)) i--;
-      if (i !== cur && draw(i)) cur = i;
+      var now = performance.now(), u = sheen.run ? (now - sheen.t0) / 1900 : -1;
+      if (motion && p >= 0.985 && !sheen.done && imgs[N - 1] && imgs[N - 1].complete) sheenStart();
+      if (motion && p < 0.8 && sheen.done) sheenReset();
+      if (sheen.run && u >= 1) { sheen.run = false; sheen.dirty = true; }
+      if (i !== cur || (sheen.run && u >= 0) || sheen.dirty) {
+        if (draw(i)) { cur = i; sheen.dirty = false; if (sheen.run && u >= 0 && imgs[i].naturalWidth) paintSheen(imgs[i], u); }
+      }
+      dust(now, p);
       sx += (px - sx) * 0.06; canvas.parentNode.style.setProperty('--sx', sx.toFixed(3));
       requestAnimationFrame(frame);
     }
@@ -284,7 +326,7 @@
     scrollTrigger: { trigger: '.lion', start: 'top top', end: '+=200%', pin: '.lion__stage', scrub: 0.7, anticipatePin: 1,
       onUpdate: function (self) { window.__lion.p = self.progress; } }
   })
-    .fromTo('.lion__beam', { rotation: 0 }, { rotation: 24, ease: 'none', duration: 1 }, 0)
+    .fromTo('.lion__beam', { rotation: -22 }, { rotation: 0, ease: 'none', duration: 1 }, 0)
     .to('.lion__text', { opacity: 0, y: 40, ease: 'none', duration: 0.35 }, 0)
     .to(['.lion__note', '.lion__mean'], { opacity: 0, duration: 0.2 }, 0)
 

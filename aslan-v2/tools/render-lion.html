@@ -83,7 +83,7 @@ window.setFrame = (t) => {
   const ks = q.get('licht') === '1' ? +(q.get('kdir') ?? 1) : 0;
   const ka = ang + 0.45 * (1 - 0.7 * ks * e) + ks * (1 - e) * 1.5;
   key.position.set(Math.sin(ka) * 6, 7.8 + ks * (1 - e) * 1.5, Math.cos(ka) * 6);
-  if (ks) key.intensity = (+(q.get('key') ?? 700)) * (0.3 + 0.7 * e);
+  if (ks) key.intensity = (+(q.get('key') ?? 700)) * (e < 0.5 ? 0.2 + 0.6 * e : 0.5 - 0.5 * (e - 0.5));
   key.target.position.set(0, 0.95, 0);
   rim.position.set(-Math.sin(ang) * 6, 4, -Math.cos(ang) * 6);
   renderer.render(scene, camera);
