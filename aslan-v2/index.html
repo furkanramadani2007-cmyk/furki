@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aslan Barbershop, Uster (Designkonzept)</title>
+  <meta name="description" content="Designkonzept für Aslan Barbershop, Freiestrasse 12, 8610 Uster. Kein offizieller Auftritt.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a0a0a">
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    document.documentElement.classList.add('is-loading');
+    setTimeout(function () { document.documentElement.classList.remove('is-loading'); }, 3500);
+  </script>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@100,400,500,800&f[]=satoshi@400,500,700&display=swap">
+  <link rel="stylesheet" href="vendor/lenis.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#preise">Direkt zu den Preisen</a>
+
+  <!-- Ladeanzeige: das Logo zeichnet sich als Linie -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__logo">
+      <img class="loader__line" src="media/logo-linie.png" alt="" width="394" height="435">
+      <img class="loader__fill" src="media/logo-weiss.png" alt="" width="394" height="435">
+    </div>
+    <p class="loader__pct">0</p>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="top" id="kopf">
+    <a class="top__mark" href="#top" aria-label="Aslan Barbershop, nach oben">ASLAN</a>
+    <nav class="top__nav" aria-label="Hauptnavigation">
+      <a href="#nacken">Fades</a>
+      <a href="#preise">Preise</a>
+      <a href="#termin">Termin</a>
+      <a href="#besuch">Besuch</a>
+      <a class="top__call" href="tel:+41449400050">Anrufen</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- 1. Hero: Imagefilm in Schwarz-Weiss, langsame Kamerafahrt -->
+    <section class="film" id="film" aria-labelledby="titel">
+      <div class="film__media"><video class="film__video" src="media/farbe/clips/hero-loop.mp4" poster="media/farbe/stills/hero-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+      <span class="film__scrim" aria-hidden="true"></span>
+      <div class="film__text wrap">
+        <img class="film__logo" src="media/logo-weiss.png" alt="Logo Barbershop Aslan: Löwe mit Krone" width="394" height="435">
+        <h1 id="titel" class="film__title">Aslan</h1>
+        <p class="film__line"><span class="thin">Gentlemen&#39;s Barber Lounge</span> <b>in Uster.</b></p>
+        <p class="film__sub">Schnitt für Schnitt</p>
+        <p class="status status--hero" data-status role="status"></p>
+        <div class="film__actions">
+          <a class="btn btn--gold" href="tel:+41449400050" data-magnet><span>Anrufen</span><span class="btn__num">044 940 00 50</span></a>
+          <a class="btn btn--line" href="#termin" data-magnet><span>Termin</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Der Löwe im dunklen Raum, das Licht folgt Maus oder Handy-Neigung -->
+    <section class="lion" aria-labelledby="loewe-titel">
+      <div class="lion__stage">
+        <div class="ornament" aria-hidden="true"></div>
+        
+        <span class="lion__beam" aria-hidden="true"></span>
+        <canvas class="lion__canvas" aria-hidden="true"></canvas>
+        <div class="lion__text">
+          <h2 id="loewe-titel" class="lion__title"><span class="thin">Der Löwe</span> <b>von Uster.</b></h2>
+          <a class="btn btn--gold" href="tel:+41449400050" data-magnet><span>Anrufen</span><span class="btn__num">044 940 00 50</span></a>
+        </div>
+        <p class="lion__mean" aria-hidden="true"><em>aslan</em> — türkisch für Löwe</p>
+      </div>
+    </section>
+
+    <!-- 3. Galerie: Fades in Schwarz-Weiss -->
+    <section class="nacken" id="nacken" aria-labelledby="nacken-titel">
+      <div class="wrap">
+        <h2 id="nacken-titel" class="big"><span class="thin">Sieh den</span> <b>Nacken,</b> <span class="thin">bevor du</span> <b>sitzt.</b></h2>
+        <ul class="nacken__grid">
+          <li><button type="button" class="nk" aria-label="Nr. 01, Taper Fade, vergrössern"><img src="media/farbe/fotos/gross-1.webp" alt="Taper Fade von der Seite, Nacken mit Kreuz-Tattoo." width="592" height="591" loading="lazy" decoding="async"><span class="nk__cap"><i>Nr. 01</i> Taper Fade</span></button></li>
+          <li><button type="button" class="nk" aria-label="Nr. 02, Taper Fade, vergrössern"><img src="media/farbe/fotos/reel-4.webp" alt="Taper Fade von hinten, sauberer Übergang im Nacken." width="504" height="808" loading="lazy" decoding="async"><span class="nk__cap"><i>Nr. 02</i> Taper Fade</span></button></li>
+          <li><button type="button" class="nk" aria-label="Nr. 03, Fade, vergrössern"><img src="media/farbe/fotos/reel-3.webp" alt="Fade von hinten, Ohr und Nacken frei." width="504" height="808" loading="lazy" decoding="async"><span class="nk__cap"><i>Nr. 03</i> Fade</span></button></li>
+          <li><button type="button" class="nk" aria-label="Nr. 04 vergrössern"><img src="media/farbe/fotos/fade-25.webp" alt="Fade mit Linie, Seitenansicht." width="394" height="526" loading="lazy" decoding="async"><span class="nk__cap"><i>Nr. 04</i></span></button></li>
+          <li><button type="button" class="nk" aria-label="Nr. 05 vergrössern"><img src="media/farbe/fotos/reel-1.webp" alt="Haarschnitt von hinten, Deckhaar und Nacken." width="504" height="808" loading="lazy" decoding="async"><span class="nk__cap"><i>Nr. 05</i></span></button></li>
+          <li><button type="button" class="nk" aria-label="Nr. 06 vergrössern"><img src="media/farbe/fotos/fade-26.webp" alt="Fade, Seitenansicht mit Deckhaar." width="394" height="526" loading="lazy" decoding="async"><span class="nk__cap"><i>Nr. 06</i></span></button></li>
+          <li><button type="button" class="nk" aria-label="Nr. 07 vergrössern"><img src="media/farbe/fotos/fade-27.webp" alt="Fade mit Rasurlinie und Bart." width="394" height="526" loading="lazy" decoding="async"><span class="nk__cap"><i>Nr. 07</i></span></button></li>
+          <li><button type="button" class="nk" aria-label="Nr. 08 vergrössern"><img src="media/farbe/fotos/reel-2.webp" alt="Haarschnitt von hinten, weicher Übergang." width="504" height="808" loading="lazy" decoding="async"><span class="nk__cap"><i>Nr. 08</i></span></button></li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- 3b. Instagram-Wand -->
+    <section class="insta" id="instagram" aria-labelledby="insta-titel">
+      <div class="wrap">
+        <h2 id="insta-titel" class="big"><span class="thin">Mehr davon auf</span> <b>Instagram.</b></h2>
+        <ul class="insta__grid">
+          <li><a href="https://www.instagram.com/barbershop_aslan/" rel="noopener" aria-label="Haarschnitt auf Instagram ansehen"><img src="media/farbe/fotos/fade-30.webp" alt="Kurzer Schnitt mit Bart, Frontansicht." width="394" height="526" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://www.instagram.com/barbershop_aslan/" rel="noopener" aria-label="Haarschnitt auf Instagram ansehen"><img src="media/farbe/fotos/fade-31.webp" alt="Locken oben, Fade an den Seiten." width="394" height="526" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://www.instagram.com/barbershop_aslan/" rel="noopener" aria-label="Haarschnitt auf Instagram ansehen"><img src="media/farbe/fotos/fade-38.webp" alt="Kurzer Schnitt mit Bart, Seitenansicht." width="394" height="526" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://www.instagram.com/barbershop_aslan/" rel="noopener" aria-label="Haarschnitt auf Instagram ansehen"><img src="media/farbe/fotos/fade-64.webp" alt="Fade mit kurzem Deckhaar, Seitenansicht." width="394" height="526" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://www.instagram.com/barbershop_aslan/" rel="noopener" aria-label="Haarschnitt auf Instagram ansehen"><img src="media/farbe/fotos/fade-20.webp" alt="Fade mit Linie, Seitenansicht." width="394" height="526" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://www.instagram.com/barbershop_aslan/" rel="noopener" aria-label="Haarschnitt auf Instagram ansehen"><img src="media/farbe/fotos/fade-63.webp" alt="Haarschnitt im Laden, Seitenansicht." width="394" height="526" loading="lazy" decoding="async"></a></li>
+        </ul>
+        <a class="btn btn--gold" href="https://www.instagram.com/barbershop_aslan/" rel="noopener" data-magnet><span>Mehr auf Instagram</span></a>
+      </div>
+    </section>
+
+    <!-- 4. Story: Reel läuft mit dem Scrollen -->
+    <section class="story" id="story" aria-label="Der Haarschnitt im Clip">
+      <div class="story__stage">
+        <div class="story__frames">
+          <video class="story__video" src="media/farbe/clips/reel-scrub.mp4" poster="media/farbe/stills/reel-poster.jpg" muted playsinline preload="none" aria-label="Clip: Taper Fade, Nacken und Hinterkopf"></video>
+          <span class="story__shade" aria-hidden="true"></span>
+        </div>
+        <p class="story__words">
+          <span class="sw">Taper.</span>
+          <span class="sw">Fade.</span>
+          <span class="sw">Nacken.</span>
+          <span class="sw">Fertig.</span>
+        </p>
+        <div class="story__bar" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
+    <!-- 5. Lounge -->
+    <section class="lounge" id="lounge" aria-labelledby="lounge-titel">
+      <div class="wrap lounge__in">
+        <h2 id="lounge-titel" class="big"><span class="thin">Leder, Holz,</span> <b>ein Platz zum Ankommen.</b></h2>
+        <figure class="lounge__a" data-speed="0.08"><img src="media/farbe/stills/sofa.jpg" width="1120" height="630" alt="Wartebereich mit Chesterfield-Sofa, Tisch und Fenster." loading="lazy"></figure>
+        <figure class="lounge__b" data-speed="0.18"><img src="media/farbe/stills/logo-schild.jpg" width="1120" height="630" alt="Rundes Holzschild mit dem Löwen-Logo an der Wand." loading="lazy"></figure>
+        <figure class="lounge__c" data-speed="0.12"><img src="media/farbe/stills/uhr.jpg" width="1120" height="630" alt="Wanduhr an einer Wand mit Rautenmuster." loading="lazy"></figure>
+      </div>
+    </section>
+
+    <!-- 6. Werkzeug -->
+    <section class="tool" id="werkzeug" aria-labelledby="tool-titel">
+      <div class="wrap tool__in">
+        <h2 id="tool-titel" class="big"><span class="thin">Schere, Messer,</span> <b>Maschine.</b></h2>
+        <figure class="tool__a" data-speed="0.1"><img src="media/farbe/stills/scheren-reihe.jpg" width="1120" height="630" alt="Scheren und Kämme in einer Reihe auf dem Arbeitsplatz." loading="lazy"></figure>
+        <figure class="tool__b" data-speed="0.2"><img src="media/farbe/stills/scheren-ablage.jpg" width="1120" height="630" alt="Haarschneidemaschine am Hinterkopf." loading="lazy"></figure>
+        <figure class="tool__c" data-speed="0.14"><img src="media/farbe/stills/maschinen-matte.jpg" width="1120" height="630" alt="Maschine am Nacken, Nahaufnahme." loading="lazy"></figure>
+      </div>
+    </section>
+
+    <!-- 7. Preise: helle Seite, jeder Schnitt hat eine Nummer -->
+    <section class="nummer" id="preise" tabindex="-1" aria-labelledby="preise-titel">
+      <div class="wrap nummer__in">
+        <h2 id="preise-titel" class="big"><span class="thin">Jeder Schnitt hat</span> <b>eine Nummer.</b></h2>
+        <div class="nummer__obj" aria-hidden="true">
+          <img class="tl is-on" data-tool="maschine" src="media/farbe/werkzeug/maschine-rot.webp" alt="Rote Haarschneidemaschine auf dem Arbeitsplatz" width="568" height="710" loading="lazy">
+          <img class="tl" data-tool="schere" src="media/farbe/werkzeug/schere.webp" alt="Schere und Rasiermesser auf der Ablage" width="568" height="710" loading="lazy">
+          <img class="tl" data-tool="wachs" src="media/farbe/werkzeug/wachs.webp" alt="Wachswärmer im Laden" width="568" height="710" loading="lazy">
+          <img class="tl" data-tool="matte" src="media/farbe/werkzeug/matte.webp" alt="Maschine und Zubehör auf der Matte" width="568" height="710" loading="lazy">
+          <img class="tl" data-tool="tuch" src="media/farbe/werkzeug/tuch.webp" alt="Kunde mit Nackentuch vor dem Schnitt" width="568" height="710" loading="lazy">
+        </div>
+        <ol class="nummer__list" id="preisliste">
+          <li data-name="Haarschnitt" data-price="ab 30.–" data-tool="maschine"><button type="button" class="row"><span class="no">#0</span><span class="nm">Haarschnitt</span><span class="pr"><small>ab</small> 30.–</span></button></li>
+          <li data-name="Bartrasur" data-price="ab 17.–" data-tool="schere"><button type="button" class="row"><span class="no">#1</span><span class="nm">Bartrasur</span><span class="pr"><small>ab</small> 17.–</span></button></li>
+          <li data-name="Kinder bis 12" data-price="25.–" data-tool="schere"><button type="button" class="row"><span class="no">#2</span><span class="nm">Kinder <small>bis 12</small></span><span class="pr">25.–</span></button></li>
+          <li data-name="Waxing" data-price="10.–" data-tool="wachs"><button type="button" class="row"><span class="no">#3</span><span class="nm">Waxing</span><span class="pr">10.–</span></button></li>
+          <li data-name="Peeling" data-price="10.–" data-tool="matte"><button type="button" class="row"><span class="no">#4</span><span class="nm">Peeling</span><span class="pr">10.–</span></button></li>
+          <li data-name="Waschen" data-price="5.–" data-tool="tuch"><button type="button" class="row"><span class="no">#5</span><span class="nm">Waschen</span><span class="pr">5.–</span></button></li>
+        </ol>
+        <p class="nummer__note">Preise in Franken, laut barbershop-aslan.ch</p>
+        <a class="btn btn--dark" href="#termin" data-magnet><span>Termin</span></a>
+      </div>
+    </section>
+
+    <!-- 8. Termin -->
+    <section class="book" id="termin" tabindex="-1" aria-labelledby="termin-titel">
+      <img class="book__bg" src="media/farbe/stills/sofa.jpg" alt="" loading="lazy">
+      <span class="book__shade" aria-hidden="true"></span>
+      <div class="glass" data-tilt-card>
+        <h2 id="termin-titel" class="glass__title">Termin</h2>
+        <p class="glass__intro">Wählen Sie Leistung und Zeit, dann rufen Sie uns an. Wir bestätigen Ihren Termin.</p>
+        <p class="glass__walk">Auch ohne Voranmeldung. Oder gleich anrufen: <a href="tel:+41449400050">044 940 00 50</a> · <a href="tel:+41786010101">078 601 01 01</a></p>
+        <ol class="steps-nav" aria-label="Schritte">
+          <li class="is-on">Leistung</li>
+          <li>Tag</li>
+          <li>Uhrzeit</li>
+        </ol>
+        <form class="wizard" id="wunsch" onsubmit="return false">
+          <fieldset class="step is-active" data-step="1"><legend class="sr">Leistung wählen</legend><div class="opts" id="opt-leistung"></div></fieldset>
+          <fieldset class="step" data-step="2" disabled><legend class="sr">Tag wählen</legend><div class="opts" id="opt-tag"></div></fieldset>
+          <fieldset class="step" data-step="3" disabled><legend class="sr">Uhrzeit wählen</legend><p class="step__hint" id="hint-zeit"></p><div class="slots" id="opt-zeit"></div></fieldset>
+          <div class="result step" id="ergebnis" data-step="4" hidden>
+            <p class="result__wish" id="wunsch-text"></p>
+            <a class="btn btn--gold btn--full" href="tel:+41449400050" data-magnet><span>Jetzt anrufen</span><span class="btn__num">044 940 00 50</span></a>
+            <a class="btn btn--line btn--full" href="tel:+41786010101"><span>Oder</span><span class="btn__num">078 601 01 01</span></a>
+            <p class="result__note">Hier wird nichts gebucht, gespeichert oder gesendet. Der Termin gilt erst nach der Bestätigung am Telefon.</p>
+          </div>
+        </form>
+        <button class="back" type="button" id="zurueck" hidden>Zurück</button>
+      </div>
+      <div class="soon">
+        <p class="soon__tag">bald</p>
+        <h3 class="soon__title">Online-Termin buchen</h3>
+        <p class="soon__text">Platzhalter: Hier könnte später die Online-Buchung stehen. Bis dahin gilt: anrufen oder vorbeikommen.</p>
+        <button class="btn btn--line" type="button" disabled aria-disabled="true"><span>Noch nicht aktiv</span></button>
+      </div>
+    </section>
+
+    <!-- 9. Besuch -->
+    <section class="visit" id="besuch" tabindex="-1" aria-labelledby="besuch-titel">
+      <div class="wrap visit__grid">
+        <figure class="visit__photo"><img src="media/farbe/stills/fassade-1.jpg" width="1120" height="630" alt="Fassade von Barbershop Aslan an der Freiestrasse 12 in Uster, Eingang mit Ballonbogen." loading="lazy"></figure>
+        <div class="visit__head">
+          <h2 id="besuch-titel" class="big"><span class="thin">Auch</span> <b>ohne Termin.</b></h2>
+          <p class="status" data-status role="status"></p>
+        </div>
+        <dl class="hours" id="zeiten">
+          <div data-day="1"><dt>Montag</dt><dd>10:00 – 19:00</dd></div>
+          <div data-day="2"><dt>Dienstag</dt><dd>10:00 – 19:00</dd></div>
+          <div data-day="3"><dt>Mittwoch</dt><dd>10:00 – 19:00</dd></div>
+          <div data-day="4"><dt>Donnerstag</dt><dd>10:00 – 19:00</dd></div>
+          <div data-day="5"><dt>Freitag</dt><dd>10:00 – 19:00</dd></div>
+          <div data-day="6"><dt>Samstag</dt><dd>09:00 – 16:00</dd></div>
+          <div data-day="0"><dt>Sonntag</dt><dd>geschlossen</dd></div>
+        </dl>
+        <div class="visit__where">
+          <address>Freiestrasse 12<br>8610 Uster</address>
+          <p class="visit__text">Spontan vorbeikommen ist möglich. Mit Termin vermeiden Sie Wartezeit.</p>
+          <div class="visit__actions">
+            <a class="btn btn--gold" href="https://www.google.com/maps/search/?api=1&amp;query=Freiestrasse+12+8610+Uster" rel="noopener" data-magnet><span>Route anzeigen</span></a>
+            <a class="btn btn--line" href="tel:+41449400050" data-magnet><span>044 940 00 50</span></a>
+            <a class="btn btn--line" href="tel:+41786010101" data-magnet><span>078 601 01 01</span></a>
+          </div>
+        </div>
+        <div class="visit__map" id="karte">
+          <div class="map__ph">
+            <p class="map__addr">Freiestrasse 12, 8610 Uster</p>
+            <button class="btn btn--gold" type="button" id="karteLaden"><span>Karte laden</span></button>
+            <p class="map__note">Beim Laden werden Daten an Google übertragen (Google Maps). Erst nach dem Tippen.</p>
+          </div>
+        </div>
+        <p class="visit__reviews"><a href="https://www.google.com/maps/search/?api=1&amp;query=Barbershop+Aslan+Freiestrasse+12+8610+Uster" rel="noopener">Bewertungen auf Google ansehen</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Immer sichtbar auf dem Handy -->
+  <div class="dock" role="group" aria-label="Schnellkontakt">
+    <a class="dock__call" href="tel:+41449400050">Anrufen</a>
+    <a class="dock__wa" href="https://wa.me/41786010101" rel="noopener">WhatsApp</a>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <p class="foot__mark">ASLAN</p>
+      <p class="foot__addr">Aslan Barbershop<br>Freiestrasse 12, 8610 Uster<br>
+        <a href="tel:+41449400050">+41 44 940 00 50</a> · <a href="tel:+41786010101">+41 78 601 01 01</a><br>
+        <a href="https://www.instagram.com/barbershop_aslan/" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/barbershopaslan/" rel="noopener">Facebook</a><br>
+        <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+      <p class="foot__note"><strong>Designkonzept, kein offizieller Auftritt von Aslan Barbershop.</strong>
+        Adresse, Telefon, Öffnungszeiten, Leistungen und Preise stammen von barbershop-aslan.ch (Stand 16. Dezember 2026).
+        Fotos, Clips und Logo stammen aus dem Instagram-Profil barbershop_aslan und dienen nur der internen Demo, sie sind für einen einheitlichen warmen Farblook bearbeitet. Vor einer Veröffentlichung braucht es die Erlaubnis von Aslan (und des Filmers). Es wurde nichts veröffentlicht.</p>
+      <p class="foot__note">3D-Modell «Seated Lion» von <a href="https://skfb.ly/69Ksx" rel="noopener">Rigsters</a>, Lizenz <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, für die Darstellung eingefärbt.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

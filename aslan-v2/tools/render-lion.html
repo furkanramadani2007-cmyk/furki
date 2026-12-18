@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Löwe vorrendern</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body>
+<!-- Rendert die Kamerafahrt um den Bronze-Löwen. Aufruf: render-lion.html?w=1280&h=720&mode=desktop
+     Für jede Bildnummer: window.setFrame(t) mit t von 0 bis 1, danach das Canvas als PNG sichern (tools/render-lion.js). -->
+<script type="module">
+import * as THREE from '../vendor/three.module.js';
+import { GLTFLoader } from '../vendor/GLTFLoader.js';
+import { MeshoptDecoder } from '../vendor/meshopt_decoder.module.js';
+import { RGBELoader } from './RGBELoader.js';
+
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 1280, H = +q.get('h') || 720, mode = q.get('mode') || 'desktop';
+const patina = +(q.get('patina') ?? 0.86);   // 1 = Originalfarbe der Textur, kleiner = dunkler
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x000000);
+scene.fog = new THREE.Fog(0x000000, 9, 20);
+
+/* Studio-HDRI (Poly Haven «Venice Sunset», CC0) nur für die Spiegelung, gedämpft */
+const pm = new THREE.PMREMGenerator(renderer);
+const hdr = await new RGBELoader().loadAsync('venice_sunset_1k.hdr');
+scene.environment = pm.fromEquirectangular(hdr).texture; hdr.dispose();
+scene.environmentIntensity = +(q.get('env') ?? 0.9);
+
+const camera = new THREE.PerspectiveCamera(mode === 'handy' ? 34 : 28, W / H, 0.1, 60);
+
+/* Löwe */
+const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+const gltf = await loader.loadAsync('../models/loewe.glb');
+const obj = gltf.scene;
+const box = new THREE.Box3().setFromObject(obj), s = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+const k = 2.9 / Math.max(s.x, s.y, s.z);
+obj.scale.setScalar(k); obj.position.sub(c.multiplyScalar(k));
+const lion = new THREE.Group(); lion.add(obj); scene.add(lion);
+lion.rotation.y = 0.55;
+const bottom = new THREE.Box3().setFromObject(lion).min.y;   // Unterkante des Sockels: darüber blendet der Löwe aus dem Dunkeln ein                     // Blickrichtung wie in der Seite
+obj.traverse((o) => {
+  if (!o.isMesh) return;
+  o.castShadow = true; o.receiveShadow = true;
+  const m = o.material;
+  m.color.setRGB(patina * 1.0, patina * 0.80, patina * 0.60);   // warme Bronze-Tönung der Originaltextur (braun, nicht gelb), dunkle Patina
+  m.metalness = +(q.get('metal') ?? 0.9); m.roughness = +(q.get('rough') ?? 0.45);
+  m.envMapIntensity = 1.0;
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uFade = { value: new THREE.Vector2(bottom + 0.12, bottom + 0.85) };
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWPos;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWPos;\nuniform vec2 uFade;').replace('#include <dithering_fragment>', 'gl_FragColor.rgb *= smoothstep(uFade.x, uFade.y, vWPos.y);\n#include <dithering_fragment>');
+  };
+  m.needsUpdate = true;
+});
+
+/* Licht: warmer Spot von oben-vorne, schwaches Rim-Light von hinten, sonst dunkel */
+const key = new THREE.SpotLight(0xffbb78, +(q.get('key') ?? 700), 0, +(q.get('cone') ?? 0.3), 1.0, 1.6);
+key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0004;
+scene.add(key, key.target);
+const fill = new THREE.SpotLight(0xffc99a, 0, 0, 0.35, 1.0, 1.4); scene.add(fill, fill.target);
+const rim = new THREE.DirectionalLight(0xc8d6ff, 1.6); scene.add(rim);
+const facing = new THREE.Vector3(-Math.cos(0.55), 0, Math.sin(0.55)); // wohin der Löwe blickt
+
+window.setFrame = (t) => {
+  const e = t * t * (3 - 2 * t);
+  /* Halbkreis: Start schräg links vom Löwen, Ende genau vor ihm (er blickt in die Kamera) */
+  const base = Math.atan2(facing.x, facing.z);
+  const sign = +(q.get('side') ?? 1);
+  const ang = base + sign * (1 - e) * Math.PI * 0.42;
+  const R = mode === 'handy' ? 9.2 - 2.4 * e : 7.0;
+  const cy = 1.5 - e * 0.15;
+  camera.position.set(Math.sin(ang) * R, cy, Math.cos(ang) * R);
+  camera.lookAt(0, mode === 'handy' ? 0.15 : 0.1, 0);
+  /* Zum Schluss mehr Licht aufs Gesicht: Fülllicht von der Kamera aus, wächst mit der Fahrt */
+  fill.position.set(Math.sin(ang - 0.25) * 6.5, 3.2, Math.cos(ang - 0.25) * 6.5);
+  fill.target.position.set(0, 1.0, 0); fill.intensity = e * e * 170;
+  /* Spot hängt an der Kamera, leicht höher und seitlich: warm von oben-vorne */
+  key.position.set(Math.sin(ang + 0.45) * 6, 7.8, Math.cos(ang + 0.45) * 6);
+  key.target.position.set(0, 0.95, 0);
+  rim.position.set(-Math.sin(ang) * 6, 4, -Math.cos(ang) * 6);
+  renderer.render(scene, camera);
+};
+window.setFrame(+(q.get('t') ?? 1));
+window.__ready = true;
+</script>
+</body></html>
