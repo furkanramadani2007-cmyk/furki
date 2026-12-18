@@ -69,16 +69,21 @@ window.setFrame = (t) => {
   /* Halbkreis: Start schräg links vom Löwen, Ende genau vor ihm (er blickt in die Kamera) */
   const base = Math.atan2(facing.x, facing.z);
   const sign = +(q.get('side') ?? 1);
-  const ang = base + sign * (1 - e) * Math.PI * 0.42;
-  const R = mode === 'handy' ? 9.2 - 2.4 * e : 7.0;
-  const cy = 1.5 - e * 0.15;
+  const ang = q.get('licht') === '1' ? base : base + sign * (1 - e) * Math.PI * 0.42;
+  const licht = q.get('licht') === '1';   // Löwe steht still frontal, nur das Licht wandert, langsamer Zoom 100 -> 110 %
+  const Rend = mode === 'handy' ? 6.8 : 7.0;
+  const R = licht ? Rend * 1.1 / (1 + 0.1 * t) : (mode === 'handy' ? 9.2 - 2.4 * e : 7.0);
+  const cy = licht ? 1.35 : 1.5 - e * 0.15;
   camera.position.set(Math.sin(ang) * R, cy, Math.cos(ang) * R);
   camera.lookAt(0, mode === 'handy' ? 0.15 : 0.1, 0);
   /* Zum Schluss mehr Licht aufs Gesicht: Fülllicht von der Kamera aus, wächst mit der Fahrt */
   fill.position.set(Math.sin(ang - 0.25) * 6.5, 3.2, Math.cos(ang - 0.25) * 6.5);
   fill.target.position.set(0, 1.0, 0); fill.intensity = e * e * +(q.get("fill") ?? 170);
   /* Spot hängt an der Kamera, leicht höher und seitlich: warm von oben-vorne */
-  key.position.set(Math.sin(ang + 0.45) * 6, 7.8, Math.cos(ang + 0.45) * 6);
+  const ks = q.get('licht') === '1' ? +(q.get('kdir') ?? 1) : 0;
+  const ka = ang + 0.45 * (1 - 0.7 * ks * e) + ks * (1 - e) * 1.5;
+  key.position.set(Math.sin(ka) * 6, 7.8 + ks * (1 - e) * 1.5, Math.cos(ka) * 6);
+  if (ks) key.intensity = (+(q.get('key') ?? 700)) * (0.3 + 0.7 * e);
   key.target.position.set(0, 0.95, 0);
   rim.position.set(-Math.sin(ang) * 6, 4, -Math.cos(ang) * 6);
   renderer.render(scene, camera);
