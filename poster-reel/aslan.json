@@ -1,41 +1,240 @@
 {
-  "titel": "Aslan Barbershop – Poster-Reel (Test)",
-  "bpm": 120,
-  "fps": 30,
-  "gold": "#C9A24B",
-  "audio": "audio/beat.wav",
-  "hinweis": "Je Beat: length = Schläge (4 = 2 s bei 120 bpm). at = Schlag, auf dem das Element hart einsetzt. runs = [Text, Gewicht thin|bold].",
-  "beats": [
-    {"length":4,"bg":"paper","items":[
-      {"type":"sun","x":780,"y":560,"d":1000,"at":0},
-      {"type":"img","src":"assets/aslan/kopf-nacken.png","x":430,"y":1060,"w":800,"ratio":1.48,"rot":-3,"at":0},
-      {"type":"text","runs":[["Je","thin"],["der","bold"]],"x":50,"y":1480,"size":330,"at":2,"anim":"up"}
-    ]},
-    {"length":4,"bg":"ink","items":[
-      {"type":"sun","x":250,"y":1500,"d":560,"at":0},
-      {"type":"img","src":"assets/aslan/werkzeug-schere.png","x":690,"y":640,"w":720,"ratio":1.14,"rot":9,"at":0},
-      {"type":"text","runs":[["Schnitt","bold"]],"x":40,"y":1100,"size":300,"color":"paper","at":2,"anim":"up"}
-    ]},
-    {"length":4,"bg":"paper","items":[
-      {"type":"sun","x":250,"y":520,"d":420,"at":0},
-      {"type":"img","src":"assets/aslan/kopf-bart.png","x":600,"y":1280,"w":860,"ratio":1.257,"rot":4,"at":0},
-      {"type":"text","runs":[["erzählt","thin"]],"x":30,"y":300,"size":310,"at":2,"anim":"up"}
-    ]},
-    {"length":4,"bg":"ink","items":[
-      {"type":"sun","x":540,"y":1040,"d":1400,"at":0},
-      {"type":"img","src":"assets/aslan/kopf-seite.png","x":600,"y":1230,"w":700,"ratio":1.4,"rot":-4,"at":0},
-      {"type":"text","runs":[["eine","thin"]],"x":40,"y":260,"size":560,"color":"paper","at":2,"anim":"up"}
-    ]},
-    {"length":4,"bg":"paper","items":[
-      {"type":"img","src":"assets/aslan/kopf-profil.png","x":330,"y":1000,"w":640,"ratio":1.25,"rot":-3,"at":0},
-      {"type":"sun","x":820,"y":560,"d":360,"at":0},
-      {"type":"img","src":"assets/aslan/werkzeug-maschine.png","x":770,"y":1120,"w":520,"ratio":0.82,"rot":6,"at":1},
-      {"type":"text","runs":[["Ge","thin"],["schichte.","bold"]],"x":30,"y":1450,"size":205,"at":2,"anim":"up"}
-    ]},
-    {"length":4,"bg":"ink","items":[
-      {"type":"sun","x":540,"y":820,"d":1000,"at":0},
-      {"type":"img","src":"assets/aslan/logo-linie.png","x":540,"y":820,"w":520,"ratio":1.1,"flat":true,"at":1},
-      {"type":"text","runs":[["ASLAN.","bold"]],"x":40,"y":1480,"size":300,"color":"paper","at":2,"anim":"up"}
-    ]}
-  ]
+ "titel": "Aslan Barbershop – Poster-Reel (Test)",
+ "bpm": 120,
+ "fps": 30,
+ "gold": "#C9A24B",
+ "audio": "audio/beat.wav",
+ "hinweis": "Je Beat: length = Schläge (4 = 2 s bei 120 bpm). at = Schlag, auf dem das Element hart einsetzt. runs = [Text, Gewicht thin|bold].",
+ "beats": [
+  {
+   "length": 4,
+   "bg": "paper",
+   "items": [
+    {
+     "type": "sun",
+     "x": 780,
+     "y": 560,
+     "d": 1000,
+     "at": 0
+    },
+    {
+     "type": "img",
+     "src": "assets/aslan/kopf-nacken.png",
+     "x": 430,
+     "y": 1060,
+     "w": 800,
+     "rot": -3,
+     "at": 0
+    },
+    {
+     "type": "text",
+     "runs": [
+      [
+       "Je",
+       "thin"
+      ],
+      [
+       "der",
+       "bold"
+      ]
+     ],
+     "x": 50,
+     "y": 1480,
+     "size": 330,
+     "at": 2,
+     "anim": "up"
+    }
+   ]
+  },
+  {
+   "length": 4,
+   "bg": "ink",
+   "items": [
+    {
+     "type": "sun",
+     "x": 250,
+     "y": 1500,
+     "d": 560,
+     "at": 0
+    },
+    {
+     "type": "img",
+     "src": "assets/aslan/werkzeug-schere.png",
+     "x": 690,
+     "y": 640,
+     "w": 720,
+     "rot": 9,
+     "at": 0
+    },
+    {
+     "type": "text",
+     "runs": [
+      [
+       "Schnitt",
+       "bold"
+      ]
+     ],
+     "x": 40,
+     "y": 1100,
+     "size": 300,
+     "color": "paper",
+     "at": 2,
+     "anim": "up"
+    }
+   ]
+  },
+  {
+   "length": 4,
+   "bg": "paper",
+   "items": [
+    {
+     "type": "sun",
+     "x": 250,
+     "y": 520,
+     "d": 420,
+     "at": 0
+    },
+    {
+     "type": "img",
+     "src": "assets/aslan/kopf-frontal.png",
+     "x": 640,
+     "y": 1330,
+     "w": 760,
+     "rot": 3,
+     "at": 0
+    },
+    {
+     "type": "text",
+     "runs": [
+      [
+       "erzählt",
+       "thin"
+      ]
+     ],
+     "x": 30,
+     "y": 300,
+     "size": 310,
+     "at": 2,
+     "anim": "up"
+    }
+   ]
+  },
+  {
+   "length": 4,
+   "bg": "ink",
+   "items": [
+    {
+     "type": "sun",
+     "x": 540,
+     "y": 1040,
+     "d": 1400,
+     "at": 0
+    },
+    {
+     "type": "img",
+     "src": "assets/aslan/kopf-seite.png",
+     "x": 600,
+     "y": 1230,
+     "w": 700,
+     "rot": -4,
+     "at": 0
+    },
+    {
+     "type": "text",
+     "runs": [
+      [
+       "eine",
+       "thin"
+      ]
+     ],
+     "x": 40,
+     "y": 260,
+     "size": 560,
+     "color": "paper",
+     "at": 2,
+     "anim": "up"
+    }
+   ]
+  },
+  {
+   "length": 4,
+   "bg": "paper",
+   "items": [
+    {
+     "type": "img",
+     "src": "assets/aslan/kopf-profil.png",
+     "x": 330,
+     "y": 1000,
+     "w": 640,
+     "rot": -3,
+     "at": 0
+    },
+    {
+     "type": "sun",
+     "x": 820,
+     "y": 560,
+     "d": 360,
+     "at": 0
+    },
+    {
+     "type": "img",
+     "src": "assets/aslan/werkzeug-maschine.png",
+     "x": 770,
+     "y": 1120,
+     "w": 520,
+     "rot": 6,
+     "at": 1
+    },
+    {
+     "type": "text",
+     "runs": [
+      [
+       "Ge",
+       "thin"
+      ],
+      [
+       "schichte.",
+       "bold"
+      ]
+     ],
+     "x": 30,
+     "y": 1450,
+     "size": 205,
+     "at": 2,
+     "anim": "up"
+    }
+   ]
+  },
+  {
+   "length": 4,
+   "bg": "ink",
+   "items": [
+    {
+     "type": "img",
+     "src": "assets/aslan/logo-weiss.png",
+     "x": 540,
+     "y": 700,
+     "w": 560,
+     "flat": false,
+     "noshadow": true,
+     "at": 0
+    },
+    {
+     "type": "text",
+     "runs": [
+      [
+       "ASLAN.",
+       "bold"
+      ]
+     ],
+     "x": 70,
+     "y": 1180,
+     "size": 235,
+     "color": "paper",
+     "at": 2,
+     "anim": "up"
+    }
+   ]
+  }
+ ]
 }

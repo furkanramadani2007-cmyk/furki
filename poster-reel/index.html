@@ -33,7 +33,7 @@ async function init(url){
 function itemHTML(it,idx,bi){
  const st=`left:${it.x}px;top:${it.y}px;`;
  if(it.type==='sun')return `<div class="it sun" style="${st}width:${it.d}px;height:${it.d}px;margin:${-it.d/2}px 0 0 ${-it.d/2}px"></div>`;
- if(it.type==='img'){const w=it.w;return `<div class="it" style="${st}width:${w}px;margin-left:${-w/2}px;margin-top:${-w*(it.ratio||1)/2}px"><img src="${it.src}"${it.flat?' style="filter:brightness(0) drop-shadow(0 0 0 #000)"':''}></div>`}
+ if(it.type==='img'){const w=it.w;return `<div class="it" style="${st}width:${w}px;translate:-50% -50%"><img src="${it.src}"${it.flat?' style="filter:brightness(0) invert(1)"':it.noshadow?' style="filter:none"':''}></div>`}
  // Text: runs = [["Je","thin"],["der","bold"]]
  const runs=it.runs||[[it.text,it.weight||'bold']];
  const inner=runs.map(([t,w])=>`<span class="${w}">${t}</span>`).join('');
