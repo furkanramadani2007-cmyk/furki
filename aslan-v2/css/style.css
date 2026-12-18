@@ -471,3 +471,10 @@ b { font-weight: 800; }
 @media (min-width: 56rem) { .film__title { font-size: 27vw; } .nk__cap { font-size: 1rem; } }
 .film__title { font-size: 30.5vw; }
 @media (min-width: 56rem) { .film__title { font-size: 27vw; } }
+
+/* Werkzeug-Fotos statt Zeichnungen */
+.nummer__obj .tl { height: 100%; width: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; box-shadow: 0 28px 40px -18px rgb(0 0 0 / .55), 0 6px 14px rgb(0 0 0 / .25); }
+.nummer__obj .tl.is-on { transform: rotate(-2deg); }
+@keyframes schweben { from { translate: 0 0; } to { translate: 0 -10px; } }
+.motion .nummer__obj .tl.is-on { animation: schweben 3.2s ease-in-out infinite alternate; }
+.book__bg { filter: blur(10px) saturate(.9) brightness(.5); }
