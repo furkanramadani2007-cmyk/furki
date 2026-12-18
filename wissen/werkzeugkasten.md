@@ -99,6 +99,7 @@ Im Repo selbst ist **kein** MCP-Server eingetragen (keine `.mcp.json`). Verbindu
 | OpenWhispr/openwhispr | Sprache zu Text | ja | MIT | abgelehnt | nicht nötig |
 | lemomo-ai/lemo-opuscar | Film-Stile aus Code | ja | Code MIT, Stile CC BY-NC | abgelehnt (für Kunden) | nur nicht-kommerziell; bleibt nur als interne Vorlage in `hoodbarber-reel/` |
 | elementalsouls/Claude-BugHunter | Hacking-Tools | ja | MIT | abgelehnt | nicht verwenden |
+| Poster-/Collage-Reels mit Freistellern (Köpfe, Papierkanten, Gold-Kreis, rembg) | Reel-Stil | ja | – | **ABGELEHNT** (18.12.2026) | Test mit Aslan wirkte tot und nach KI. Nie wieder vorschlagen oder bauen. rembg bleibt installiert, aber nur für Werkzeug-Fotos, nicht für Köpfe/Personen |
 
 ## Sicherheitscheck (17.12.2026)
 
