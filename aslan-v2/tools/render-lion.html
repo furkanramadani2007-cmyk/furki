@@ -76,7 +76,7 @@ window.setFrame = (t) => {
   camera.lookAt(0, mode === 'handy' ? 0.15 : 0.1, 0);
   /* Zum Schluss mehr Licht aufs Gesicht: Fülllicht von der Kamera aus, wächst mit der Fahrt */
   fill.position.set(Math.sin(ang - 0.25) * 6.5, 3.2, Math.cos(ang - 0.25) * 6.5);
-  fill.target.position.set(0, 1.0, 0); fill.intensity = e * e * 170;
+  fill.target.position.set(0, 1.0, 0); fill.intensity = e * e * +(q.get("fill") ?? 170);
   /* Spot hängt an der Kamera, leicht höher und seitlich: warm von oben-vorne */
   key.position.set(Math.sin(ang + 0.45) * 6, 7.8, Math.cos(ang + 0.45) * 6);
   key.target.position.set(0, 0.95, 0);
