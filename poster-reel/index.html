@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@100,200,800,900&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Cabinet Grotesk","Helvetica Neue",Arial,sans-serif}
+#stage.paper{background:#ECE9E3}#stage.ink{background:#0E0E0E}
+.grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.35}
+.ink .grain{mix-blend-mode:screen;opacity:.12}
+.it{position:absolute;transform-origin:50% 50%;white-space:nowrap;line-height:.82}
+.it img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.15) drop-shadow(6px 10px 8px rgba(0,0,0,.38))}
+.ink .it img{filter:grayscale(1) contrast(1.1) drop-shadow(4px 8px 10px rgba(0,0,0,.7))}
+.thin{font-weight:100}.bold{font-weight:900}
+.sun{border-radius:50%;background:var(--gold)}
+</style></head><body>
+<div id="stage"><svg class="grain" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .5 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg><div id="layer"></div></div>
+<script>
+// Vorlage: alles kommt aus config.json. renderFrame(t) zeichnet Sekunde t (Zufall ist fest, Bilder sind exakt reproduzierbar).
+let CFG,BEAT,FPS;
+const COL=c=>({ink:'#0E0E0E',paper:'#ECE9E3',gold:CFG.gold})[c]||c;
+const rnd=s=>{const x=Math.sin(s*127.1)*43758.5453;return x-Math.floor(x)};
+async function init(url){
+ CFG=await (await fetch(url)).json();BEAT=60/CFG.bpm;FPS=CFG.fps||30;
+ CFG.beats.forEach((b,i)=>{b.start=i?CFG.beats[i-1].end:0;b.end=b.start+b.length*BEAT});
+ CFG.duration=CFG.beats.at(-1).end;
+ const imgs=[...new Set(CFG.beats.flatMap(b=>b.items.filter(i=>i.src).map(i=>i.src)))];
+ await Promise.all(imgs.map(s=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=s})));
+ await document.fonts.ready;
+ document.fonts.load('900 100px "Cabinet Grotesk"');document.fonts.load('100 100px "Cabinet Grotesk"');
+ await document.fonts.ready;
+}
+function itemHTML(it,idx,bi){
+ const st=`left:${it.x}px;top:${it.y}px;`;
+ if(it.type==='sun')return `<div class="it sun" style="${st}width:${it.d}px;height:${it.d}px;margin:${-it.d/2}px 0 0 ${-it.d/2}px"></div>`;
+ if(it.type==='img'){const w=it.w;return `<div class="it" style="${st}width:${w}px;margin-left:${-w/2}px;margin-top:${-w*(it.ratio||1)/2}px"><img src="${it.src}"${it.flat?' style="filter:brightness(0) drop-shadow(0 0 0 #000)"':''}></div>`}
+ // Text: runs = [["Je","thin"],["der","bold"]]
+ const runs=it.runs||[[it.text,it.weight||'bold']];
+ const inner=runs.map(([t,w])=>`<span class="${w}">${t}</span>`).join('');
+ return `<div class="it" style="${st}font-size:${it.size}px;color:${COL(it.color||'ink')};transform-origin:0 50%;letter-spacing:${it.track||-0.02}em;text-align:${it.align||'left'}">${inner}</div>`;
+}
+function renderFrame(t){
+ t=Math.min(t,CFG.duration-1e-4);
+ const bi=CFG.beats.findIndex(b=>t>=b.start&&t<b.end),b=CFG.beats[bi];
+ const st=document.getElementById('stage');st.className=b.bg;st.style.setProperty('--gold',CFG.gold);
+ const L=document.getElementById('layer');L.innerHTML='';
+ // Papier-Takt: Bewegung in 12 Bildern pro Sekunde (Stop-Motion-Gefühl)
+ const tt=Math.floor((t-b.start)*12)/12;
+ b.items.forEach((it,k)=>{
+  const at=(it.at||0)*BEAT;if(tt<at)return;
+  const age=tt-at,pop=Math.min(1,age/.18),e=1-Math.pow(1-pop,3);
+  const w=document.createElement('div');w.innerHTML=itemHTML(it,k,bi);const el=w.firstChild;
+  const rot=(it.rot||0)+(rnd(bi*10+k)-.5)*(pop<1?0:0)+Math.sin(age*3+k)*0.4;
+  const dy=(it.anim==='up'?(1-e)*80:0),sc=it.type==='sun'?.82+.18*e:.9+.1*e;
+  el.style.transform=`translate(${it.dx||0}px,${dy}px) rotate(${rot}deg) scale(${sc})`;
+  el.style.opacity=Math.min(1,pop*2.5);
+  // langsame Drift = Papier schwebt leicht
+  el.style.left=(parseFloat(el.style.left)+(it.drift||0)*age)+'px';
+  L.appendChild(el);
+ });
+ window.__t=t;
+}
+window.init=init;window.renderFrame=renderFrame;
+</script></body></html>
