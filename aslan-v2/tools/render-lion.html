@@ -12,7 +12,7 @@ import { RGBELoader } from './RGBELoader.js';
 
 const q = new URLSearchParams(location.search);
 const W = +q.get('w') || 1280, H = +q.get('h') || 720, mode = q.get('mode') || 'desktop';
-const patina = +(q.get('patina') ?? 0.85);   // 1 = Originalfarbe der Textur, kleiner = dunkler
+const patina = +(q.get('patina') ?? 0.86);   // 1 = Originalfarbe der Textur, kleiner = dunkler
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H);
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
@@ -45,7 +45,7 @@ obj.traverse((o) => {
   if (!o.isMesh) return;
   o.castShadow = true; o.receiveShadow = true;
   const m = o.material;
-  m.color.setScalar(patina);                // dunkle Patina, Textur bleibt original
+  m.color.setRGB(patina * 1.0, patina * 0.80, patina * 0.60);   // warme Bronze-Tönung der Originaltextur (braun, nicht gelb), dunkle Patina
   m.metalness = +(q.get('metal') ?? 0.9); m.roughness = +(q.get('rough') ?? 0.45);
   m.envMapIntensity = 1.0;
   m.onBeforeCompile = (sh) => {
@@ -60,6 +60,7 @@ obj.traverse((o) => {
 const key = new THREE.SpotLight(0xffbb78, +(q.get('key') ?? 700), 0, +(q.get('cone') ?? 0.3), 1.0, 1.6);
 key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0004;
 scene.add(key, key.target);
+const fill = new THREE.SpotLight(0xffc99a, 0, 0, 0.35, 1.0, 1.4); scene.add(fill, fill.target);
 const rim = new THREE.DirectionalLight(0xc8d6ff, 1.6); scene.add(rim);
 const facing = new THREE.Vector3(-Math.cos(0.55), 0, Math.sin(0.55)); // wohin der Löwe blickt
 
@@ -69,10 +70,13 @@ window.setFrame = (t) => {
   const base = Math.atan2(facing.x, facing.z);
   const sign = +(q.get('side') ?? 1);
   const ang = base + sign * (1 - e) * Math.PI * 0.42;
-  const R = mode === 'handy' ? 9.8 : 7.0;
+  const R = mode === 'handy' ? 9.2 - 2.4 * e : 7.0;
   const cy = 1.5 - e * 0.15;
   camera.position.set(Math.sin(ang) * R, cy, Math.cos(ang) * R);
-  camera.lookAt(0, 0.1, 0);
+  camera.lookAt(0, mode === 'handy' ? 0.15 : 0.1, 0);
+  /* Zum Schluss mehr Licht aufs Gesicht: Fülllicht von der Kamera aus, wächst mit der Fahrt */
+  fill.position.set(Math.sin(ang - 0.25) * 6.5, 3.2, Math.cos(ang - 0.25) * 6.5);
+  fill.target.position.set(0, 1.0, 0); fill.intensity = e * e * 170;
   /* Spot hängt an der Kamera, leicht höher und seitlich: warm von oben-vorne */
   key.position.set(Math.sin(ang + 0.45) * 6, 7.8, Math.cos(ang + 0.45) * 6);
   key.target.position.set(0, 0.95, 0);

@@ -478,3 +478,7 @@ b { font-weight: 800; }
 @keyframes schweben { from { translate: 0 0; } to { translate: 0 -10px; } }
 .motion .nummer__obj .tl.is-on { animation: schweben 3.2s ease-in-out infinite alternate; }
 .book__bg { filter: blur(10px) saturate(.9) brightness(.5); }
+
+/* Löwe als Bildfolge: Schwarz wird durchsichtig (screen), Licht-Kegel folgt Maus/Neigung */
+.lion__canvas { mix-blend-mode: screen; }
+.lion__stage { --sx: 0; }

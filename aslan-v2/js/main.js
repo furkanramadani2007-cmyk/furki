@@ -206,6 +206,41 @@
     if (rows[0]) pick(rows[0]);
   })();
 
+
+  /* Löwe: vorgerenderte Kamerafahrt (Bildfolge), vom Scrollen gesteuert */
+  (function lionSeq() {
+    var canvas = $('.lion__canvas'); if (!canvas) return;
+    var ctx = canvas.getContext('2d'), mobile = window.innerWidth < 700, N = mobile ? 60 : 90;
+    var dir = 'media/loewe/' + (mobile ? 'handy' : 'desktop') + '/';
+    var imgs = new Array(N), cur = -1, shown = 0, nextLoad = 1, ready = false, sx = 0, px = 0;
+    function fit() { var r = canvas.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2); canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.height * d); cur = -1; }
+    function draw(i) {
+      var im = imgs[i]; if (!im || !im.complete || !im.naturalWidth) return false;
+      var cw = canvas.width, ch = canvas.height, k = Math.max(cw / im.naturalWidth, ch / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cw, ch); ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h); return true;
+    }
+    function load(i, cb) { var im = new Image(); im.decoding = 'async'; im.onload = cb || null; im.onerror = cb || null; im.src = dir + 'f' + String(i).padStart(3, '0') + '.webp'; imgs[i] = im; }
+    function more() { var n = 0; while (n < 6 && nextLoad < N) { load(nextLoad++, function () { more(); }); n++; if (n >= 2) break; } }
+    function frame() {
+      var p = motion ? ((window.__lion && window.__lion.p) || 0) : 1;
+      shown += (p * (N - 1) - shown) * 0.2; if (Math.abs(p * (N - 1) - shown) < 0.02) shown = p * (N - 1);
+      var i = Math.round(shown); while (i > 0 && !(imgs[i] && imgs[i].complete && imgs[i].naturalWidth)) i--;
+      if (i !== cur && draw(i)) cur = i;
+      sx += (px - sx) * 0.06; canvas.parentNode.style.setProperty('--sx', sx.toFixed(3));
+      requestAnimationFrame(frame);
+    }
+    fit(); window.addEventListener('resize', fit);
+    window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') px = (e.clientX / window.innerWidth - 0.5) * 2; }, { passive: true });
+    window.addEventListener('deviceorientation', function (e) { if (e.gamma != null) px = clamp(e.gamma / 30, -1, 1); }, { passive: true });
+    load(0, function () {
+      draw(0); cur = 0; canvas.classList.add('is-in'); ready = true;
+      if (!motion) { load(N - 1, function () { shown = N - 1; }); }
+      more(); window.dispatchEvent(new Event('scenes-ready'));
+    });
+    setTimeout(function () { if (!ready) window.dispatchEvent(new Event('scenes-ready')); }, 2500);
+    requestAnimationFrame(frame);
+  })();
+
   /* Kopfleiste bekommt Glas, sobald der Löwe vorbei ist */
   var kopf = $('#kopf');
   function headState() { kopf.classList.toggle('is-solid', window.scrollY > window.innerHeight * 1.2); }
@@ -234,20 +269,17 @@
   /* 1 + 2. Der Löwe: Licht schwenkt, Kamera fährt vorbei, ASLAN füllt sich mit Gold */
   window.__lion = { p: 0 };
   gsap.timeline({
-    scrollTrigger: { trigger: '.lion', start: 'top top', end: '+=140%', pin: '.lion__stage', scrub: 0.7, anticipatePin: 1,
+    scrollTrigger: { trigger: '.lion', start: 'top top', end: '+=200%', pin: '.lion__stage', scrub: 0.7, anticipatePin: 1,
       onUpdate: function (self) { window.__lion.p = self.progress; } }
   })
-    .fromTo('.lion__gold', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', duration: 1 }, 0)
     .fromTo('.lion__beam', { rotation: 0 }, { rotation: 24, ease: 'none', duration: 1 }, 0)
     .to('.lion__text', { opacity: 0, y: 40, ease: 'none', duration: 0.35 }, 0)
     .to(['.lion__note', '.lion__mean'], { opacity: 0, duration: 0.2 }, 0)
-    .to('.lion__name', { scale: 1.08, ease: 'none', duration: 1 }, 0);
 
   /* Einstieg nach dem Laden */
   window.addEventListener('page-ready', function () {
     gsap.from('.lion__beam', { opacity: 0, duration: 1.6, ease: 'power2.out' });
-    gsap.from('.lion__ghost', { opacity: 0, yPercent: 8, duration: 1.8, ease: 'expo.out', delay: 0.2 });
-    gsap.from('.film__title', { yPercent: 18, opacity: 0, duration: 1.6, ease: 'expo.out', delay: 0.1 });
+        gsap.from('.film__title', { yPercent: 18, opacity: 0, duration: 1.6, ease: 'expo.out', delay: 0.1 });
     gsap.from(['.film__logo', '.film__line', '.film__sub', '.status--hero', '.film__actions'], { opacity: 0, y: 16, duration: 1, ease: 'power3.out', stagger: 0.1, delay: 0.5 });
   }, { once: true });
 
