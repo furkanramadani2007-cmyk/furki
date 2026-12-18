@@ -1,0 +1,63 @@
+<!doctype html><meta charset=utf-8>
+<style>@font-face{font-family:CG;src:url(fonts/cabinet800.woff2) format('woff2');font-weight:800}
+html,body{margin:0;background:#000}canvas{display:block}</style>
+<canvas id=c width=1080 height=1920></canvas>
+<script>
+const W=1080,H=1920,c=document.getElementById('c'),x=c.getContext('2d');
+const FLOOR='#0E0C0A',PAPER='#F2E8D5',GOLD='#C8A24A';
+const S=[
+ {t0:0,  t1:1.8, w:'TAPER.',  clip:'A',n:54,fy:0.40,zoom:0.04},
+ {t0:1.8,t1:3.6, w:'FADE.',   clip:'C',n:54,fy:0.42,zoom:0.04},
+ {t0:3.6,t1:5.4, w:'NACKEN.', clip:'D',n:54,fy:0.50,zoom:0.04},
+ {t0:5.4,t1:7.4, w:'FERTIG.', clip:'E',n:60,fy:0.46,zoom:0.14,gold:true}];
+const LOGO0=7.4, BASE=1500, FS_MAX=240;
+let FS=FS_MAX;const cache={};
+function img(clip,i){const k=clip+i;if(cache[k])return cache[k];
+ const im=new Image();im.src=`v2/${clip}/${String(i).padStart(4,'0')}.jpg`;return cache[k]=im.decode().then(()=>im);}
+const spring=(t,w)=>t<=0?0:1-(1+w*t)*Math.exp(-w*t);
+const ease=u=>u<=0?0:u>=1?1:u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+const eo=u=>u<=0?0:u>=1?1:1-Math.pow(1-u,3);
+function setFont(sz=FS,ls=-0.015){x.font=`800 ${sz}px CG`;x.letterSpacing=(ls*sz)+'px';x.textBaseline='alphabetic';x.textAlign='left';}
+async function init(){await document.fonts.load('800 100px CG');setFont();
+ let m=0;for(const s of S)m=Math.max(m,x.measureText(s.w).width);
+ FS=Math.min(FS_MAX,Math.floor(FS_MAX*900/m));setFont();}
+const init_p=init();
+const logo=new Promise(r=>{const i=new Image();i.src='logo.png';i.onload=()=>r(i)});
+async function render(t){
+ await init_p;
+ x.fillStyle=FLOOR;x.fillRect(0,0,W,H);
+ if(t<LOGO0){
+  const s=S.find(s=>t>=s.t0&&t<s.t1)||S[3];
+  const fi=Math.min(s.n,Math.max(1,Math.floor((t-s.t0)*30)+1));
+  const im=await img(s.clip,fi);
+  const z=1+s.zoom*((t-s.t0)/(s.t1-s.t0));
+  const iw=im.width*z,ih=im.height*z;
+  x.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih);
+  x.fillStyle='rgba(14,12,10,0.22)';x.fillRect(0,0,W,H);   // flache Abdunklung, kein Verlauf
+  // Wort: harter Schnitt, kurzer Punch
+  const lt=t-s.t0, u=spring(lt,26), sc=1.07-0.07*u;
+  setFont();x.save();
+  const tw=x.measureText(s.w).width;
+  x.translate(W/2,BASE-60);x.scale(sc,sc);
+  x.shadowColor='rgba(0,0,0,0.55)';x.shadowBlur=36;x.shadowOffsetY=4;
+  x.fillStyle=s.gold?GOLD:PAPER;x.fillText(s.w,-tw/2,60);
+  x.restore();
+ } else {
+  const lt=t-LOGO0;
+  const im=await logo,u=eo(lt/0.6);
+  const lw=640,lh=lw*im.height/im.width,cx=W/2,cy=760;
+  const o=document.createElement('canvas');o.width=im.width;o.height=im.height;const q=o.getContext('2d');
+  q.drawImage(im,0,0);q.globalCompositeOperation='source-in';q.fillStyle=GOLD;q.fillRect(0,0,o.width,o.height);
+  x.imageSmoothingQuality='high';
+  x.save();x.globalAlpha=u;const sc=0.95+0.05*u;x.translate(cx,cy);x.scale(sc,sc);x.drawImage(o,-lw/2,-lh/2,lw,lh);x.restore();
+  const ty=cy+lh/2+110;
+  x.save();x.textAlign='center';x.fillStyle=PAPER;
+  x.globalAlpha=eo((lt-0.45)/0.5);x.font='800 50px CG';x.letterSpacing='3px';
+  x.fillText('Barbershop Aslan · Uster',cx+2,ty+(1-x.globalAlpha)*14);
+  x.globalAlpha=eo((lt-0.75)/0.5);x.font='800 46px CG';x.letterSpacing='4px';
+  x.fillText('044 940 00 50',cx+2,ty+92+(1-x.globalAlpha)*14);
+  x.restore();
+ }
+}
+window.renderFrame=async t=>{await render(t);return true};
+</script>
